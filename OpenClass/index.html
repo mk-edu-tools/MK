@@ -12,15 +12,14 @@
     :root {
       --primary: #1E3A5F;
       --primary-light: #2C5282;
-      --accent: #B87D3B;
+      --accent: #C07A2D;
       --accent-soft: #F7EFE3;
+      --teal: #1F7A6E;
       --bg: #FAF8F4;
       --card: #FFFFFF;
       --text: #1F2937;
       --text-muted: #5F6B7A;
       --border: #E6E1D8;
-      --badge-bg: #EDF2F7;
-      --success: #2F6F5E;
       --radius: 14px;
       --shadow: 0 4px 16px rgba(30, 58, 95, 0.06);
     }
@@ -30,9 +29,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -45,9 +42,9 @@
 
     /* Header / Hero */
     .hero {
-      background: linear-gradient(155deg, #162D4A 0%, #1E3A5F 58%, #2B517E 100%);
+      background: linear-gradient(155deg, #142944 0%, #1E3A5F 56%, #2B5482 100%);
       color: #FFFFFF;
-      padding: 28px 20px 26px;
+      padding: 26px 20px 24px;
       position: relative;
       overflow: hidden;
     }
@@ -55,17 +52,17 @@
     .hero::after {
       content: "";
       position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 180px;
-      height: 180px;
+      right: -45px;
+      top: -45px;
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
-      background: rgba(184, 125, 59, 0.16);
+      background: radial-gradient(circle, rgba(192, 122, 45, 0.28) 0%, rgba(192, 122, 45, 0) 70%);
       pointer-events: none;
     }
 
     .hero-inner {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
@@ -82,20 +79,20 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: "Noto Serif TC", serif;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.38;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
 
     .hero-sub {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 14px;
       color: rgba(255, 255, 255, 0.88);
     }
@@ -107,13 +104,7 @@
       font-size: 13px;
       color: #F3E8D7;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding-top: 12px;
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      padding-top: 10px;
     }
 
     /* Sticky Tab Navigation */
@@ -128,7 +119,7 @@
     }
 
     .nav-tabs {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -158,22 +149,20 @@
 
     /* Main Content */
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 18px 16px 24px;
     }
 
     .panel {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.25s ease;
     }
 
-    .panel.active {
-      display: block;
-    }
+    .panel.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -212,7 +201,7 @@
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 13.5px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     /* Timeline */
@@ -224,29 +213,19 @@
       background: #E8EFF7;
       padding: 4px 12px;
       border-radius: 999px;
-      margin: 6px 0 12px;
+      margin: 4px 0 12px;
     }
 
-    .timeline {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
+    .timeline { list-style: none; margin: 0; padding: 0; }
     .timeline li {
       display: grid;
-      grid-template-columns: 94px 1fr;
+      grid-template-columns: 92px 1fr;
       gap: 12px;
       padding: 11px 0;
       border-bottom: 1px dashed var(--border);
       align-items: start;
     }
-
-    .timeline li:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
+    .timeline li:last-child { border-bottom: none; padding-bottom: 2px; }
     .time-badge {
       font-size: 13px;
       font-weight: 700;
@@ -254,19 +233,8 @@
       font-variant-numeric: tabular-nums;
       padding-top: 2px;
     }
-
-    .event-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .event-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
+    .event-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .event-desc { font-size: 13px; color: var(--text-muted); }
     .highlight-item {
       background: #FDFBF7;
       margin: 0 -16px;
@@ -293,20 +261,8 @@
       font-family: inherit;
       transition: all 0.2s ease;
     }
-
-    .class-pill strong {
-      display: block;
-      font-size: 15px;
-      color: var(--primary);
-    }
-
-    .class-pill span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
+    .class-pill strong { display: block; font-size: 15px; color: var(--primary); }
+    .class-pill span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .class-pill.active {
       border-color: var(--primary);
       background: #EEF4FA;
@@ -317,7 +273,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .info-box {
@@ -326,25 +282,14 @@
       border-radius: 10px;
       padding: 10px 12px;
     }
+    .info-box .label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+    .info-box .val { font-size: 14px; font-weight: 700; color: var(--text); }
 
-    .info-box .label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .info-box .val {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Action Buttons */
     .btn-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .doc-btn {
@@ -352,33 +297,44 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       text-decoration: none;
       background: var(--primary);
       color: #FFFFFF;
       border-radius: 10px;
-      padding: 11px 6px;
+      padding: 10px 6px;
       font-size: 13px;
       font-weight: 600;
       text-align: center;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
-
-    .doc-btn:active {
-      transform: scale(0.97);
-    }
-
+    .doc-btn:active { transform: scale(0.97); }
     .doc-btn.pending {
       background: #F1EFEA;
       color: #7D8590;
       border: 1px dashed #C9C3B8;
     }
+    .doc-btn .sub { font-size: 11px; font-weight: 400; opacity: 0.85; }
 
-    .doc-btn .sub {
-      font-size: 11px;
-      font-weight: 400;
-      opacity: 0.85;
+    .map-jump-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--teal);
+      background: #EEF8F6;
+      color: var(--teal);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
+    .map-jump-btn:active { transform: scale(0.98); }
 
     /* Observer List */
     .observer-header {
@@ -387,13 +343,7 @@
       align-items: center;
       margin-bottom: 10px;
     }
-
-    .observer-header h3 {
-      margin: 0;
-      font-size: 15px;
-      color: var(--primary);
-    }
-
+    .observer-header h3 { margin: 0; font-size: 15px; color: var(--primary); }
     .count-chip {
       font-size: 12px;
       font-weight: 700;
@@ -402,15 +352,7 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-
-    .observer-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-
+    .observer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .observer-list li {
       display: flex;
       align-items: center;
@@ -421,13 +363,7 @@
       padding: 9px 12px;
       font-size: 14px;
     }
-
-    .obs-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .obs-left { display: flex; align-items: center; gap: 10px; }
     .grp-tag {
       font-size: 11.5px;
       font-weight: 700;
@@ -437,52 +373,199 @@
       border-radius: 6px;
       white-space: nowrap;
     }
+    .obs-org { font-size: 12.5px; color: var(--text-muted); }
+    .obs-name { font-weight: 700; color: var(--text); }
 
-    .obs-org {
-      font-size: 12.5px;
-      color: var(--text-muted);
+    /* ================= Interactive Campus Map ================= */
+    .route-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
+    .route-chips::-webkit-scrollbar { display: none; }
 
-    .obs-name {
-      font-weight: 700;
+    .route-chip {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
       color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .route-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
     }
 
-    /* Venue Cards */
-    .venue-item {
+    .map-stage {
+      background: linear-gradient(180deg, #F3F7FB 0%, #EEF4F0 100%);
+      border: 1px solid #D8E2EC;
+      border-radius: 16px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 8px rgba(30, 58, 95, 0.04);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 6px 4px 2px;
+      justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* SVG interactive styles */
+    #campus-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .bldg-group {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, opacity 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .bldg-group:hover {
+      filter: drop-shadow(0 6px 10px rgba(30, 58, 95, 0.22));
+    }
+
+    .bldg-group.dimmed {
+      opacity: 0.38;
+    }
+
+    .bldg-group.active {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 8px 16px rgba(192, 122, 45, 0.42));
+    }
+
+    .bldg-group.active .bldg-body {
+      stroke: #C07A2D;
+      stroke-width: 3;
+    }
+
+    /* Radar pulse animation */
+    @keyframes radarPulse {
+      0% { r: 7; opacity: 0.9; stroke-width: 3; }
+      100% { r: 24; opacity: 0; stroke-width: 1; }
+    }
+
+    .pulse-ring {
+      fill: none;
+      stroke: #E07A22;
+      animation: radarPulse 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pulse-ring.teal {
+      stroke: #1F7A6E;
+    }
+
+    /* Animated walking path */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .route-path {
+      fill: none;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 10 8;
+      animation: dashFlow 0.9s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      pointer-events: none;
+    }
+
+    /* Floating pin bob */
+    @keyframes pinBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .pin-bob {
+      animation: pinBob 1.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Map Detail Drawer Card */
+    .map-detail-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D5E2EF;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+    .map-detail-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      margin-bottom: 8px;
     }
-
-    .venue-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
-    .venue-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .venue-use {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .floor-tag {
-      font-size: 12.5px;
-      font-weight: 700;
+    .map-detail-head h3 {
+      margin: 0;
+      font-size: 16.5px;
       color: var(--primary);
-      background: #EAF0F7;
-      padding: 5px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
     }
+    .floor-pill-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .floor-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E8EDF3;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+    }
+    .floor-badge {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .floor-badge.accent { background: var(--accent); }
+    .floor-badge.teal { background: var(--teal); }
 
     /* Full-width CTA buttons */
     .cta-btn {
@@ -501,14 +584,12 @@
       margin-bottom: 10px;
       box-shadow: 0 4px 12px rgba(30, 58, 95, 0.18);
     }
-
     .cta-btn.secondary {
       background: #FFFFFF;
       color: var(--primary);
       border: 1.5px solid var(--primary);
       box-shadow: none;
     }
-
     .cta-btn.pending {
       background: #F1EFEA;
       color: #7D8590;
@@ -524,25 +605,12 @@
       padding: 10px 0;
       border-bottom: 1px dashed var(--border);
     }
-
-    .speaker-row:last-child {
-      border-bottom: none;
-    }
-
-    .speaker-role {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .speaker-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .speaker-row:last-child { border-bottom: none; }
+    .speaker-role { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .speaker-name { font-size: 15px; font-weight: 700; color: var(--text); }
 
     footer {
-      max-width: 680px;
+      max-width: 720px;
       margin: 12px auto 0;
       padding: 0 16px;
       text-align: center;
@@ -550,7 +618,6 @@
       color: var(--text-muted);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -567,11 +634,7 @@
       z-index: 100;
       white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -594,7 +657,7 @@
     <div class="nav-tabs">
       <button class="nav-btn active" data-tab="schedule">當日流程</button>
       <button class="nav-btn" data-tab="classes">公開課班級</button>
-      <button class="nav-btn" data-tab="venues">場地指引</button>
+      <button class="nav-btn" data-tab="venues">互動地圖</button>
       <button class="nav-btn" data-tab="lecture">講座與回饋</button>
     </div>
   </nav>
@@ -606,7 +669,7 @@
       <h2 class="section-title">當日活動流程</h2>
 
       <div class="notice-bar">
-        💡 <strong>貼心提醒：</strong>上午報到請至<strong>六樓會議室</strong>簽到並確認便當葷素；下午全校專題講座於<strong>六樓視聽教室</strong>舉行。
+        💡 <strong>報到提醒：</strong>上午請至<strong>研究大樓 6 樓視聽教室／會議室</strong>報到簽名並確認便當葷素；點選上方「<strong>互動地圖</strong>」可查看各場地動態步行路線。
       </div>
 
       <div class="card">
@@ -616,14 +679,14 @@
             <div class="time-badge">08:30–09:00</div>
             <div>
               <div class="event-title">報到簽到與入座</div>
-              <div class="event-desc">六樓會議室｜紙本簽到、領取手冊識別證、統計便當</div>
+              <div class="event-desc">研究大樓 6 樓｜紙本簽到、領取手冊識別證、統計便當</div>
             </div>
           </li>
           <li>
             <div class="time-badge">09:00–09:20</div>
             <div>
               <div class="event-title">開幕式與大合照</div>
-              <div class="event-desc">六樓會議室｜介紹貴賓、長官致詞、全體大合照</div>
+              <div class="event-desc">研究大樓 6 樓｜介紹貴賓、長官致詞、全體大合照</div>
             </div>
           </li>
           <li>
@@ -644,7 +707,7 @@
             <div class="time-badge">10:25–10:35</div>
             <div>
               <div class="event-title">移動至議課教室</div>
-              <div class="event-desc">前往各班專屬議課場地</div>
+              <div class="event-desc">前往研究大樓 2 樓（英語教室）及 7 樓（方寸之境）</div>
             </div>
           </li>
           <li class="highlight-item">
@@ -671,7 +734,7 @@
             <div class="time-badge">13:00–13:30</div>
             <div>
               <div class="event-title">下午場簽到（平板簽到）</div>
-              <div class="event-desc">六樓視聽教室</div>
+              <div class="event-desc">研究大樓 6 樓視聽教室</div>
             </div>
           </li>
           <li class="highlight-item">
@@ -736,69 +799,139 @@
       <div id="class-observers-card" class="card"></div>
     </section>
 
-    <!-- 分頁 3：場地指引 -->
+    <!-- 分頁 3：動態互動校園地圖 -->
     <section id="tab-venues" class="panel">
-      <h2 class="section-title">校園場地與動線指引</h2>
+      <h2 class="section-title">互動式校園動態導覽地圖</h2>
 
-      <div class="card">
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">六樓會議室／視聽教室</div>
-            <div class="venue-use">上午報到與開幕式、下午佐藤學教授講座</div>
-          </div>
-          <span class="floor-tag">6 樓</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">三年12班（蔡明芬老師）</div>
-            <div class="venue-use">公開授課教室</div>
-          </div>
-          <span class="floor-tag">忠孝樓 4 樓</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">六年17班（李麗華老師）</div>
-            <div class="venue-use">公開授課教室</div>
-          </div>
-          <span class="floor-tag">耘愛樓 5 樓</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">六年18班（戴秀真老師）</div>
-            <div class="venue-use">公開授課教室</div>
-          </div>
-          <span class="floor-tag">耘愛樓 5 樓</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">英語情境教室 2-2</div>
-            <div class="venue-use">312 班議課場地（張嘉倫專輔）</div>
-          </div>
-          <span class="floor-tag">2-2 教室</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">英語情境教室 2-3</div>
-            <div class="venue-use">617 班議課場地（吳惠花校長）</div>
-          </div>
-          <span class="floor-tag">2-3 教室</span>
-        </div>
-        <div class="venue-item">
-          <div>
-            <div class="venue-name">方寸之境</div>
-            <div class="venue-use">618 班議課場地（吳淑芳退休校長）</div>
-          </div>
-          <span class="floor-tag">研究大樓 7 樓</span>
+      <!-- 快速路線篩選膠囊 -->
+      <div class="route-chips" id="route-chips">
+        <button class="route-chip active" data-route="all">✨ 全部重點場地</button>
+        <button class="route-chip" data-route="main">🏛️ 報到／講座</button>
+        <button class="route-chip" data-route="312">📘 312 觀議課路線</button>
+        <button class="route-chip" data-route="617">📗 617 觀議課路線</button>
+        <button class="route-chip" data-route="618">📙 618 觀議課路線</button>
+        <button class="route-chip" data-route="parking">🚗 停車與正門</button>
+      </div>
+
+      <!-- 動態 SVG 校園俯瞰圖（依 115 學年度配置圖還原） -->
+      <div class="map-stage">
+        <svg id="campus-svg" viewBox="0 0 680 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鷺江國小互動式校園配置圖">
+          <defs>
+            <linearGradient id="fieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D7EED8"/>
+              <stop offset="100%" stop-color="#C2E4C5"/>
+            </linearGradient>
+            <linearGradient id="keyBldg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#284F7D"/>
+              <stop offset="100%" stop-color="#1B3657"/>
+            </linearGradient>
+            <linearGradient id="subBldg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E5EBF2"/>
+              <stop offset="100%" stop-color="#D5DFEA"/>
+            </linearGradient>
+            <linearGradient id="entryBldg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2B867A"/>
+              <stop offset="100%" stop-color="#1E655C"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 校園底圖與道路 -->
+          <rect x="6" y="6" width="668" height="453" rx="18" fill="#F8FAF8" stroke="#D4DFEA" stroke-width="1.5"/>
+
+          <!-- 紅磚道與外圍道路標示 -->
+          <rect x="20" y="422" width="640" height="28" rx="8" fill="#EFE8DD"/>
+          <text x="340" y="440" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7B6A56">民族路人行道　｜　🏫 校門口（警衛室／引導志工）</text>
+
+          <!-- 操場與跑道（中央） -->
+          <rect x="128" y="138" width="236" height="148" rx="48" fill="#F1D6C5" stroke="#DFB59B" stroke-width="2"/>
+          <rect x="148" y="156" width="196" height="112" rx="34" fill="url(#fieldGrad)" stroke="#9AC99E" stroke-width="1.5"/>
+          <text x="246" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#3B6E47" letter-spacing="4">操 場</text>
+
+          <!-- 遊樂場／休閒區 -->
+          <rect x="380" y="138" width="150" height="58" rx="12" fill="#E8F3E5" stroke="#C5DFBE" stroke-dasharray="4 3"/>
+          <text x="455" y="171" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4B7447">跑道・休閒區・遊樂場</text>
+
+          <!-- ===== 建築群（依配置圖方位） ===== -->
+
+          <!-- 八德樓（左上） -->
+          <g class="bldg-group" data-bldg="bade">
+            <rect class="bldg-body" x="24" y="106" width="76" height="156" rx="10" fill="url(#subBldg)" stroke="#9EB0C4" stroke-width="1.5"/>
+            <text x="62" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5D73">八德樓</text>
+            <text x="62" y="198" text-anchor="middle" font-size="10" fill="#6F8094">四年級教室</text>
+          </g>
+
+          <!-- 四維樓（左下） -->
+          <g class="bldg-group" data-bldg="siwei">
+            <rect class="bldg-body" x="24" y="286" width="76" height="122" rx="10" fill="url(#subBldg)" stroke="#9EB0C4" stroke-width="1.5"/>
+            <text x="62" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5D73">四維樓</text>
+            <text x="62" y="362" text-anchor="middle" font-size="10" fill="#6F8094">自然・美勞</text>
+          </g>
+
+          <!-- 研究大樓（中上偏左 — 核心建築） -->
+          <g class="bldg-group" data-bldg="yanjiu">
+            <rect class="bldg-body" x="128" y="28" width="236" height="90" rx="12" fill="url(#keyBldg)" stroke="#132944" stroke-width="2"/>
+            <text x="246" y="58" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">🏛️ 研究大樓</text>
+            <text x="246" y="79" text-anchor="middle" font-size="11" fill="#E8D8BE">6F 報到／講座　・　7F 方寸之境(618議課)</text>
+            <text x="246" y="97" text-anchor="middle" font-size="11" fill="#C9DCF2">2F 英語情境 2-2 / 2-3（312・617議課）</text>
+          </g>
+
+          <!-- 耘愛樓（中上偏右 — 617/618 公開課） -->
+          <g class="bldg-group" data-bldg="yunai">
+            <rect class="bldg-body" x="380" y="28" width="166" height="90" rx="12" fill="url(#keyBldg)" stroke="#132944" stroke-width="2"/>
+            <text x="463" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">🏫 耘愛樓</text>
+            <text x="463" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FDE6C4">5F：617・618 公開課</text>
+            <text x="463" y="98" text-anchor="middle" font-size="10.5" fill="#C9DCF2">李麗華老師・戴秀真老師</text>
+          </g>
+
+          <!-- 仁愛樓（中右） -->
+          <g class="bldg-group" data-bldg="renai">
+            <rect class="bldg-body" x="488" y="208" width="58" height="78" rx="9" fill="url(#subBldg)" stroke="#9EB0C4" stroke-width="1.5"/>
+            <text x="517" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#4B5D73">仁愛</text>
+            <text x="517" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#4B5D73">樓</text>
+          </g>
+
+          <!-- 忠孝樓（最右側） -->
+          <g class="bldg-group" data-bldg="zhongxiao">
+            <rect class="bldg-body" x="568" y="42" width="84" height="248" rx="12" fill="url(#subBldg)" stroke="#9EB0C4" stroke-width="1.5"/>
+            <text x="610" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#4B5D73">忠孝樓</text>
+            <text x="610" y="176" text-anchor="middle" font-size="10.5" fill="#6F8094">1–3年級</text>
+            <text x="610" y="192" text-anchor="middle" font-size="10" fill="#6F8094">川堂穿堂</text>
+          </g>
+
+          <!-- 鷺江樓（下方偏左 — 正門與B1停車場） -->
+          <g class="bldg-group" data-bldg="lujiang">
+            <rect class="bldg-body" x="128" y="308" width="222" height="96" rx="12" fill="url(#entryBldg)" stroke="#144D46" stroke-width="2"/>
+            <text x="239" y="340" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">🚗 鷺江樓（正門）</text>
+            <text x="239" y="362" text-anchor="middle" font-size="11.5" fill="#E3F7F4">B1 停車場 → 1F 穿堂電梯引導</text>
+            <text x="239" y="381" text-anchor="middle" font-size="10.5" fill="#BCE8E2">正門志工引導・5F 活動中心</text>
+          </g>
+
+          <!-- 和平樓（下方偏右 — 312 公開課） -->
+          <g class="bldg-group" data-bldg="heping">
+            <rect class="bldg-body" x="380" y="308" width="272" height="96" rx="12" fill="url(#keyBldg)" stroke="#132944" stroke-width="2"/>
+            <text x="516" y="340" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">🏫 和平樓</text>
+            <text x="516" y="362" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FDE6C4">4F：312 班公開課（蔡明芬老師）</text>
+            <text x="516" y="381" text-anchor="middle" font-size="10.5" fill="#C9DCF2">依 115 學年度校園配置圖標示</text>
+          </g>
+
+          <!-- 動態路線與脈衝標記圖層（由 JS 即時繪製） -->
+          <g id="dynamic-routes"></g>
+          <g id="dynamic-beacons"></g>
+        </svg>
+
+        <div class="map-legend">
+          <span><i class="legend-dot" style="background:#1E3A5F;"></i>公開課／議課大樓</span>
+          <span><i class="legend-dot" style="background:#1F7A6E;"></i>正門／B1停車入口</span>
+          <span><i class="legend-dot" style="background:#E07A22;"></i>點擊大樓或上方路線看動態指引</span>
         </div>
       </div>
 
+      <!-- 動態建築資訊卡片 -->
+      <div id="map-detail-card" class="map-detail-card"></div>
+
       <div class="card">
-        <h3 style="margin:0 0 8px; font-size:15px; color:var(--primary);">🚗 停車與入校引導</h3>
-        <p style="margin:0 0 12px; font-size:14px; color:var(--text-muted);">
-          08:00 起開放校園停車引導，車輛進入後可依警衛與志工指引，由<strong>鷺江樓 B1</strong> 上一樓前往報到處；正門與電梯口均設有引導志工協助。
-        </p>
-        <a id="link-campus-map" href="#" class="cta-btn secondary" target="_blank" rel="noopener">
-          🗺️ 查看校園平面圖
+        <a id="link-campus-map" href="#" class="cta-btn secondary" target="_blank" rel="noopener" style="margin-bottom:0;">
+          🖼️ 開啟原始高解析度校園配置圖（PDF／圖片）
         </a>
       </div>
     </section>
@@ -846,41 +979,28 @@
     /* =====================================================================
      * 【日後更新只要改這裡！】
      * 把下面的 "" 填入您的 Google 雲端硬碟連結或 Google 表單網址即可！
-     * 填入後，按鈕會自動啟用並變成深藍色可點擊。
      * ===================================================================== */
     const RESOURCE_LINKS = {
-      campusMap: "",      // 校園平面圖圖片或 PDF 連結
+      campusMap: "",      // 原始校園平面圖 PDF 或圖片連結
       feedbackForm: "",   // 研習線上回饋單（Google 表單連結）
       fullHandbook: "",   // 完整手冊 PDF 連結
       classes: {
-        "312": {
-          lessonPlan: "", // 312 教案連結
-          seatMap: "",    // 312 學生座位表連結
-          worksheet: ""   // 312 學習單連結
-        },
-        "617": {
-          lessonPlan: "", // 617 教案連結
-          seatMap: "",    // 617 學生座位表連結
-          worksheet: ""   // 617 學習單連結
-        },
-        "618": {
-          lessonPlan: "", // 618 教案連結
-          seatMap: "",    // 618 學生座位表連結
-          worksheet: ""   // 618 學習單連結
-        }
+        "312": { lessonPlan: "", seatMap: "", worksheet: "" },
+        "617": { lessonPlan: "", seatMap: "", worksheet: "" },
+        "618": { lessonPlan: "", seatMap: "", worksheet: "" }
       }
     };
 
-    /* 各班基本資料與內觀人員名冊（依 1151223 最新名冊） */
+    /* 各班基本資料與內觀人員名冊 */
     const CLASS_DATA = {
       "312": {
         name: "三年12班",
         subject: "國語",
         teacher: "蔡明芬老師",
         assistant: "許郁翎老師",
-        teachRoom: "忠孝樓 4 樓",
+        teachRoom: "和平樓 4 樓",
         host: "鷺江國小 張嘉倫專輔",
-        discussRoom: "英語情境教室 2-2",
+        discussRoom: "研究大樓 2F 英語情境 2-2",
         observers: [
           { grp: "第1組", org: "新興國小", name: "詹皓雲老師" },
           { grp: "第2組", org: "退休主任", name: "鄭詔月主任" },
@@ -899,7 +1019,7 @@
         assistant: "陳亭妤老師",
         teachRoom: "耘愛樓 5 樓",
         host: "鷺江國小 吳惠花校長",
-        discussRoom: "英語情境教室 2-3",
+        discussRoom: "研究大樓 2F 英語情境 2-3",
         observers: [
           { grp: "第1組", org: "自強國小", name: "蔡志杰老師" },
           { grp: "第2組", org: "雙溪國小", name: "葉永菁校長" },
@@ -915,7 +1035,7 @@
         assistant: "楊雅筑老師",
         teachRoom: "耘愛樓 5 樓",
         host: "退休校長 吳淑芳校長",
-        discussRoom: "研究大樓七樓方寸之境",
+        discussRoom: "研究大樓 7F 方寸之境",
         observers: [
           { grp: "第1組", org: "退休校長", name: "王淑玲校長" },
           { grp: "第2組", org: "退休校長", name: "劉台光校長" },
@@ -928,6 +1048,151 @@
           { grp: "第7組", org: "大崁國小", name: "黃弘宇老師" },
           { grp: "第7組", org: "秀朗國小", name: "陳雯琦老師" }
         ]
+      }
+    };
+
+    /* 建築資料與動態路線設定 */
+    const BUILDINGS = {
+      yanjiu: {
+        title: "🏛️ 研究大樓（主會場與議課區）",
+        tag: "當日核心場地",
+        desc: "包含上午報到、開幕式、下午佐藤學教授專題講座，以及三班的專題議課場地。",
+        floors: [
+          { f: "7F", style: "accent", text: "多功能會議室（方寸之境）— 618 班議課場地（吳淑芳退休校長）" },
+          { f: "6F", style: "", text: "視聽教室／會議室 — 08:30 報到開幕、13:30 佐藤學教授講座" },
+          { f: "3F", style: "", text: "教務處・學務處・註冊組（活動服務支援）" },
+          { f: "2F", style: "accent", text: "英語情境教室 2-2（312 議課）、英語情境教室 2-3（617 議課）" }
+        ]
+      },
+      yunai: {
+        title: "🏫 耘愛樓（617・618 公開課教室）",
+        tag: "高年級公開課",
+        desc: "位於研究大樓右側，5 樓為六年 17 班與六年 18 班公開授課教室。",
+        floors: [
+          { f: "5F", style: "accent", text: "617 李麗華老師（內觀 5 人）、618 戴秀真老師（內觀 10 人）" },
+          { f: "動線", style: "teal", text: "10:25 下課後向左步行至「研究大樓」2F（617）或 7F（618）議課" }
+        ]
+      },
+      heping: {
+        title: "🏫 和平樓（312 公開課教室）",
+        tag: "中年級公開課",
+        desc: "位於校園南側（鷺江樓右側），依 115 學年度配置圖，三年 12 班位於本棟 4 樓。",
+        floors: [
+          { f: "4F", style: "accent", text: "312 蔡明芬老師（國語公開課｜內觀 8 人｜協助：許郁翎老師）" },
+          { f: "動線", style: "teal", text: "10:25 下課後沿操場右側步行至「研究大樓 2F 英語情境 2-2」議課" }
+        ]
+      },
+      lujiang: {
+        title: "🚗 鷺江樓（正門入口與 B1 停車場）",
+        tag: "來賓報到入口",
+        desc: "民族路正門入口處，08:00 起安排警衛與志工進行停車與電梯引導。",
+        floors: [
+          { f: "B1", style: "teal", text: "來賓停車場 — 停車後由志工引導搭梯／步行上 1 樓穿堂" },
+          { f: "1F", style: "", text: "穿堂與正門引導志工 — 穿越操場或兩側走廊直達「研究大樓 6F」" }
+        ]
+      },
+      zhongxiao: {
+        title: "忠孝樓",
+        tag: "一般教學區",
+        desc: "位於校園東側（靠近警衛川堂空地），為一至三年級部分教室與川堂區域。",
+        floors: [
+          { f: "1F–4F", style: "", text: "101–106、201–210、304–309 教室與穿堂（非本次公開課主要動線）" }
+        ]
+      },
+      renai: {
+        title: "仁愛樓",
+        tag: "一般教學區",
+        desc: "位於耘愛樓與和平樓之間，設有教研室與專科教室。",
+        floors: [{ f: "動線", style: "", text: "連接耘愛樓、忠孝樓與和平樓之中繼區域" }]
+      },
+      bade: {
+        title: "八德樓",
+        tag: "一般教學區",
+        desc: "位於操場左側，為四年級教室、數位藝廊與韻律教室。",
+        floors: [{ f: "1F–5F", style: "", text: "401–416 班級教室（本次活動請維持走廊安靜）" }]
+      },
+      siwei: {
+        title: "四維樓",
+        tag: "專科教室區",
+        desc: "位於校園西南側，為自然、美勞、音樂等專科教室。",
+        floors: [{ f: "1F–5F", style: "", text: "專科教室區域" }]
+      }
+    };
+
+    const ROUTES = {
+      all: {
+        activeBldgs: ["yanjiu", "yunai", "heping", "lujiang"],
+        paths: [],
+        beacons: [
+          { x: 246, y: 73, color: "orange", label: "主會場" },
+          { x: 463, y: 73, color: "orange", label: "617/618" },
+          { x: 516, y: 356, color: "orange", label: "312" },
+          { x: 239, y: 356, color: "teal", label: "入口/停車" }
+        ],
+        focusBldg: "yanjiu",
+        summary: "👆 點擊地圖上任一棟建築，或切換上方路線膠囊，即可查看當日動態步行指引與樓層配置。"
+      },
+      main: {
+        activeBldgs: ["lujiang", "yanjiu"],
+        paths: [
+          { d: "M 239 308 L 239 292 L 114 292 L 114 76 L 128 76", color: "#1F7A6E" }
+        ],
+        beacons: [
+          { x: 239, y: 356, color: "teal", label: "起點" },
+          { x: 246, y: 73, color: "orange", label: "6F報到/講座" }
+        ],
+        focusBldg: "yanjiu",
+        summary: "🚶 <strong>報到／講座路線：</strong>由民族路正門（或鷺江樓 B1 停車場上 1 樓）沿操場左側走廊直行，搭電梯至<strong>研究大樓 6 樓</strong>。"
+      },
+      "312": {
+        activeBldgs: ["heping", "yanjiu"],
+        paths: [
+          { d: "M 246 118 L 246 130 L 372 130 L 372 356 L 380 356", color: "#C07A2D" }
+        ],
+        beacons: [
+          { x: 516, y: 356, color: "orange", label: "① 312授課(4F)" },
+          { x: 246, y: 73, color: "teal", label: "② 2-2議課(2F)" }
+        ],
+        focusBldg: "heping",
+        summary: "📘 <strong>312 班動線：</strong>09:20 由研究大樓出發至<strong>和平樓 4F（312 班）</strong>觀課 → 10:25 返回<strong>研究大樓 2F（英語情境 2-2）</strong>議課。"
+      },
+      "617": {
+        activeBldgs: ["yunai", "yanjiu"],
+        paths: [
+          { d: "M 380 73 L 364 73", color: "#1F7A6E" },
+          { d: "M 463 118 L 463 130 L 296 130 L 296 118", color: "#C07A2D" }
+        ],
+        beacons: [
+          { x: 463, y: 73, color: "orange", label: "① 617授課(5F)" },
+          { x: 246, y: 73, color: "teal", label: "② 2-3議課(2F)" }
+        ],
+        focusBldg: "yunai",
+        summary: "📗 <strong>617 班動線：</strong>09:20 由研究大樓往右步行至<strong>耘愛樓 5F（617 班）</strong>觀課 → 10:25 返回<strong>研究大樓 2F（英語情境 2-3）</strong>議課。"
+      },
+      "618": {
+        activeBldgs: ["yunai", "yanjiu"],
+        paths: [
+          { d: "M 463 118 L 463 130 L 246 130 L 246 118", color: "#C07A2D" }
+        ],
+        beacons: [
+          { x: 463, y: 73, color: "orange", label: "① 618授課(5F)" },
+          { x: 246, y: 73, color: "teal", label: "② 方寸之境(7F)" }
+        ],
+        focusBldg: "yunai",
+        summary: "📙 <strong>618 班動線：</strong>09:20 由研究大樓往右步行至<strong>耘愛樓 5F（618 班）</strong>觀課 → 10:25 返回<strong>研究大樓 7F（方寸之境）</strong>議課。"
+      },
+      parking: {
+        activeBldgs: ["lujiang", "yanjiu"],
+        paths: [
+          { d: "M 239 422 L 239 404", color: "#1F7A6E" },
+          { d: "M 239 308 L 239 292 L 114 292 L 114 76 L 128 76", color: "#1F7A6E" }
+        ],
+        beacons: [
+          { x: 239, y: 356, color: "teal", label: "B1停車場/正門" },
+          { x: 246, y: 73, color: "orange", label: "研究大樓報到" }
+        ],
+        focusBldg: "lujiang",
+        summary: "🚗 <strong>停車與入校動線：</strong>08:00 起由民族路正門進入鷺江樓 B1 停車場，停妥後由志工引導上一樓穿堂前往研究大樓 6 樓。"
       }
     };
 
@@ -953,6 +1218,17 @@
           showToast(pendingMsg);
         });
       }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToMapRoute(routeKey) {
+      switchTab("venues");
+      applyRoute(routeKey);
     }
 
     function renderClass(code) {
@@ -985,6 +1261,9 @@
           ${makeDocBtn("🪑", "座位表", links.seatMap)}
           ${makeDocBtn("📝", "學習單", links.worksheet)}
         </div>
+        <button class="map-jump-btn" onclick="jumpToMapRoute('${code}')">
+          🗺️ 在互動地圖查看 ${c.name} 觀議課動態路線
+        </button>
       `;
 
       const listHtml = c.observers
@@ -1009,18 +1288,84 @@
       `;
     }
 
-    // 主分頁切換
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    /* Interactive Map Rendering */
+    function renderBuildingDetail(bldgKey, routeSummaryHtml = "") {
+      const b = BUILDINGS[bldgKey];
+      if (!b) return;
+      const floorsHtml = b.floors
+        .map(
+          (fl) => `
+          <div class="floor-row">
+            <span class="floor-badge ${fl.style}">${fl.f}</span>
+            <span>${fl.text}</span>
+          </div>`
+        )
+        .join("");
+
+      const routeNote = routeSummaryHtml
+        ? `<div class="notice-bar" style="margin-bottom:10px; font-size:13px;">${routeSummaryHtml}</div>`
+        : "";
+
+      document.getElementById("map-detail-card").innerHTML = `
+        ${routeNote}
+        <div class="map-detail-head">
+          <h3>${b.title}</h3>
+          <span class="count-chip">${b.tag}</span>
+        </div>
+        <p style="margin:0; font-size:13.5px; color:var(--text-muted);">${b.desc}</p>
+        <div class="floor-pill-list">${floorsHtml}</div>
+      `;
+    }
+
+    function applyRoute(routeKey) {
+      const r = ROUTES[routeKey] || ROUTES.all;
+
+      // Update chips
+      document.querySelectorAll(".route-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.route === routeKey);
       });
+
+      // Highlight / dim buildings
+      document.querySelectorAll(".bldg-group").forEach((g) => {
+        const key = g.dataset.bldg;
+        const isActive = r.activeBldgs.includes(key);
+        g.classList.toggle("active", isActive && routeKey !== "all");
+        g.classList.toggle("dimmed", !isActive && routeKey !== "all");
+      });
+
+      // Draw animated paths
+      const routeLayer = document.getElementById("dynamic-routes");
+      routeLayer.innerHTML = r.paths
+        .map((p) => `<path class="route-path" d="${p.d}" stroke="${p.color}"/>`)
+        .join("");
+
+      // Draw pulsing radar beacons
+      const beaconLayer = document.getElementById("dynamic-beacons");
+      beaconLayer.innerHTML = r.beacons
+        .map((b) => {
+          const dotColor = b.color === "teal" ? "#1F7A6E" : "#E07A22";
+          const ringCls = b.color === "teal" ? "pulse-ring teal" : "pulse-ring";
+          return `
+            <g transform="translate(${b.x}, ${b.y})">
+              <circle class="${ringCls}" cx="0" cy="0" r="8"/>
+              <circle cx="0" cy="0" r="5.5" fill="${dotColor}" stroke="#FFFFFF" stroke-width="2"/>
+              <g class="pin-bob" transform="translate(0, -14)">
+                <rect x="-44" y="-17" width="88" height="20" rx="10" fill="#1F2937" fill-opacity="0.9"/>
+                <text x="0" y="-3.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">${b.label}</text>
+              </g>
+            </g>`;
+        })
+        .join("");
+
+      renderBuildingDetail(r.focusBldg, r.summary);
+    }
+
+    // Main tab click
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // 班級切換
+    // Class switcher click
     document.querySelectorAll(".class-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         document.querySelectorAll(".class-pill").forEach((p) => p.classList.remove("active"));
@@ -1029,9 +1374,30 @@
       });
     });
 
-    // 初始化
+    // Route chips click
+    document.querySelectorAll(".route-chip").forEach((chip) => {
+      chip.addEventListener("click", () => applyRoute(chip.dataset.route));
+    });
+
+    // Individual building click on SVG
+    document.querySelectorAll(".bldg-group").forEach((g) => {
+      g.addEventListener("click", () => {
+        const key = g.dataset.bldg;
+        document.querySelectorAll(".route-chip").forEach((c) => c.classList.remove("active"));
+        document.querySelectorAll(".bldg-group").forEach((el) => {
+          el.classList.toggle("active", el === g);
+          el.classList.toggle("dimmed", el !== g);
+        });
+        document.getElementById("dynamic-routes").innerHTML = "";
+        document.getElementById("dynamic-beacons").innerHTML = "";
+        renderBuildingDetail(key);
+      });
+    });
+
+    // Init
     renderClass("312");
-    bindLinkButton(document.getElementById("link-campus-map"), RESOURCE_LINKS.campusMap, "校園平面圖尚未上傳，將於活動前更新");
+    applyRoute("all");
+    bindLinkButton(document.getElementById("link-campus-map"), RESOURCE_LINKS.campusMap, "原始校園平面圖連結尚未填入");
     bindLinkButton(document.getElementById("link-feedback"), RESOURCE_LINKS.feedbackForm, "線上回饋單尚未開放");
     bindLinkButton(document.getElementById("link-full-pdf"), RESOURCE_LINKS.fullHandbook, "完整手冊 PDF 尚未上傳");
   </script>
