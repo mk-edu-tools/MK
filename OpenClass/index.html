@@ -274,13 +274,16 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3.1vw, 13px);
       font-weight: 600;
-      padding: 9px 2px;
+      padding: 9px 1px;
+      min-width: 0;
       border-radius: 10px;
       cursor: pointer;
       transition: color 0.24s ease, transform 0.16s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       position: relative;
       z-index: 1;
     }
@@ -540,6 +543,8 @@
       border: 1px solid #E8EDF3;
       border-radius: 10px;
       padding: 10px 12px;
+      min-width: 0;
+      word-break: break-word;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .info-box .label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
@@ -558,6 +563,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      min-width: 0;
       text-decoration: none;
       background: linear-gradient(145deg, #1E3A5F 0%, #2C5282 100%);
       color: #FFFFFF;
@@ -641,6 +647,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       background: #FAF9F6;
       border: 1px solid #ECE7DF;
       border-radius: 10px;
@@ -668,33 +676,41 @@
 
     /* ================= 互動校園地圖 ================= */
     .route-chips {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 8px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
+      margin-bottom: 12px;
     }
-    .route-chips::-webkit-scrollbar { display: none; }
+    @media (min-width: 520px) {
+      .route-chips {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
 
     .route-chip {
       appearance: none;
-      flex: 0 0 auto;
+      width: 100%;
+      min-width: 0;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: clamp(12px, 3.2vw, 13.5px);
       font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 9px 10px;
+      border-radius: 12px;
       cursor: pointer;
       transition: transform 0.18s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .route-chip:active { transform: scale(0.95); }
+    .route-chip:active { transform: scale(0.96); }
     .route-chip.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -703,62 +719,135 @@
     }
 
     .map-stage {
-      background: #F6F1E4;
-      border: 1px solid #DFD5C0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6F3EC 100%);
+      border: 1.5px solid #E2DCCE;
       border-radius: 16px;
       padding: 8px;
       position: relative;
       overflow: hidden;
       margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(30, 58, 95, 0.1);
+      box-shadow: 0 8px 26px rgba(30, 58, 95, 0.09);
     }
 
     .map-canvas-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1 / 0.92;
+      min-height: 300px;
       border-radius: 12px;
       overflow: hidden;
-      background: #E9E2CE;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4F1EA 72%, #ECE8DE 100%);
+      border: 1px solid #EAE4D8;
+    }
+    @media (max-width: 420px) {
+      .map-canvas-wrap {
+        aspect-ratio: 1 / 1.02;
+        min-height: 310px;
+      }
     }
 
-    .campus-img {
+    .campus-3d-canvas {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
-      transition: transform 0.5s var(--ease-out);
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .campus-3d-canvas:active {
+      cursor: grabbing;
     }
 
-    .map-zoom-btn {
+    .viewer-hint-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(20, 41, 68, 0.78);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      max-width: calc(100% - 20px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-zoom-stack {
       position: absolute;
       right: 10px;
       bottom: 10px;
       z-index: 6;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .viewer-mini-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       background: rgba(20, 41, 68, 0.86);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 700;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-      transition: transform 0.18s ease, background 0.18s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background 0.18s ease;
     }
-    .map-zoom-btn:active { transform: scale(0.95); }
+    .viewer-mini-btn:active { transform: scale(0.94); }
+
+    .viewer-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 2px 2px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid #DCE3EC;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
 
     .map-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
+      gap: 6px 14px;
       font-size: 11.5px;
       color: var(--text-muted);
-      padding: 9px 4px 3px;
+      padding: 8px 4px 2px;
       justify-content: center;
     }
     .legend-dot {
@@ -768,114 +857,6 @@
       border-radius: 50%;
       margin-right: 4px;
       vertical-align: middle;
-    }
-
-    #campus-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      user-select: none;
-      z-index: 3;
-    }
-
-    .hotspot {
-      cursor: pointer;
-      transition: opacity 0.28s ease;
-      outline: none;
-    }
-    .hotspot:focus-visible .pill-rect {
-      stroke: #FFD166;
-      stroke-width: 4;
-    }
-
-    .hotspot .pill-rect {
-      transition: fill 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease;
-      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.26));
-    }
-
-    .hotspot.selected .pill-rect {
-      fill: #C07A2D;
-      stroke: #FFF3D6;
-      stroke-width: 4;
-    }
-
-    .hotspot.dimmed {
-      opacity: 0.48;
-    }
-
-    @keyframes beaconPopIn {
-      0% { opacity: 0; transform: translateY(8px) scale(0.85); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .beacon-enter {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: beaconPopIn 0.36s var(--ease-spring) both;
-    }
-
-    /* 跨裝置相容的 SVG 同心波紋（使用 transform: scale 而非 CSS r 屬性） */
-    @keyframes radarScale {
-      0% { transform: scale(0.45); opacity: 0.95; }
-      100% { transform: scale(2.25); opacity: 0; }
-    }
-
-    .pulse-ring {
-      fill: none;
-      stroke: #FF6B2C;
-      stroke-width: 4;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: radarScale 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-      pointer-events: none;
-    }
-    .pulse-ring.delay {
-      animation-delay: 1s;
-    }
-    .pulse-ring.teal {
-      stroke: #0F9D8A;
-    }
-
-    /* 沿著校園步道與操場的流光導引路徑 */
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -52; }
-    }
-    @keyframes pathDrawIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .route-path-group {
-      animation: pathDrawIn 0.4s ease forwards;
-      pointer-events: none;
-    }
-
-    .route-path-halo {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 16;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25));
-    }
-
-    .route-path {
-      fill: none;
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 16 10;
-      animation: dashFlow 0.85s linear infinite;
-    }
-
-    /* 修復版標籤上下浮動（外層已做 translate(0, -24)，內層才套用動畫） */
-    @keyframes pinBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .pin-bob {
-      animation: pinBob 1.8s ease-in-out infinite;
     }
 
     /* 建築資訊卡閃爍提示 */
@@ -888,49 +869,67 @@
       animation: cardFlash 0.65s ease;
     }
 
-    /* 全螢幕放大燈箱 */
+    /* 全螢幕 3D 檢視燈箱 */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(12, 20, 36, 0.92);
-      backdrop-filter: blur(6px);
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFECE4 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      justify-content: space-between;
+      padding: 12px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.26s ease;
+      transition: opacity 0.24s ease;
     }
     .lightbox.open {
       opacity: 1;
       pointer-events: auto;
     }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 82vh;
-      border-radius: 14px;
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
-      transform: scale(0.94);
-      transition: transform 0.3s var(--ease-out);
+    .lightbox-top {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
     }
-    .lightbox.open img {
-      transform: scale(1);
-    }
-    .lightbox-close {
-      margin-top: 16px;
-      border: none;
-      background: #FFFFFF;
-      color: var(--primary);
-      font-family: inherit;
+    .lightbox-title {
       font-size: 14px;
       font-weight: 700;
-      padding: 10px 24px;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .lightbox-canvas-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      min-height: 0;
+      margin: 8px 0;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #E2DCCE;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F3EFE6 100%);
+      box-shadow: 0 10px 30px rgba(30, 58, 95, 0.12);
+    }
+    .lightbox-close {
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.22);
       transition: transform 0.16s ease;
     }
     .lightbox-close:active { transform: scale(0.95); }
@@ -1234,10 +1233,23 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.28s var(--ease-spring);
       z-index: 250;
-      white-space: nowrap;
-      max-width: 90vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.4;
+      max-width: calc(100vw - 32px);
+    }
+
+    @media (max-width: 420px) {
+      .hero { padding: 22px 16px 20px; }
+      .hero h1 { font-size: 19px; }
+      .container { padding: 14px 12px 24px; }
+      .card { padding: 14px 13px; }
+      .timeline li {
+        grid-template-columns: 78px 1fr;
+        gap: 8px;
+      }
+      .time-badge { font-size: 12px; }
+      .flow-node { font-size: 12px; padding: 5px 8px; }
     }
     .toast.show {
       opacity: 1;
@@ -1458,21 +1470,28 @@
         <button class="route-chip" data-route="parking">🚗 停車與正門</button>
       </div>
 
-      <!-- 動態手繪 3D 鳥瞰校園導覽圖（底圖 + 沿步道動線光軌 + 呼吸定點標記） -->
+      <!-- 純淨去背 3D 可旋轉校園建築模型 -->
       <div class="map-stage stagger-item">
         <div class="map-canvas-wrap">
-          <img src="campus-map.jpg" alt="鷺江國小手繪校園導覽圖" class="campus-img" />
-          <svg id="campus-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鷺江國小互動建築定位標記與步行路線">
-            <g id="dynamic-paths"></g>
-            <g id="dynamic-beacons"></g>
-          </svg>
-          <button type="button" class="map-zoom-btn" id="btn-open-lightbox">🔍 放大原圖</button>
+          <div class="viewer-hint-badge">👆 單指拖曳 360° 旋轉｜雙指縮放｜點建築看樓層</div>
+          <canvas id="campus-3d-canvas" class="campus-3d-canvas" aria-label="鷺江國小 3D 互動旋轉建築模型"></canvas>
+          <div class="viewer-zoom-stack">
+            <button type="button" class="viewer-mini-btn" id="btn-zoom-out" aria-label="縮小視角">－</button>
+            <button type="button" class="viewer-mini-btn" id="btn-zoom-in" aria-label="放大視角">＋</button>
+            <button type="button" class="viewer-mini-btn" id="btn-open-lightbox">⛶ 全螢幕 3D</button>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <button type="button" class="ctrl-btn" id="btn-auto-orbit">🔄 自動環繞</button>
+          <button type="button" class="ctrl-btn" id="btn-reset-view">🏛️ 預設視角</button>
+          <button type="button" class="ctrl-btn" id="btn-top-view">🦅 俯視動線</button>
         </div>
 
         <div class="map-legend">
-          <span><i class="legend-dot" style="background:#FF6B2C;"></i>公開課／議課場地</span>
+          <span><i class="legend-dot" style="background:#FF6B2C;"></i>公開課／議課建築</span>
           <span><i class="legend-dot" style="background:#0F9D8A;"></i>正門入口／電梯轉乘</span>
-          <span>👆 點擊標記或步驟可查看樓層資訊</span>
+          <span>👆 拖曳即可 360° 立體檢視</span>
         </div>
       </div>
 
@@ -1486,10 +1505,15 @@
         📸 欣賞鷺江校園實景相簿與行銷影片 →
       </button>
 
-      <!-- 全螢幕放大檢視燈箱 -->
-      <div id="map-lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="校園導覽圖放大檢視">
-        <img src="campus-map.jpg" alt="鷺江國小校園導覽圖放大檢視" />
-        <button type="button" class="lightbox-close" id="btn-close-lightbox">✕ 關閉檢視</button>
+      <!-- 全螢幕 3D 互動檢視燈箱 -->
+      <div id="map-lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="鷺江校園 3D 建築全螢幕旋轉檢視">
+        <div class="lightbox-top">
+          <span class="lightbox-title">🏫 鷺江國小 3D 校園建築模型（可自由旋轉縮放）</span>
+          <button type="button" class="lightbox-close" id="btn-close-lightbox">✕ 關閉</button>
+        </div>
+        <div class="lightbox-canvas-wrap">
+          <canvas id="campus-3d-fullscreen" class="campus-3d-canvas"></canvas>
+        </div>
       </div>
     </section>
 
@@ -1720,28 +1744,26 @@
     };
 
     /*
-     * 依實際手繪校園鳥瞰圖精準對位 (1000x1000)：
-     * - 鷺江樓穿堂出操場口: (278, 520)
-     * - 中央操場: (455, 470)
-     * - 研究大樓右側樓梯/電梯口: (632, 430)
-     * - 耘愛樓前健康中心跑道側: (748, 515)
-     * - 和平樓操場側: (418, 608)
-     * pathD 沿操場與庭院步道平滑繪製，不橫切屋頂！
+     * 3D 校園導覽路線設定（無背景雜訊，純粹聚焦建築與步行立體動線）
      */
     const ROUTES = {
       all: {
-        pathD: "",
+        path3d: [],
         pathColor: "#1F7A6E",
+        camYaw: 0.56,
+        camPitch: 0.58,
         beacons: [
-          { bldg: "yanjiu", x: 608, y: 365, color: "orange", label: "🏛️ 研究大樓（主會場／議課）", w: 238 },
-          { bldg: "yunai", x: 762, y: 505, color: "orange", label: "🏫 耘愛樓 5F（617・618）", w: 214 },
-          { bldg: "heping", x: 410, y: 635, color: "orange", label: "🏫 和平樓 4F（312班）", w: 196 },
-          { bldg: "lujiang", x: 240, y: 525, color: "teal", label: "🚗 鷺江樓（正門／B1）", w: 204 },
-          { bldg: "zhongxiao", x: 655, y: 730, color: "muted", label: "忠孝樓", w: 86 },
-          { bldg: "bade", x: 385, y: 275, color: "muted", label: "八德樓", w: 86 }
+          { bldg: "yanjiu", color: "orange", label: "🏛️ 研究大樓（主會場／議課）" },
+          { bldg: "yunai", color: "orange", label: "🏫 耘愛樓 5F（617・618）" },
+          { bldg: "heping", color: "orange", label: "🏫 和平樓 4F（312班）" },
+          { bldg: "lujiang", color: "teal", label: "🚗 鷺江樓（正門／B1）" },
+          { bldg: "zhongxiao", color: "muted", label: "忠孝樓" },
+          { bldg: "bade", color: "muted", label: "八德樓" },
+          { bldg: "renai", color: "muted", label: "仁愛樓" },
+          { bldg: "siwei", color: "muted", label: "四維樓" }
         ],
         focusBldg: "yanjiu",
-        flowTitle: "🧭 校園重點場地總覽",
+        flowTitle: "🧭 校園重點場地總覽（可 360° 旋轉檢視）",
         steps: [
           { text: "🚗 民族路正門（鷺江樓）", type: "start", bldg: "lujiang" },
           { text: "🏃 穿越中央操場", type: "" },
@@ -1749,11 +1771,19 @@
         ]
       },
       main: {
-        pathD: "M 258 532 Q 445 480 632 428",
+        path3d: [
+          [-92, 4, 8],
+          [-45, 4, -8],
+          [20, 4, -32],
+          [82, 4, -56],
+          [104, 18, -60]
+        ],
         pathColor: "#1F7A6E",
+        camYaw: 0.45,
+        camPitch: 0.62,
         beacons: [
-          { bldg: "lujiang", x: 258, y: 532, color: "teal", label: "① 正門（鷺江樓1F穿堂）", w: 214 },
-          { bldg: "yanjiu", x: 632, y: 428, color: "orange", label: "② 研究大樓右側電梯 → 6F", w: 224 }
+          { bldg: "lujiang", color: "teal", label: "① 正門（鷺江樓1F穿堂）" },
+          { bldg: "yanjiu", color: "orange", label: "② 研究大樓右側電梯 → 6F" }
         ],
         focusBldg: "yanjiu",
         flowTitle: "🏛️ 報到／下午講座步行路線",
@@ -1766,11 +1796,19 @@
         ]
       },
       "312": {
-        pathD: "M 416 618 Q 528 538 632 428",
+        path3d: [
+          [-50, 14, 68],
+          [-32, 4, 38],
+          [24, 4, -12],
+          [84, 4, -56],
+          [104, 18, -60]
+        ],
         pathColor: "#C07A2D",
+        camYaw: 0.25,
+        camPitch: 0.60,
         beacons: [
-          { bldg: "heping", x: 416, y: 618, color: "orange", label: "① 312教室（和平樓 4F）", w: 210 },
-          { bldg: "yanjiu", x: 632, y: 428, color: "teal", label: "② 2-2議課（研究大樓 2F）", w: 218 }
+          { bldg: "heping", color: "orange", label: "① 312教室（和平樓 4F）" },
+          { bldg: "yanjiu", color: "teal", label: "② 2-2議課（研究大樓 2F）" }
         ],
         focusBldg: "heping",
         flowTitle: "📘 312 班公開課 → 議課步行路線",
@@ -1783,11 +1821,18 @@
         ]
       },
       "617": {
-        pathD: "M 632 428 Q 685 480 756 512",
+        path3d: [
+          [104, 18, -60],
+          [78, 4, -42],
+          [78, 4, -10],
+          [92, 16, -6]
+        ],
         pathColor: "#1F7A6E",
+        camYaw: -0.58,
+        camPitch: 0.56,
         beacons: [
-          { bldg: "yanjiu", x: 632, y: 428, color: "teal", label: "① 研究大樓右側／2F(2-3)", w: 216 },
-          { bldg: "yunai", x: 756, y: 512, color: "orange", label: "② 617教室（耘愛樓 5F）", w: 210 }
+          { bldg: "yanjiu", color: "teal", label: "① 研究大樓右側／2F(2-3)" },
+          { bldg: "yunai", color: "orange", label: "② 617教室（耘愛樓 5F）" }
         ],
         focusBldg: "yunai",
         flowTitle: "📗 617 班公開課 ↔ 議課步行路線",
@@ -1799,11 +1844,18 @@
         ]
       },
       "618": {
-        pathD: "M 632 428 Q 685 480 756 512",
+        path3d: [
+          [104, 18, -60],
+          [78, 4, -42],
+          [78, 4, -10],
+          [92, 16, -6]
+        ],
         pathColor: "#C07A2D",
+        camYaw: -0.58,
+        camPitch: 0.56,
         beacons: [
-          { bldg: "yanjiu", x: 632, y: 428, color: "teal", label: "① 研究大樓右側電梯 → 7F", w: 224 },
-          { bldg: "yunai", x: 756, y: 512, color: "orange", label: "② 618教室（耘愛樓 5F）", w: 210 }
+          { bldg: "yanjiu", color: "teal", label: "① 研究大樓右側電梯 → 7F" },
+          { bldg: "yunai", color: "orange", label: "② 618教室（耘愛樓 5F）" }
         ],
         focusBldg: "yunai",
         flowTitle: "📙 618 班公開課 ↔ 議課步行路線",
@@ -1815,11 +1867,19 @@
         ]
       },
       parking: {
-        pathD: "M 258 532 Q 445 480 632 428",
+        path3d: [
+          [-92, 4, 8],
+          [-45, 4, -8],
+          [20, 4, -32],
+          [82, 4, -56],
+          [104, 18, -60]
+        ],
         pathColor: "#1F7A6E",
+        camYaw: 0.76,
+        camPitch: 0.55,
         beacons: [
-          { bldg: "lujiang", x: 258, y: 532, color: "teal", label: "① 鷺江樓 B1 停車 → 1F正門", w: 232 },
-          { bldg: "yanjiu", x: 632, y: 428, color: "orange", label: "② 研究大樓右側電梯 → 6F", w: 224 }
+          { bldg: "lujiang", color: "teal", label: "① 鷺江樓 B1 停車 → 1F正門" },
+          { bldg: "yanjiu", color: "orange", label: "② 研究大樓右側電梯 → 6F" }
         ],
         focusBldg: "lujiang",
         flowTitle: "🚗 停車與入校步行路線",
@@ -1879,6 +1939,9 @@
       });
 
       revealVisibleStaggerItems();
+      if (tabId === "venues" && window.campus3D) {
+        requestAnimationFrame(() => window.campus3D.resizeAll());
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1963,7 +2026,7 @@
           ${makeDocBtn("📝", "學習單", links.worksheet)}
         </div>
         <button class="map-jump-btn" onclick="jumpToMapRoute('${code}')">
-          🗺️ 在互動地圖查看 ${c.name} 觀議課動態路線
+          🗺️ 在 3D 建築地圖查看 ${c.name} 觀議課路線
         </button>
       `;
 
@@ -1980,6 +2043,849 @@
       const searchEl = document.getElementById("obs-search");
       searchEl.addEventListener("input", (e) => renderObserversList(c, e.target.value));
     }
+
+    /* =====================================================================
+     * 純淨去背 3D 鷺江國小建築群互動引擎（支援手機單指旋轉／雙指縮放／桌機滑鼠）
+     * ===================================================================== */
+    const Lujiang3DEngine = (() => {
+      // 8 棟彼此於 (X, Z) 空間嚴格分離的建築物模型定義（無外圍樹叢與背景）
+      const MODELS = {
+        yanjiu: {
+          center: [64, 70, -95],
+          parts: [
+            { x0: 14, x1: 114, y0: 0, y1: 68, z0: -118, z1: -72, wall: "#EFE9DC", roof: "#DCE4EE", floors: 7, trim: "#385B80", style: "porthole" },
+            { x0: 94, x1: 114, y0: 0, y1: 64, z0: -72, z1: -52, wall: "#E3EBEC", roof: "#2A7A70", floors: 7, trim: "#1F7A6E", style: "elevator" }
+          ]
+        },
+        yunai: {
+          center: [105, 50, -6],
+          parts: [
+            { x0: 86, x1: 124, y0: 0, y1: 48, z0: -46, z1: 34, wall: "#F1ECE1", roof: "#D7E6DF", floors: 5, trim: "#4D8A73", style: "planter" },
+            { x0: 92, x1: 118, y0: 48, y1: 52, z0: -38, z1: 24, wall: "#2B4C65", roof: "#1E3A5F", floors: 0, trim: "#1E3A5F", style: "solar" }
+          ]
+        },
+        renai: {
+          center: [104, 32, 51],
+          parts: [
+            { x0: 86, x1: 122, y0: 0, y1: 30, z0: 38, z1: 64, wall: "#EEE8DA", roof: "#DDD8CC", floors: 3, trim: "#6F8A7B", style: "std" }
+          ]
+        },
+        zhongxiao: {
+          center: [58, 40, 94],
+          parts: [
+            { x0: -6, x1: 122, y0: 0, y1: 38, z0: 72, z1: 116, wall: "#EFE9DC", roof: "#D8E4DD", floors: 4, trim: "#4F8770", style: "planter" },
+            { x0: 42, x1: 74, y0: 0, y1: 14, z0: 116, z1: 128, wall: "#E7EFF6", roof: "#36658E", floors: 1, trim: "#1E3A5F", style: "gate" }
+          ]
+        },
+        heping: {
+          center: [-51, 40, 86],
+          parts: [
+            { x0: -88, x1: -14, y0: 0, y1: 38, z0: 68, z1: 104, wall: "#F0EAD9", roof: "#D9E4DC", floors: 4, trim: "#588C75", style: "planter" },
+            { x0: -60, x1: -42, y0: 38, y1: 44, z0: 76, z1: 94, wall: "#E6E0D2", roof: "#8DA89B", floors: 0, trim: "#588C75", style: "cap" }
+          ]
+        },
+        lujiang: {
+          center: [-106, 54, 2],
+          parts: [
+            { x0: -126, x1: -86, y0: 0, y1: 40, z0: -48, z1: 52, wall: "#EFEAE0", roof: "#BCE0D0", floors: 4, trim: "#3E8B78", style: "planter" },
+            { x0: -122, x1: -90, y0: 40, y1: 48, z0: -32, z1: 36, wall: "#82BEA9", roof: "#9ED4BF", floors: 0, trim: "#3E8B78", style: "vault" },
+            { x0: -118, x1: -94, y0: 48, y1: 53, z0: -18, z1: 20, wall: "#71B09A", roof: "#AEE0CB", floors: 0, trim: "#3E8B78", style: "vault" },
+            { x0: -134, x1: -126, y0: 0, y1: 13, z0: -14, z1: 16, wall: "#E6EEF5", roof: "#3E8B78", floors: 1, trim: "#1F7A6E", style: "gate" }
+          ]
+        },
+        siwei: {
+          center: [-116, 40, -82],
+          parts: [
+            { x0: -138, x1: -94, y0: 0, y1: 38, z0: -108, z1: -56, wall: "#ECE6D8", roof: "#CEDFD5", floors: 4, trim: "#588B76", style: "std" }
+          ]
+        },
+        bade: {
+          center: [-41, 42, -97],
+          parts: [
+            { x0: -86, x1: 4, y0: 0, y1: 38, z0: -118, z1: -76, wall: "#EFE8DA", roof: "#D5E0EA", floors: 4, trim: "#516F8E", style: "std" },
+            { x0: -86, x1: -66, y0: 38, y1: 49, z0: -114, z1: -80, wall: "#E6E1D6", roof: "#7EB9A5", floors: 1, trim: "#3E8B78", style: "cap" }
+          ]
+        }
+      };
+
+      const state = {
+        yaw: 0.56,
+        pitch: 0.58,
+        zoom: 1.0,
+        targetYaw: null,
+        targetPitch: null,
+        targetZoom: null,
+        velYaw: 0,
+        velPitch: 0,
+        autoOrbit: false,
+        activeRoute: "all",
+        selectedBldg: "yanjiu",
+        isFullscreen: false,
+        animPhase: 0,
+        lastTs: 0,
+        hitRegions: []
+      };
+
+      const mainCanvas = document.getElementById("campus-3d-canvas");
+      const fullCanvas = document.getElementById("campus-3d-fullscreen");
+
+      function normalizeAngleDiff(target, current) {
+        let d = (target - current) % (Math.PI * 2);
+        if (d > Math.PI) d -= Math.PI * 2;
+        if (d < -Math.PI) d += Math.PI * 2;
+        return d;
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const n = parseInt(clean, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+
+      function shadeHex(hex, factor) {
+        const [r, g, b] = hexToRgb(hex);
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
+      }
+
+      function projectPoint(x, y, z, metrics) {
+        const { cosY, sinY, cosP, sinP, camDist, halfW, halfH, scale } = metrics;
+        const x1 = x * cosY + z * sinY;
+        const z1 = -x * sinY + z * cosY;
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+        const depth = Math.max(90, camDist - z2);
+        const persp = (camDist / depth) * scale;
+        return {
+          x: halfW + x1 * persp,
+          y: halfH - y2 * persp,
+          depth
+        };
+      }
+
+      function pointInPoly(px, py, pts) {
+        let inside = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const xi = pts[i].x, yi = pts[i].y;
+          const xj = pts[j].x, yj = pts[j].y;
+          const intersect = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function lerpPt(a, b, t) {
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+
+      function quadPoint(p00, p10, p11, p01, u, v) {
+        const top = lerpPt(p00, p10, u);
+        const bot = lerpPt(p01, p11, u);
+        return lerpPt(top, bot, v);
+      }
+
+      function drawWallDetails(ctx, pTL, pTR, pBR, pBL, part, shade) {
+        const floors = part.floors || 0;
+        if (floors <= 0) return;
+
+        // 水平樓層窗帶與植栽帶
+        for (let f = 0; f < floors; f++) {
+          const vTop = (f + 0.25) / floors;
+          const vBot = (f + 0.68) / floors;
+          const isTopPorthole = part.style === "porthole" && f === 0;
+
+          if (isTopPorthole) {
+            // 研究大樓頂層特色幾何框線
+            const cnt = 5;
+            ctx.fillStyle = shadeHex("#4A6A8A", shade);
+            for (let k = 0; k < cnt; k++) {
+              const u0 = 0.09 + k * 0.175;
+              const u1 = u0 + 0.11;
+              const q0 = quadPoint(pTL, pTR, pBR, pBL, u0, 0.22);
+              const q1 = quadPoint(pTL, pTR, pBR, pBL, u1, 0.22);
+              const q2 = quadPoint(pTL, pTR, pBR, pBL, u1, 0.72);
+              const q3 = quadPoint(pTL, pTR, pBR, pBL, u0, 0.72);
+              ctx.beginPath();
+              ctx.moveTo(q0.x, q0.y);
+              ctx.lineTo(q1.x, q1.y);
+              ctx.lineTo(q2.x, q2.y);
+              ctx.lineTo(q3.x, q3.y);
+              ctx.closePath();
+              ctx.fill();
+            }
+          } else {
+            // 玻璃窗帶
+            const q0 = quadPoint(pTL, pTR, pBR, pBL, 0.08, vTop);
+            const q1 = quadPoint(pTL, pTR, pBR, pBL, 0.92, vTop);
+            const q2 = quadPoint(pTL, pTR, pBR, pBL, 0.92, vBot);
+            const q3 = quadPoint(pTL, pTR, pBR, pBL, 0.08, vBot);
+            ctx.fillStyle = part.style === "elevator" ? shadeHex("#2C8A7E", shade) : shadeHex("#567494", shade);
+            ctx.beginPath();
+            ctx.moveTo(q0.x, q0.y);
+            ctx.lineTo(q1.x, q1.y);
+            ctx.lineTo(q2.x, q2.y);
+            ctx.lineTo(q3.x, q3.y);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // 陽台／植栽飾條
+          if (part.style === "planter" || part.style === "std") {
+            const b0 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.95, vBot + 0.04));
+            const b1 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.95, vBot + 0.04));
+            const b2 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.98, vBot + 0.14));
+            const b3 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.98, vBot + 0.14));
+            ctx.fillStyle = shadeHex(part.trim, shade);
+            ctx.beginPath();
+            ctx.moveTo(b0.x, b0.y);
+            ctx.lineTo(b1.x, b1.y);
+            ctx.lineTo(b2.x, b2.y);
+            ctx.lineTo(b3.x, b3.y);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawBoxPart(ctx, part, bldgKey, isSelected, metrics) {
+        const { x0, x1, y0, y1, z0, z1, wall, roof, trim } = part;
+        const { camX, camY, camZ } = metrics;
+
+        // 8 個頂點
+        const v000 = projectPoint(x0, y0, z0, metrics);
+        const v100 = projectPoint(x1, y0, z0, metrics);
+        const v101 = projectPoint(x1, y0, z1, metrics);
+        const v001 = projectPoint(x0, y0, z1, metrics);
+        const v010 = projectPoint(x0, y1, z0, metrics);
+        const v110 = projectPoint(x1, y1, z0, metrics);
+        const v111 = projectPoint(x1, y1, z1, metrics);
+        const v011 = projectPoint(x0, y1, z1, metrics);
+
+        const cx = (x0 + x1) * 0.5;
+        const cy = (y0 + y1) * 0.5;
+        const cz = (z0 + z1) * 0.5;
+
+        // 5 個可能可見面（底面 y0 貼地不需繪製）
+        const faces = [
+          {
+            name: "south",
+            fc: [cx, cy, z1],
+            n: [0, 0, 1],
+            pts: [v011, v111, v101, v001], // TL, TR, BR, BL
+            baseColor: wall,
+            shade: 0.94,
+            isWall: true
+          },
+          {
+            name: "north",
+            fc: [cx, cy, z0],
+            n: [0, 0, -1],
+            pts: [v110, v010, v000, v100],
+            baseColor: wall,
+            shade: 0.78,
+            isWall: true
+          },
+          {
+            name: "east",
+            fc: [x1, cy, cz],
+            n: [1, 0, 0],
+            pts: [v111, v110, v100, v101],
+            baseColor: wall,
+            shade: 0.85,
+            isWall: true
+          },
+          {
+            name: "west",
+            fc: [x0, cy, cz],
+            n: [-1, 0, 0],
+            pts: [v010, v011, v001, v000],
+            baseColor: wall,
+            shade: 1.0,
+            isWall: true
+          },
+          {
+            name: "top",
+            fc: [cx, y1, cz],
+            n: [0, 1, 0],
+            pts: [v010, v110, v111, v011],
+            baseColor: roof,
+            shade: 1.03,
+            isWall: false
+          }
+        ];
+
+        const strokeCol = isSelected ? "#C07A2D" : "rgba(30, 58, 95, 0.34)";
+        const strokeW = isSelected ? 2.2 : 1.0;
+
+        for (const f of faces) {
+          const dot = (camX - f.fc[0]) * f.n[0] + (camY - f.fc[1]) * f.n[1] + (camZ - f.fc[2]) * f.n[2];
+          if (dot <= 0) continue;
+
+          ctx.beginPath();
+          ctx.moveTo(f.pts[0].x, f.pts[0].y);
+          for (let i = 1; i < 4; i++) ctx.lineTo(f.pts[i].x, f.pts[i].y);
+          ctx.closePath();
+
+          ctx.fillStyle = isSelected && !f.isWall ? "#FFF0D6" : shadeHex(f.baseColor, f.shade);
+          ctx.fill();
+
+          if (f.isWall) {
+            drawWallDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, f.shade);
+          } else {
+            // 屋頂女兒牆內框線，提升模型立體質感
+            const inset = [
+              lerpPt(f.pts[0], f.pts[2], 0.08),
+              lerpPt(f.pts[1], f.pts[3], 0.08),
+              lerpPt(f.pts[2], f.pts[0], 0.08),
+              lerpPt(f.pts[3], f.pts[1], 0.08)
+            ];
+            ctx.save();
+            ctx.strokeStyle = isSelected ? "rgba(192, 122, 45, 0.55)" : shadeHex(trim, 0.95);
+            ctx.globalAlpha = isSelected ? 0.8 : 0.25;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(inset[0].x, inset[0].y);
+            for (let i = 1; i < 4; i++) ctx.lineTo(inset[i].x, inset[i].y);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = strokeW;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+
+          state.hitRegions.push({ bldg: bldgKey, pts: f.pts });
+        }
+      }
+
+      function drawBuilding(ctx, bldgKey, metrics) {
+        const m = MODELS[bldgKey];
+        if (!m) return;
+        const isSelected = state.selectedBldg === bldgKey;
+
+        // 先畫地面柔和小陰影（僅貼合建築投影，不畫雜亂背景）
+        const p0 = m.parts[0];
+        const s0 = projectPoint(p0.x0 - 4, 0, p0.z0 - 4, metrics);
+        const s1 = projectPoint(p0.x1 + 4, 0, p0.z0 - 4, metrics);
+        const s2 = projectPoint(p0.x1 + 4, 0, p0.z1 + 4, metrics);
+        const s3 = projectPoint(p0.x0 - 4, 0, p0.z1 + 4, metrics);
+        ctx.save();
+        ctx.fillStyle = isSelected ? "rgba(192, 122, 45, 0.22)" : "rgba(30, 58, 95, 0.08)";
+        ctx.beginPath();
+        ctx.moveTo(s0.x, s0.y);
+        ctx.lineTo(s1.x, s1.y);
+        ctx.lineTo(s2.x, s2.y);
+        ctx.lineTo(s3.x, s3.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 依攝影機方位排序同一棟的附屬量體，確保 360° 旋轉無遮擋錯誤
+        let orderedParts = m.parts;
+        if (bldgKey === "yanjiu" && metrics.camZ < -72) {
+          orderedParts = [m.parts[1], m.parts[0]];
+        } else if (bldgKey === "zhongxiao" && metrics.camZ < 116) {
+          orderedParts = [m.parts[1], m.parts[0]];
+        } else if (bldgKey === "lujiang" && metrics.camX > -126) {
+          orderedParts = [m.parts[3], m.parts[0], m.parts[1], m.parts[2]];
+        }
+        for (const part of orderedParts) {
+          drawBoxPart(ctx, part, bldgKey, isSelected, metrics);
+        }
+      }
+
+      function drawSubtleCourtyardTrack(ctx, metrics) {
+        // 極簡中庭參考線（無樹叢、無外圍草地、無背景色塊，僅供辨識「穿越操場」方向）
+        const steps = 36;
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const x = Math.cos(a) * 60;
+          const z = Math.sin(a) * 38 - 4;
+          pts.push(projectPoint(x, 0.5, z, metrics));
+        }
+        ctx.save();
+        ctx.strokeStyle = "rgba(44, 82, 130, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBspCampus(ctx, metrics) {
+        const { camX, camZ } = metrics;
+
+        const drawNorth = () => {
+          if (camX < -90) {
+            drawBuilding(ctx, "yanjiu", metrics);
+            drawBuilding(ctx, "bade", metrics);
+            drawBuilding(ctx, "siwei", metrics);
+          } else if (camX > 9) {
+            drawBuilding(ctx, "siwei", metrics);
+            drawBuilding(ctx, "bade", metrics);
+            drawBuilding(ctx, "yanjiu", metrics);
+          } else {
+            drawBuilding(ctx, "siwei", metrics);
+            drawBuilding(ctx, "yanjiu", metrics);
+            drawBuilding(ctx, "bade", metrics);
+          }
+        };
+
+        const drawMid = () => {
+          const drawEast = () => {
+            if (camZ < 36) {
+              drawBuilding(ctx, "renai", metrics);
+              drawBuilding(ctx, "yunai", metrics);
+            } else {
+              drawBuilding(ctx, "yunai", metrics);
+              drawBuilding(ctx, "renai", metrics);
+            }
+          };
+          if (camX < 0) {
+            drawEast();
+            drawBuilding(ctx, "lujiang", metrics);
+          } else {
+            drawBuilding(ctx, "lujiang", metrics);
+            drawEast();
+          }
+        };
+
+        const drawSouth = () => {
+          if (camX < -10) {
+            drawBuilding(ctx, "zhongxiao", metrics);
+            drawBuilding(ctx, "heping", metrics);
+          } else {
+            drawBuilding(ctx, "heping", metrics);
+            drawBuilding(ctx, "zhongxiao", metrics);
+          }
+        };
+
+        const drawMidSouth = () => {
+          if (camZ < 66) {
+            drawSouth();
+            drawMid();
+          } else {
+            drawMid();
+            drawSouth();
+          }
+        };
+
+        if (camZ < -50) {
+          drawMidSouth();
+          drawNorth();
+        } else {
+          drawNorth();
+          drawMidSouth();
+        }
+      }
+
+      function draw3DRoutePath(ctx, route, metrics) {
+        if (!route.path3d || route.path3d.length < 2) return;
+        const pts = route.path3d.map(([x, y, z]) => projectPoint(x, y, z, metrics));
+        const col = route.pathColor || "#1F7A6E";
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // 白色外框保護線
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+
+        // 流動虛線
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 4.5;
+        ctx.setLineDash([10, 7]);
+        ctx.lineDashOffset = -(state.animPhase * 28);
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 沿 3D 路徑移動的發光行進點
+        let totalLen = 0;
+        const segLens = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const dx = pts[i + 1].x - pts[i].x;
+          const dy = pts[i + 1].y - pts[i].y;
+          const len = Math.hypot(dx, dy);
+          segLens.push(len);
+          totalLen += len;
+        }
+        if (totalLen > 1) {
+          let target = ((state.animPhase * 0.35) % 1) * totalLen;
+          let dotPt = pts[0];
+          for (let i = 0; i < segLens.length; i++) {
+            if (target <= segLens[i] || i === segLens.length - 1) {
+              const t = segLens[i] > 0 ? target / segLens[i] : 0;
+              dotPt = lerpPt(pts[i], pts[i + 1], Math.min(1, t));
+              break;
+            }
+            target -= segLens[i];
+          }
+          ctx.fillStyle = "#FFFFFF";
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(dotPt.x, dotPt.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawRoundedPill(ctx, x, y, w, h, r, fill, stroke, strokeW) {
+        const left = x - w / 2;
+        const top = y - h / 2;
+        ctx.beginPath();
+        ctx.moveTo(left + r, top);
+        ctx.arcTo(left + w, top, left + w, top + h, r);
+        ctx.arcTo(left + w, top + h, left, top + h, r);
+        ctx.arcTo(left, top + h, left, top, r);
+        ctx.arcTo(left, top, left + w, top, r);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = strokeW || 2;
+          ctx.stroke();
+        }
+      }
+
+      function draw3DBeacons(ctx, route, metrics, canvasW) {
+        const beacons = (route.beacons || [])
+          .map((b) => {
+            const m = MODELS[b.bldg];
+            if (!m) return null;
+            const [cx, cy, cz] = m.center;
+            const anchor = projectPoint(cx, cy - 8, cz, metrics);
+            return { ...b, anchor };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.anchor.depth - a.anchor.depth); // 由遠到近繪製標籤
+
+        const isSmall = canvasW < 420;
+        const fontSize = isSmall ? 11.5 : 13;
+
+        ctx.save();
+        ctx.font = `700 ${fontSize}px "Noto Sans TC", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (const b of beacons) {
+          const isMuted = b.color === "muted";
+          const isSelected = state.selectedBldg === b.bldg;
+          const dotCol = b.color === "teal" ? "#0F9D8A" : isMuted ? "#64748B" : "#FF6B2C";
+          const bob = isMuted ? 0 : Math.sin(state.animPhase * 3.2 + b.anchor.x * 0.01) * 3;
+          const px = b.anchor.x;
+          const py = b.anchor.y;
+
+          // 脈衝光環
+          if (!isMuted) {
+            const pulse = (state.animPhase * 0.85) % 1;
+            ctx.beginPath();
+            ctx.arc(px, py, 5 + pulse * 14, 0, Math.PI * 2);
+            ctx.strokeStyle = b.color === "teal" ? `rgba(15, 157, 138, ${1 - pulse})` : `rgba(255, 107, 44, ${1 - pulse})`;
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+          }
+
+          // 定點圓點與導引細線
+          const pillY = py - (isMuted ? 22 : 28) + bob;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px, pillY + 10);
+          ctx.strokeStyle = "rgba(20, 41, 68, 0.5)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(px, py, isMuted ? 4.5 : 6, 0, Math.PI * 2);
+          ctx.fillStyle = dotCol;
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // 膠囊文字標籤
+          const textW = ctx.measureText(b.label).width;
+          const pillW = Math.min(canvasW - 24, textW + (isMuted ? 16 : 22));
+          const pillH = isMuted ? 23 : 27;
+          const clampedX = Math.max(pillW / 2 + 8, Math.min(canvasW - pillW / 2 - 8, px));
+          const fill = isSelected ? "#C07A2D" : isMuted ? "rgba(51, 65, 85, 0.88)" : "rgba(20, 41, 68, 0.92)";
+          const stroke = isSelected ? "#FFF3D6" : "#FFFFFF";
+
+          ctx.save();
+          ctx.shadowColor = "rgba(15, 23, 42, 0.22)";
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 3;
+          drawRoundedPill(ctx, clampedX, pillY, pillW, pillH, pillH / 2, fill, stroke, isSelected ? 2.5 : 1.8);
+          ctx.restore();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(b.label, clampedX, pillY + 0.5);
+
+          // 記錄膠囊點擊區
+          const l = clampedX - pillW / 2;
+          const r = clampedX + pillW / 2;
+          const t = pillY - pillH / 2;
+          const bt = pillY + pillH / 2;
+          state.hitRegions.push({
+            bldg: b.bldg,
+            pts: [{ x: l, y: t }, { x: r, y: t }, { x: r, y: bt }, { x: l, y: bt }]
+          });
+        }
+        ctx.restore();
+      }
+
+      function renderCanvas(canvas) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        const camDist = 540;
+        const cosY = Math.cos(state.yaw);
+        const sinY = Math.sin(state.yaw);
+        const cosP = Math.cos(state.pitch);
+        const sinP = Math.sin(state.pitch);
+
+        const metrics = {
+          cosY, sinY, cosP, sinP, camDist,
+          camX: -camDist * cosP * sinY,
+          camY: camDist * sinP,
+          camZ: camDist * cosP * cosY,
+          halfW: rect.width * 0.5,
+          halfH: rect.height * 0.54,
+          scale: (Math.min(rect.width, rect.height) / 315) * state.zoom
+        };
+
+        state.hitRegions = [];
+        drawSubtleCourtyardTrack(ctx, metrics);
+        drawBspCampus(ctx, metrics);
+        const route = ROUTES[state.activeRoute] || ROUTES.all;
+        draw3DRoutePath(ctx, route, metrics);
+        draw3DBeacons(ctx, route, metrics, rect.width);
+
+        ctx.restore();
+      }
+
+      function tick(ts) {
+        const dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0.016;
+        state.lastTs = ts;
+
+        const isVenuesVisible = document.getElementById("tab-venues").classList.contains("active");
+        if (isVenuesVisible || state.isFullscreen) {
+          state.animPhase += dt;
+
+          if (state.autoOrbit) {
+            state.yaw += dt * 0.34;
+          } else if (state.targetYaw !== null) {
+            const dy = normalizeAngleDiff(state.targetYaw, state.yaw);
+            const dp = (state.targetPitch ?? state.pitch) - state.pitch;
+            const dz = (state.targetZoom ?? state.zoom) - state.zoom;
+            state.yaw += dy * 0.14;
+            state.pitch += dp * 0.14;
+            state.zoom += dz * 0.14;
+            if (Math.abs(dy) < 0.004 && Math.abs(dp) < 0.004 && Math.abs(dz) < 0.004) {
+              state.yaw = state.targetYaw;
+              state.pitch = state.targetPitch ?? state.pitch;
+              state.zoom = state.targetZoom ?? state.zoom;
+              state.targetYaw = null;
+              state.targetPitch = null;
+              state.targetZoom = null;
+            }
+          } else {
+            state.yaw += state.velYaw;
+            state.pitch = Math.max(0.24, Math.min(1.36, state.pitch + state.velPitch));
+            state.velYaw *= 0.91;
+            state.velPitch *= 0.91;
+            if (Math.abs(state.velYaw) < 0.0002) state.velYaw = 0;
+            if (Math.abs(state.velPitch) < 0.0002) state.velPitch = 0;
+          }
+
+          renderCanvas(state.isFullscreen ? fullCanvas : mainCanvas);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function bindInteractions(canvas) {
+        if (!canvas) return;
+        const pointers = new Map();
+        let lastPinchDist = null;
+        let dragStart = null;
+        let totalMoved = 0;
+
+        canvas.addEventListener("pointerdown", (e) => {
+          canvas.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          state.autoOrbit = false;
+          state.targetYaw = null;
+          state.targetPitch = null;
+          state.targetZoom = null;
+          updateAutoOrbitBtn();
+
+          if (pointers.size === 1) {
+            dragStart = { x: e.clientX, y: e.clientY };
+            totalMoved = 0;
+            state.velYaw = 0;
+            state.velPitch = 0;
+          } else if (pointers.size === 2) {
+            const pts = Array.from(pointers.values());
+            lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          }
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          const prev = pointers.get(e.pointerId);
+          const dx = e.clientX - prev.x;
+          const dy = e.clientY - prev.y;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 1) {
+            totalMoved += Math.hypot(dx, dy);
+            const dYaw = dx * 0.0085;
+            const dPitch = dy * 0.007;
+            state.yaw += dYaw;
+            state.pitch = Math.max(0.24, Math.min(1.36, state.pitch + dPitch));
+            state.velYaw = dYaw * 0.85;
+            state.velPitch = dPitch * 0.85;
+          } else if (pointers.size === 2) {
+            const pts = Array.from(pointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            if (lastPinchDist) {
+              const ratio = dist / lastPinchDist;
+              state.zoom = Math.max(0.65, Math.min(2.15, state.zoom * ratio));
+            }
+            lastPinchDist = dist;
+          }
+        });
+
+        const endPointer = (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          const wasSingle = pointers.size === 1;
+          pointers.delete(e.pointerId);
+          if (pointers.size < 2) lastPinchDist = null;
+
+          if (wasSingle && dragStart && totalMoved < 8) {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            for (let i = state.hitRegions.length - 1; i >= 0; i--) {
+              if (pointInPoly(px, py, state.hitRegions[i].pts)) {
+                selectHotspot(state.hitRegions[i].bldg);
+                break;
+              }
+            }
+          }
+          if (pointers.size === 0) dragStart = null;
+        };
+
+        canvas.addEventListener("pointerup", endPointer);
+        canvas.addEventListener("pointercancel", endPointer);
+
+        canvas.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const factor = e.deltaY > 0 ? 0.92 : 1.08;
+            state.zoom = Math.max(0.65, Math.min(2.15, state.zoom * factor));
+          },
+          { passive: false }
+        );
+      }
+
+      function updateAutoOrbitBtn() {
+        const btn = document.getElementById("btn-auto-orbit");
+        if (btn) btn.classList.toggle("active", state.autoOrbit);
+      }
+
+      function init() {
+        bindInteractions(mainCanvas);
+        bindInteractions(fullCanvas);
+        window.addEventListener("resize", () => renderCanvas(state.isFullscreen ? fullCanvas : mainCanvas), { passive: true });
+        requestAnimationFrame(tick);
+      }
+
+      return {
+        init,
+        setRoute(routeKey, tweenCamera = true) {
+          state.activeRoute = routeKey;
+          const r = ROUTES[routeKey] || ROUTES.all;
+          state.selectedBldg = r.focusBldg;
+          if (tweenCamera && typeof r.camYaw === "number") {
+            state.autoOrbit = false;
+            updateAutoOrbitBtn();
+            state.targetYaw = r.camYaw;
+            state.targetPitch = r.camPitch;
+            state.targetZoom = 1.0;
+          }
+        },
+        selectBldg(bldgKey) {
+          state.selectedBldg = bldgKey;
+        },
+        toggleAutoOrbit() {
+          state.autoOrbit = !state.autoOrbit;
+          state.targetYaw = null;
+          updateAutoOrbitBtn();
+        },
+        resetView() {
+          const r = ROUTES[state.activeRoute] || ROUTES.all;
+          state.autoOrbit = false;
+          updateAutoOrbitBtn();
+          state.targetYaw = r.camYaw ?? 0.56;
+          state.targetPitch = r.camPitch ?? 0.58;
+          state.targetZoom = 1.0;
+        },
+        topView() {
+          state.autoOrbit = false;
+          updateAutoOrbitBtn();
+          state.targetYaw = state.yaw;
+          state.targetPitch = 1.24;
+          state.targetZoom = 1.0;
+        },
+        zoomBy(factor) {
+          state.targetZoom = Math.max(0.65, Math.min(2.15, (state.targetZoom ?? state.zoom) * factor));
+          if (state.targetYaw === null) {
+            state.targetYaw = state.yaw;
+            state.targetPitch = state.pitch;
+          }
+        },
+        setFullscreen(open) {
+          state.isFullscreen = open;
+          setTimeout(() => renderCanvas(open ? fullCanvas : mainCanvas), 30);
+        },
+        resizeAll() {
+          renderCanvas(state.isFullscreen ? fullCanvas : mainCanvas);
+        }
+      };
+    })();
+
+    window.campus3D = Lujiang3DEngine;
 
     /* Interactive Map Rendering */
     function renderBuildingDetail(bldgKey, routeSummaryHtml = "") {
@@ -2032,82 +2938,26 @@
       `;
 
       container.querySelectorAll(".flow-node[data-bldg]").forEach((node) => {
-        node.addEventListener("click", () => {
-          const bldgKey = node.dataset.bldg;
-          const matchingSpot = document.querySelector(`#dynamic-beacons .hotspot[data-bldg="${bldgKey}"]`);
-          selectHotspot(bldgKey, matchingSpot);
-        });
+        node.addEventListener("click", () => selectHotspot(node.dataset.bldg));
       });
     }
 
     function applyRoute(routeKey) {
       const r = ROUTES[routeKey] || ROUTES.all;
 
-      // Update chips
       document.querySelectorAll(".route-chip").forEach((c) => {
         c.classList.toggle("active", c.dataset.route === routeKey);
       });
 
-      // Draw curved walkway path with moving traveler dot when a route is selected
-      const pathLayer = document.getElementById("dynamic-paths");
-      if (r.pathD) {
-        pathLayer.innerHTML = `
-          <g class="route-path-group">
-            <path class="route-path-halo" d="${r.pathD}" />
-            <path class="route-path" d="${r.pathD}" stroke="${r.pathColor || "#1F7A6E"}" />
-            <circle r="10" fill="#FFFFFF" stroke="${r.pathColor || "#1F7A6E"}" stroke-width="5">
-              <animateMotion dur="2.6s" repeatCount="indefinite" path="${r.pathD}" />
-            </circle>
-          </g>
-        `;
-      } else {
-        pathLayer.innerHTML = "";
-      }
-
-      // Draw clean pulsing beacons over buildings (separated translate & animation layers)
-      const beaconLayer = document.getElementById("dynamic-beacons");
-      beaconLayer.innerHTML = r.beacons
-        .map((b, idx) => {
-          const isMuted = b.color === "muted";
-          const dotColor = b.color === "teal" ? "#0F9D8A" : isMuted ? "#64748B" : "#FF6B2C";
-          const ringCls = b.color === "teal" ? "pulse-ring teal" : "pulse-ring";
-          const pillW = b.w || 180;
-          const halfW = pillW / 2;
-          const pillBg = isMuted ? "rgba(51, 65, 85, 0.88)" : "rgba(20, 41, 68, 0.94)";
-          const pulseHtml = isMuted
-            ? ""
-            : `<circle class="${ringCls}" cx="0" cy="0" r="18"/><circle class="${ringCls} delay" cx="0" cy="0" r="18"/>`;
-          const bobCls = isMuted ? "" : "pin-bob";
-
-          return `
-            <g class="hotspot" data-bldg="${b.bldg}" transform="translate(${b.x}, ${b.y})" role="button" tabindex="0" aria-label="${b.label}">
-              <g class="beacon-enter" style="animation-delay:${idx * 0.05}s;">
-                <rect x="${-halfW - 10}" y="-68" width="${pillW + 20}" height="88" fill="transparent"/>
-                ${pulseHtml}
-                <circle cx="0" cy="0" r="${isMuted ? 9 : 13}" fill="${dotColor}" stroke="#FFFFFF" stroke-width="4"/>
-                <g transform="translate(0, -24)">
-                  <g class="${bobCls}">
-                    <rect class="pill-rect" x="${-halfW}" y="-34" width="${pillW}" height="36" rx="18" fill="${pillBg}" stroke="#FFFFFF" stroke-width="2.5"/>
-                    <text x="0" y="-10" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF" style="pointer-events:none;">${b.label}</text>
-                  </g>
-                </g>
-              </g>
-            </g>`;
-        })
-        .join("");
-
+      Lujiang3DEngine.setRoute(routeKey, true);
       renderFlowCard(r.flowTitle, r.steps);
       renderBuildingDetail(r.focusBldg);
     }
 
-    function selectHotspot(bldgKey, clickedEl) {
+    function selectHotspot(bldgKey) {
       const b = BUILDINGS[bldgKey];
       if (!b) return;
-      document.querySelectorAll("#dynamic-beacons .hotspot").forEach((el) => {
-        const isSelected = clickedEl ? el === clickedEl : el.dataset.bldg === bldgKey;
-        el.classList.toggle("selected", isSelected);
-        el.classList.toggle("dimmed", !isSelected);
-      });
+      Lujiang3DEngine.selectBldg(bldgKey);
       renderBuildingDetail(bldgKey);
       const card = document.getElementById("map-detail-card");
       card.classList.remove("flash");
@@ -2190,25 +3040,6 @@
       { passive: true }
     );
 
-    // Event delegation on SVG for click & keyboard accessibility
-    const campusSvg = document.getElementById("campus-svg");
-    campusSvg.addEventListener("click", (e) => {
-      const spot = e.target.closest(".hotspot");
-      if (spot && spot.dataset.bldg) {
-        e.stopPropagation();
-        selectHotspot(spot.dataset.bldg, spot);
-      }
-    });
-    campusSvg.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        const spot = e.target.closest(".hotspot");
-        if (spot && spot.dataset.bldg) {
-          e.preventDefault();
-          selectHotspot(spot.dataset.bldg, spot);
-        }
-      }
-    });
-
     // Main tab click
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -2237,6 +3068,13 @@
       chip.addEventListener("click", () => applyRoute(chip.dataset.route));
     });
 
+    // 3D Viewer controls
+    document.getElementById("btn-auto-orbit").addEventListener("click", () => Lujiang3DEngine.toggleAutoOrbit());
+    document.getElementById("btn-reset-view").addEventListener("click", () => Lujiang3DEngine.resetView());
+    document.getElementById("btn-top-view").addEventListener("click", () => Lujiang3DEngine.topView());
+    document.getElementById("btn-zoom-in").addEventListener("click", () => Lujiang3DEngine.zoomBy(1.18));
+    document.getElementById("btn-zoom-out").addEventListener("click", () => Lujiang3DEngine.zoomBy(0.85));
+
     // Lightbox events with focus restoration & Esc support
     const lightbox = document.getElementById("map-lightbox");
     const openLightboxBtn = document.getElementById("btn-open-lightbox");
@@ -2245,18 +3083,17 @@
     function openLightbox() {
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
+      Lujiang3DEngine.setFullscreen(true);
       closeLightboxBtn.focus();
     }
     function closeLightbox() {
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
+      Lujiang3DEngine.setFullscreen(false);
       openLightboxBtn.focus();
     }
     openLightboxBtn.addEventListener("click", openLightbox);
     closeLightboxBtn.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && lightbox.classList.contains("open")) {
         closeLightbox();
@@ -2268,6 +3105,7 @@
     updateLiveScheduleStatus();
     revealVisibleStaggerItems();
     renderClass("312");
+    Lujiang3DEngine.init();
     applyRoute("all");
     bindLinkButton(document.getElementById("link-feedback"), RESOURCE_LINKS.feedbackForm, "線上回饋單尚未開放");
     bindLinkButton(document.getElementById("link-full-pdf"), RESOURCE_LINKS.fullHandbook, "完整手冊 PDF 尚未上傳");
