@@ -1750,8 +1750,8 @@
       all: {
         path3d: [],
         pathColor: "#1F7A6E",
-        camYaw: 0.24,
-        camPitch: 0.62,
+        camYaw: 0.28,
+        camPitch: 0.70,
         beacons: [
           { bldg: "yanjiu", color: "orange", label: "🏛️ 研究大樓 7F（主會場／議課）" },
           { bldg: "yunai", color: "orange", label: "🏫 耘愛樓 5F（617・618）" },
@@ -2049,76 +2049,81 @@
      * ===================================================================== */
     const Lujiang3DEngine = (() => {
       /*
-       * 依「115學年度校園規劃配置圖(95班)-1150804」精準還原 8 棟建築位置、座向、長寬與樓層高度：
-       * - 北側橫向：研究大樓 (7F 最高, x:-96..14, z:-116..-74) ＋ 耘愛樓 (5F, x:24..116, z:-108..-70)
-       * - 西側縱向：八德樓 (5F, x:-152..-112, z:-90..6) ＋ 四維樓 (5F, x:-152..-114, z:30..112)
-       * - 東側縱向：忠孝樓 (4F 全校最長棟, x:130..168, z:-110..94) ＋ 仁愛樓 (2F 小棟, x:88..118, z:-46..-12)
-       * - 南側橫向：鷺江樓 (5F 活動中心大屋頂, x:-100..12, z:64..116) ＋ 和平樓 (4F, x:22..116, z:66..104)
+       * 仿 Google Maps 3D 衛星實景建築模型（僅保留校園核心建築、連通道與中庭投影，移除外圍背景與雜訊）
+       * 依「115學年度校園規劃配置圖(95班)-1150804」與實景座向建立：
+       * - 研究大樓 (7F 最高主棟 + 1F司令台 + 屋頂光電/機房)
+       * - 耘愛樓 (5F + 屋頂太陽能光電板陣列)
+       * - 鷺江樓 (5F + 6F挑高活動中心真圓弧拱頂 + 南側正門玄關)
+       * - 和平樓 (4F + 連接梯)、忠孝樓 (4F 全校最長東側棟)、八德樓 (5F)、四維樓 (5F)、仁愛樓 (2F)
        */
       const MODELS = {
         yanjiu: {
           center: [-41, 70, -95],
           parts: [
-            { x0: -96, x1: 14, y0: 0, y1: 68, z0: -116, z1: -74, wall: "#EFE9DD", roof: "#DCE4EE", floors: 7, trim: "#3E5E82", style: "porthole" },
-            { x0: -60, x1: -16, y0: 0, y1: 12, z0: -74, z1: -62, wall: "#E5ECF3", roof: "#365C82", floors: 1, trim: "#1E3A5F", style: "gate" },
-            { x0: 0, x1: 14, y0: 68, y1: 73, z0: -114, z1: -76, wall: "#DDE7E5", roof: "#2A7A70", floors: 0, trim: "#1F7A6E", style: "elevator" }
+            { x0: -96, x1: 14, y0: 0, y1: 68, z0: -116, z1: -74, wall: "#EAE4D8", roof: "#CDD4DA", floors: 7, trim: "#415F7E", style: "porthole", roofDetail: "solar", hasMech: true },
+            { x0: -60, x1: -16, y0: 0, y1: 12, z0: -74, z1: -62, wall: "#E2E8EE", roof: "#4B6E91", floors: 1, trim: "#1E3A5F", style: "gate" },
+            { x0: 0, x1: 14, y0: 68, y1: 74, z0: -114, z1: -76, wall: "#DCE5E3", roof: "#2A7A70", floors: 0, trim: "#1F7A6E", style: "elevator" }
           ]
         },
         yunai: {
           center: [70, 50, -89],
           parts: [
-            { x0: 24, x1: 116, y0: 0, y1: 48, z0: -108, z1: -70, wall: "#F1ECE2", roof: "#D7E6DF", floors: 5, trim: "#4D8A73", style: "planter" },
-            { x0: 34, x1: 106, y0: 48, y1: 52, z0: -102, z1: -76, wall: "#2B4C65", roof: "#1E3A5F", floors: 0, trim: "#1E3A5F", style: "solar" }
+            { x0: 24, x1: 116, y0: 0, y1: 48, z0: -108, z1: -70, wall: "#ECE6DA", roof: "#C7D7CE", floors: 5, trim: "#49846D", style: "planter", roofDetail: "solar", hasMech: true }
           ]
         },
         renai: {
           center: [103, 24, -29],
           parts: [
-            { x0: 88, x1: 118, y0: 0, y1: 22, z0: -46, z1: -12, wall: "#EEE8DA", roof: "#DDD8CC", floors: 2, trim: "#6F8A7B", style: "std" }
+            { x0: 88, x1: 118, y0: 0, y1: 22, z0: -46, z1: -12, wall: "#E9E3D5", roof: "#D1CEC6", floors: 2, trim: "#698274", style: "std" }
           ]
         },
         zhongxiao: {
           center: [149, 40, -8],
           parts: [
-            { x0: 130, x1: 168, y0: 0, y1: 38, z0: -110, z1: 94, wall: "#EFE9DC", roof: "#D8E4DD", floors: 4, trim: "#4F8770", style: "planter" },
-            { x0: 168, x1: 178, y0: 0, y1: 14, z0: -12, z1: 24, wall: "#E7EFF6", roof: "#36658E", floors: 1, trim: "#1E3A5F", style: "gate" }
+            { x0: 130, x1: 168, y0: 0, y1: 38, z0: -110, z1: 94, wall: "#EAE4D7", roof: "#C9D5CD", floors: 4, trim: "#4C806B", style: "planter", roofDetail: "mech", hasMech: true },
+            { x0: 168, x1: 178, y0: 0, y1: 14, z0: -12, z1: 24, wall: "#E3EBF2", roof: "#3F678E", floors: 1, trim: "#1E3A5F", style: "gate" }
           ]
         },
         heping: {
           center: [69, 40, 85],
           parts: [
-            { x0: 22, x1: 116, y0: 0, y1: 38, z0: 66, z1: 104, wall: "#F0EAD9", roof: "#D9E4DC", floors: 4, trim: "#588C75", style: "planter" },
-            { x0: 14, x1: 22, y0: 0, y1: 26, z0: 76, z1: 96, wall: "#E5E0D4", roof: "#93ACA0", floors: 2, trim: "#588C75", style: "std" },
-            { x0: 58, x1: 80, y0: 38, y1: 43, z0: 74, z1: 94, wall: "#E6E0D2", roof: "#8DA89B", floors: 0, trim: "#588C75", style: "cap" }
+            { x0: 22, x1: 116, y0: 0, y1: 38, z0: 66, z1: 104, wall: "#EBE5D6", roof: "#CAD6CE", floors: 4, trim: "#53846F", style: "planter", roofDetail: "mech" },
+            { x0: 58, x1: 80, y0: 38, y1: 43, z0: 74, z1: 94, wall: "#E2DCD0", roof: "#89A396", floors: 0, trim: "#53846F", style: "cap" }
           ]
         },
         lujiang: {
-          center: [-44, 60, 90],
+          center: [-44, 62, 90],
           parts: [
-            { x0: -100, x1: 12, y0: 0, y1: 50, z0: 64, z1: 116, wall: "#EFEAE0", roof: "#BCE0D0", floors: 5, trim: "#3E8B78", style: "planter" },
-            { x0: -82, x1: -6, y0: 50, y1: 57, z0: 70, z1: 110, wall: "#7EC0A8", roof: "#9FD6C1", floors: 0, trim: "#3E8B78", style: "vault" },
-            { x0: -64, x1: -24, y0: 57, y1: 62, z0: 76, z1: 104, wall: "#6EB09A", roof: "#B1E2CD", floors: 0, trim: "#3E8B78", style: "vault" },
-            { x0: -60, x1: -28, y0: 0, y1: 14, z0: 116, z1: 126, wall: "#E6EEF5", roof: "#3E8B78", floors: 1, trim: "#1F7A6E", style: "gate" }
+            { x0: -100, x1: 12, y0: 0, y1: 50, z0: 64, z1: 116, wall: "#EAE4D9", roof: "#B4D2C5", floors: 5, trim: "#3E8472", style: "planter" },
+            { x0: -88, x1: 0, y0: 50, y1: 63, z0: 70, z1: 110, wall: "#7AB49F", roof: "#9CC9B7", floors: 0, trim: "#3E8472", style: "barrel" },
+            { x0: -60, x1: -28, y0: 0, y1: 14, z0: 116, z1: 126, wall: "#E2EAF1", roof: "#3E8472", floors: 1, trim: "#1F7A6E", style: "gate" }
           ]
         },
         siwei: {
           center: [-133, 48, 71],
           parts: [
-            { x0: -152, x1: -114, y0: 0, y1: 46, z0: 30, z1: 112, wall: "#ECE6D8", roof: "#CEDFD5", floors: 5, trim: "#588B76", style: "std" }
+            { x0: -152, x1: -114, y0: 0, y1: 46, z0: 30, z1: 112, wall: "#E8E2D4", roof: "#C7D5CC", floors: 5, trim: "#53826E", style: "std", roofDetail: "mech" }
           ]
         },
         bade: {
           center: [-132, 48, -42],
           parts: [
-            { x0: -152, x1: -112, y0: 0, y1: 46, z0: -90, z1: 6, wall: "#EFE8DA", roof: "#D5E0EA", floors: 5, trim: "#516F8E", style: "std" },
-            { x0: -148, x1: -116, y0: 46, y1: 55, z0: -86, z1: -64, wall: "#E6E1D6", roof: "#7EB9A5", floors: 1, trim: "#3E8B78", style: "cap" }
+            { x0: -152, x1: -112, y0: 0, y1: 46, z0: -90, z1: 6, wall: "#EAE3D6", roof: "#CCD6DF", floors: 5, trim: "#4F6C8A", style: "std", roofDetail: "mech" },
+            { x0: -148, x1: -116, y0: 46, y1: 55, z0: -86, z1: -64, wall: "#E3DED2", roof: "#7EB2A0", floors: 1, trim: "#3E8472", style: "cap" }
           ]
         }
       };
 
+      // 各棟之間的 1F~2F 連接穿堂／走廊量體（維持 BSP 空間分離）
+      const BRIDGES = {
+        yanjiu_yunai: { x0: 14, x1: 24, y0: 0, y1: 16, z0: -98, z1: -82, wall: "#E5E1D6", roof: "#C5D1CA", floors: 2, trim: "#49846D", style: "std" },
+        lujiang_heping: { x0: 12, x1: 22, y0: 0, y1: 24, z0: 74, z1: 96, wall: "#E5E0D5", roof: "#BACBC2", floors: 2, trim: "#53846F", style: "std" },
+        heping_zhongxiao: { x0: 116, x1: 130, y0: 0, y1: 12, z0: 72, z1: 90, wall: "#E5E0D5", roof: "#C5D1CA", floors: 1, trim: "#4C806B", style: "std" }
+      };
+
       const state = {
-        yaw: 0.24,
-        pitch: 0.62,
+        yaw: 0.28,
+        pitch: 0.70,
         zoom: 1.0,
         targetYaw: null,
         targetPitch: null,
@@ -2196,21 +2201,20 @@
         const floors = part.floors || 0;
         if (floors <= 0) return;
 
-        // 水平樓層窗帶與植栽帶
+        // 寫實立面窗格（含水平窗帶、直向窗框分隔與陽台飾條）
         for (let f = 0; f < floors; f++) {
-          const vTop = (f + 0.25) / floors;
+          const vTop = (f + 0.24) / floors;
           const vBot = (f + 0.68) / floors;
           const isTopPorthole = part.style === "porthole" && f === 0;
 
           if (isTopPorthole) {
-            // 研究大樓頂層特色幾何框線
             const cnt = 5;
-            ctx.fillStyle = shadeHex("#4A6A8A", shade);
+            ctx.fillStyle = shadeHex("#435E7A", shade);
             for (let k = 0; k < cnt; k++) {
               const u0 = 0.09 + k * 0.175;
               const u1 = u0 + 0.11;
-              const q0 = quadPoint(pTL, pTR, pBR, pBL, u0, 0.22);
-              const q1 = quadPoint(pTL, pTR, pBR, pBL, u1, 0.22);
+              const q0 = quadPoint(pTL, pTR, pBR, pBL, u0, 0.20);
+              const q1 = quadPoint(pTL, pTR, pBR, pBL, u1, 0.20);
               const q2 = quadPoint(pTL, pTR, pBR, pBL, u1, 0.72);
               const q3 = quadPoint(pTL, pTR, pBR, pBL, u0, 0.72);
               ctx.beginPath();
@@ -2222,12 +2226,11 @@
               ctx.fill();
             }
           } else {
-            // 玻璃窗帶
-            const q0 = quadPoint(pTL, pTR, pBR, pBL, 0.08, vTop);
-            const q1 = quadPoint(pTL, pTR, pBR, pBL, 0.92, vTop);
-            const q2 = quadPoint(pTL, pTR, pBR, pBL, 0.92, vBot);
-            const q3 = quadPoint(pTL, pTR, pBR, pBL, 0.08, vBot);
-            ctx.fillStyle = part.style === "elevator" ? shadeHex("#2C8A7E", shade) : shadeHex("#567494", shade);
+            const q0 = quadPoint(pTL, pTR, pBR, pBL, 0.07, vTop);
+            const q1 = quadPoint(pTL, pTR, pBR, pBL, 0.93, vTop);
+            const q2 = quadPoint(pTL, pTR, pBR, pBL, 0.93, vBot);
+            const q3 = quadPoint(pTL, pTR, pBR, pBL, 0.07, vBot);
+            ctx.fillStyle = part.style === "elevator" ? shadeHex("#2B7D72", shade) : shadeHex("#4E6985", shade);
             ctx.beginPath();
             ctx.moveTo(q0.x, q0.y);
             ctx.lineTo(q1.x, q1.y);
@@ -2235,14 +2238,30 @@
             ctx.lineTo(q3.x, q3.y);
             ctx.closePath();
             ctx.fill();
+
+            // 細緻窗框分隔線
+            const faceW = Math.hypot(pTR.x - pTL.x, pTR.y - pTL.y);
+            if (faceW > 38) {
+              const cols = Math.min(8, Math.max(3, Math.floor(faceW / 18)));
+              ctx.strokeStyle = shadeHex(part.wall, shade * 0.96);
+              ctx.lineWidth = 0.85;
+              for (let c = 1; c < cols; c++) {
+                const u = 0.07 + (0.86 * c) / cols;
+                const m0 = quadPoint(pTL, pTR, pBR, pBL, u, vTop);
+                const m1 = quadPoint(pTL, pTR, pBR, pBL, u, vBot);
+                ctx.beginPath();
+                ctx.moveTo(m0.x, m0.y);
+                ctx.lineTo(m1.x, m1.y);
+                ctx.stroke();
+              }
+            }
           }
 
-          // 陽台／植栽飾條
           if (part.style === "planter" || part.style === "std") {
-            const b0 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.95, vBot + 0.04));
-            const b1 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.95, vBot + 0.04));
-            const b2 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.98, vBot + 0.14));
-            const b3 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.98, vBot + 0.14));
+            const b0 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.95, vBot + 0.03));
+            const b1 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.95, vBot + 0.03));
+            const b2 = quadPoint(pTL, pTR, pBR, pBL, 0.95, Math.min(0.98, vBot + 0.13));
+            const b3 = quadPoint(pTL, pTR, pBR, pBL, 0.05, Math.min(0.98, vBot + 0.13));
             ctx.fillStyle = shadeHex(part.trim, shade);
             ctx.beginPath();
             ctx.moveTo(b0.x, b0.y);
@@ -2255,11 +2274,158 @@
         }
       }
 
+      function drawRoofDetails(ctx, p0, p1, p2, p3, part, isSelected) {
+        // 屋頂內縮水泥防水層與女兒牆立體層次
+        const inset = [
+          quadPoint(p0, p1, p2, p3, 0.07, 0.07),
+          quadPoint(p0, p1, p2, p3, 0.93, 0.07),
+          quadPoint(p0, p1, p2, p3, 0.93, 0.93),
+          quadPoint(p0, p1, p2, p3, 0.07, 0.93)
+        ];
+        ctx.save();
+        ctx.fillStyle = isSelected ? "rgba(255, 224, 178, 0.65)" : "rgba(180, 190, 186, 0.35)";
+        ctx.strokeStyle = isSelected ? "rgba(192, 122, 45, 0.65)" : shadeHex(part.trim, 0.95);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(inset[0].x, inset[0].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(inset[i].x, inset[i].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = isSelected ? 0.85 : 0.32;
+        ctx.stroke();
+        ctx.restore();
+
+        // 太陽光電板陣列（Google Maps 3D 寫實屋頂特徵）
+        if (part.roofDetail === "solar") {
+          const isWideX = (part.x1 - part.x0) >= (part.z1 - part.z0);
+          const rows = isWideX ? 2 : 4;
+          const cols = isWideX ? 4 : 2;
+          ctx.save();
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const u0 = 0.14 + (c / cols) * 0.72;
+              const u1 = u0 + (0.72 / cols) * 0.82;
+              const v0 = 0.18 + (r / rows) * 0.64;
+              const v1 = v0 + (0.64 / rows) * 0.74;
+              const s0 = quadPoint(p0, p1, p2, p3, u0, v0);
+              const s1 = quadPoint(p0, p1, p2, p3, u1, v0);
+              const s2 = quadPoint(p0, p1, p2, p3, u1, v1);
+              const s3 = quadPoint(p0, p1, p2, p3, u0, v1);
+              ctx.fillStyle = "#264666";
+              ctx.strokeStyle = "#8AA5BD";
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(s0.x, s0.y);
+              ctx.lineTo(s1.x, s1.y);
+              ctx.lineTo(s2.x, s2.y);
+              ctx.lineTo(s3.x, s3.y);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        } else if (part.roofDetail === "mech") {
+          const m0 = quadPoint(p0, p1, p2, p3, 0.36, 0.32);
+          const m1 = quadPoint(p0, p1, p2, p3, 0.56, 0.32);
+          const m2 = quadPoint(p0, p1, p2, p3, 0.56, 0.62);
+          const m3 = quadPoint(p0, p1, p2, p3, 0.36, 0.62);
+          ctx.save();
+          ctx.fillStyle = "rgba(125, 138, 146, 0.48)";
+          ctx.beginPath();
+          ctx.moveTo(m0.x, m0.y);
+          ctx.lineTo(m1.x, m1.y);
+          ctx.lineTo(m2.x, m2.y);
+          ctx.lineTo(m3.x, m3.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 繪製鷺江樓 5F 活動中心真實 3D 弧形拱頂（Barrel Vault）
+      function drawBarrelVault(ctx, part, bldgKey, isSelected, metrics) {
+        const { x0, x1, y0, y1, z0, z1, wall, roof } = part;
+        const { camX, camY, camZ } = metrics;
+        const segs = 8;
+        const zMid = (z0 + z1) * 0.5;
+        const halfZ = (z1 - z0) * 0.5;
+        const archH = y1 - y0;
+
+        const profile = [];
+        for (let i = 0; i <= segs; i++) {
+          const theta = Math.PI * (1 - i / segs);
+          const z = zMid - Math.cos(theta) * halfZ;
+          const y = y0 + Math.sin(theta) * archH;
+          profile.push({ y, z });
+        }
+
+        const stripIndices = [];
+        for (let i = 0; i < segs; i++) stripIndices.push(i);
+        if (camZ < zMid) stripIndices.reverse();
+
+        const strokeCol = isSelected ? "#C07A2D" : "rgba(30, 58, 95, 0.32)";
+        const drawEndCap = (x, nx, shade) => {
+          if ((camX - x) * nx <= 0) return;
+          const pts = profile.map((p) => projectPoint(x, p.y, p.z, metrics));
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          ctx.fillStyle = isSelected ? "#FFE7C2" : shadeHex(wall, shade);
+          ctx.fill();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = isSelected ? 2 : 1;
+          ctx.stroke();
+          state.hitRegions.push({ bldg: bldgKey, pts });
+        };
+
+        for (const i of stripIndices) {
+          const pA = profile[i];
+          const pB = profile[i + 1];
+          const my = (pA.y + pB.y) * 0.5;
+          const mz = (pA.z + pB.z) * 0.5;
+          const ny = my - y0;
+          const nz = mz - zMid;
+          const len = Math.hypot(ny, nz) || 1;
+          const nY = ny / len;
+          const nZ = nz / len;
+
+          if ((camY - my) * nY + (camZ - mz) * nZ <= 0) continue;
+
+          const q0 = projectPoint(x0, pA.y, pA.z, metrics);
+          const q1 = projectPoint(x1, pA.y, pA.z, metrics);
+          const q2 = projectPoint(x1, pB.y, pB.z, metrics);
+          const q3 = projectPoint(x0, pB.y, pB.z, metrics);
+          const pts = [q0, q1, q2, q3];
+
+          const sunFactor = Math.max(0.76, Math.min(1.06, 0.86 + nY * 0.18 + nZ * 0.08));
+          ctx.beginPath();
+          ctx.moveTo(q0.x, q0.y);
+          ctx.lineTo(q1.x, q1.y);
+          ctx.lineTo(q2.x, q2.y);
+          ctx.lineTo(q3.x, q3.y);
+          ctx.closePath();
+          ctx.fillStyle = isSelected ? shadeHex("#F6D6A3", sunFactor) : shadeHex(roof, sunFactor);
+          ctx.fill();
+          ctx.strokeStyle = isSelected ? "rgba(192, 122, 45, 0.75)" : "rgba(62, 132, 114, 0.38)";
+          ctx.lineWidth = isSelected ? 1.5 : 0.8;
+          ctx.stroke();
+          state.hitRegions.push({ bldg: bldgKey, pts });
+        }
+
+        drawEndCap(x0, -1, 0.98);
+        drawEndCap(x1, 1, 0.85);
+      }
+
       function drawBoxPart(ctx, part, bldgKey, isSelected, metrics) {
-        const { x0, x1, y0, y1, z0, z1, wall, roof, trim } = part;
+        if (part.style === "barrel") {
+          drawBarrelVault(ctx, part, bldgKey, isSelected, metrics);
+          return;
+        }
+        const { x0, x1, y0, y1, z0, z1, wall, roof } = part;
         const { camX, camY, camZ } = metrics;
 
-        // 8 個頂點
         const v000 = projectPoint(x0, y0, z0, metrics);
         const v100 = projectPoint(x1, y0, z0, metrics);
         const v101 = projectPoint(x1, y0, z1, metrics);
@@ -2273,53 +2439,12 @@
         const cy = (y0 + y1) * 0.5;
         const cz = (z0 + z1) * 0.5;
 
-        // 5 個可能可見面（底面 y0 貼地不需繪製）
         const faces = [
-          {
-            name: "south",
-            fc: [cx, cy, z1],
-            n: [0, 0, 1],
-            pts: [v011, v111, v101, v001], // TL, TR, BR, BL
-            baseColor: wall,
-            shade: 0.94,
-            isWall: true
-          },
-          {
-            name: "north",
-            fc: [cx, cy, z0],
-            n: [0, 0, -1],
-            pts: [v110, v010, v000, v100],
-            baseColor: wall,
-            shade: 0.78,
-            isWall: true
-          },
-          {
-            name: "east",
-            fc: [x1, cy, cz],
-            n: [1, 0, 0],
-            pts: [v111, v110, v100, v101],
-            baseColor: wall,
-            shade: 0.85,
-            isWall: true
-          },
-          {
-            name: "west",
-            fc: [x0, cy, cz],
-            n: [-1, 0, 0],
-            pts: [v010, v011, v001, v000],
-            baseColor: wall,
-            shade: 1.0,
-            isWall: true
-          },
-          {
-            name: "top",
-            fc: [cx, y1, cz],
-            n: [0, 1, 0],
-            pts: [v010, v110, v111, v011],
-            baseColor: roof,
-            shade: 1.03,
-            isWall: false
-          }
+          { name: "south", fc: [cx, cy, z1], n: [0, 0, 1], pts: [v011, v111, v101, v001], baseColor: wall, shade: 0.93, isWall: true },
+          { name: "north", fc: [cx, cy, z0], n: [0, 0, -1], pts: [v110, v010, v000, v100], baseColor: wall, shade: 0.76, isWall: true },
+          { name: "east", fc: [x1, cy, cz], n: [1, 0, 0], pts: [v111, v110, v100, v101], baseColor: wall, shade: 0.84, isWall: true },
+          { name: "west", fc: [x0, cy, cz], n: [-1, 0, 0], pts: [v010, v011, v001, v000], baseColor: wall, shade: 1.0, isWall: true },
+          { name: "top", fc: [cx, y1, cz], n: [0, 1, 0], pts: [v010, v110, v111, v011], baseColor: roof, shade: 1.03, isWall: false }
         ];
 
         const strokeCol = isSelected ? "#C07A2D" : "rgba(30, 58, 95, 0.34)";
@@ -2340,23 +2465,7 @@
           if (f.isWall) {
             drawWallDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, f.shade);
           } else {
-            // 屋頂女兒牆內框線，提升模型立體質感
-            const inset = [
-              lerpPt(f.pts[0], f.pts[2], 0.08),
-              lerpPt(f.pts[1], f.pts[3], 0.08),
-              lerpPt(f.pts[2], f.pts[0], 0.08),
-              lerpPt(f.pts[3], f.pts[1], 0.08)
-            ];
-            ctx.save();
-            ctx.strokeStyle = isSelected ? "rgba(192, 122, 45, 0.55)" : shadeHex(trim, 0.95);
-            ctx.globalAlpha = isSelected ? 0.8 : 0.25;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(inset[0].x, inset[0].y);
-            for (let i = 1; i < 4; i++) ctx.lineTo(inset[i].x, inset[i].y);
-            ctx.closePath();
-            ctx.stroke();
-            ctx.restore();
+            drawRoofDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, isSelected);
           }
 
           ctx.strokeStyle = strokeCol;
@@ -2364,8 +2473,37 @@
           ctx.lineJoin = "round";
           ctx.stroke();
 
-          state.hitRegions.push({ bldg: bldgKey, pts: f.pts });
+          if (bldgKey) state.hitRegions.push({ bldg: bldgKey, pts: f.pts });
         }
+      }
+
+      // Google Maps 3D 方向性地面投影陰影（建立強烈立體空間深度）
+      function drawCastShadows(ctx, metrics) {
+        ctx.save();
+        for (const [key, m] of Object.entries(MODELS)) {
+          const p = m.parts[0];
+          const h = p.y1;
+          const sx = h * 0.44;
+          const sz = -h * 0.28;
+          const isSelected = state.selectedBldg === key;
+
+          const pts = [
+            projectPoint(p.x0, 0.2, p.z0, metrics),
+            projectPoint(p.x1, 0.2, p.z0, metrics),
+            projectPoint(p.x1 + sx, 0.2, p.z0 + sz, metrics),
+            projectPoint(p.x1 + sx, 0.2, p.z1 + sz, metrics),
+            projectPoint(p.x0 + sx, 0.2, p.z1 + sz, metrics),
+            projectPoint(p.x0, 0.2, p.z1, metrics)
+          ];
+
+          ctx.fillStyle = isSelected ? "rgba(192, 122, 45, 0.22)" : "rgba(28, 46, 68, 0.13)";
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       function drawBuilding(ctx, bldgKey, metrics) {
@@ -2373,33 +2511,13 @@
         if (!m) return;
         const isSelected = state.selectedBldg === bldgKey;
 
-        // 先畫地面柔和小陰影（僅貼合建築投影，不畫雜亂背景）
-        const p0 = m.parts[0];
-        const s0 = projectPoint(p0.x0 - 4, 0, p0.z0 - 4, metrics);
-        const s1 = projectPoint(p0.x1 + 4, 0, p0.z0 - 4, metrics);
-        const s2 = projectPoint(p0.x1 + 4, 0, p0.z1 + 4, metrics);
-        const s3 = projectPoint(p0.x0 - 4, 0, p0.z1 + 4, metrics);
-        ctx.save();
-        ctx.fillStyle = isSelected ? "rgba(192, 122, 45, 0.22)" : "rgba(30, 58, 95, 0.08)";
-        ctx.beginPath();
-        ctx.moveTo(s0.x, s0.y);
-        ctx.lineTo(s1.x, s1.y);
-        ctx.lineTo(s2.x, s2.y);
-        ctx.lineTo(s3.x, s3.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        // 依攝影機方位排序同一棟的附屬量體，確保 360° 旋轉無遮擋錯誤
         let orderedParts = m.parts;
         if (bldgKey === "yanjiu") {
           orderedParts = metrics.camZ < -74 ? [m.parts[1], m.parts[0], m.parts[2]] : [m.parts[0], m.parts[2], m.parts[1]];
         } else if (bldgKey === "zhongxiao" && metrics.camX < 168) {
           orderedParts = [m.parts[1], m.parts[0]];
         } else if (bldgKey === "lujiang" && metrics.camZ < 116) {
-          orderedParts = [m.parts[3], m.parts[0], m.parts[1], m.parts[2]];
-        } else if (bldgKey === "heping" && metrics.camX > 22) {
-          orderedParts = [m.parts[1], m.parts[0], m.parts[2]];
+          orderedParts = [m.parts[2], m.parts[0], m.parts[1]];
         }
         for (const part of orderedParts) {
           drawBoxPart(ctx, part, bldgKey, isSelected, metrics);
@@ -2407,36 +2525,48 @@
       }
 
       function drawSubtleCourtyardTrack(ctx, metrics) {
-        // 極簡中庭操場參考線（依配置圖位於研究大樓南側、八德樓東側、鷺江樓北側）
-        const steps = 36;
-        const pts = [];
+        // 極簡中庭參考底座（僅保留「口」字型圍合內的操場跑道與球場，移除所有外圍景物與雜訊）
+        const steps = 40;
+        const outer = [];
+        const inner = [];
         for (let i = 0; i <= steps; i++) {
           const a = (i / steps) * Math.PI * 2;
-          const x = -40 + Math.cos(a) * 52;
-          const z = -4 + Math.sin(a) * 36;
-          pts.push(projectPoint(x, 0.5, z, metrics));
+          outer.push(projectPoint(-40 + Math.cos(a) * 54, 0.4, -4 + Math.sin(a) * 38, metrics));
+          inner.push(projectPoint(-40 + Math.cos(a) * 38, 0.4, -4 + Math.sin(a) * 23, metrics));
         }
         ctx.save();
-        ctx.strokeStyle = "rgba(44, 82, 130, 0.16)";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
+        // 淺藍色操場跑道環帶
+        ctx.fillStyle = "rgba(86, 146, 198, 0.22)";
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.moveTo(outer[0].x, outer[0].y);
+        for (let i = 1; i < outer.length; i++) ctx.lineTo(outer[i].x, outer[i].y);
+        ctx.closePath();
+        ctx.moveTo(inner[0].x, inner[0].y);
+        for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i].x, inner[i].y);
+        ctx.closePath();
+        ctx.fill("evenodd");
+
+        ctx.strokeStyle = "rgba(44, 82, 130, 0.24)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(outer[0].x, outer[0].y);
+        for (let i = 1; i < outer.length; i++) ctx.lineTo(outer[i].x, outer[i].y);
         ctx.stroke();
 
-        // 耘愛樓與和平樓之間籃球場參考線
-        const c0 = projectPoint(36, 0.5, 4, metrics);
-        const c1 = projectPoint(98, 0.5, 4, metrics);
-        const c2 = projectPoint(98, 0.5, 44, metrics);
-        const c3 = projectPoint(36, 0.5, 44, metrics);
-        ctx.strokeStyle = "rgba(44, 82, 130, 0.11)";
+        // 中庭球場淡色標示
+        const c0 = projectPoint(36, 0.4, 4, metrics);
+        const c1 = projectPoint(98, 0.4, 4, metrics);
+        const c2 = projectPoint(98, 0.4, 44, metrics);
+        const c3 = projectPoint(36, 0.4, 44, metrics);
+        ctx.fillStyle = "rgba(95, 146, 178, 0.14)";
+        ctx.strokeStyle = "rgba(44, 82, 130, 0.16)";
         ctx.beginPath();
         ctx.moveTo(c0.x, c0.y);
         ctx.lineTo(c1.x, c1.y);
         ctx.lineTo(c2.x, c2.y);
         ctx.lineTo(c3.x, c3.y);
         ctx.closePath();
+        ctx.fill();
         ctx.stroke();
         ctx.restore();
       }
@@ -2455,22 +2585,34 @@
         };
 
         const drawCenterNorth = () => {
-          if (camX < 19) {
+          if (camX < 14) {
             drawBuilding(ctx, "yunai", metrics);
+            drawBoxPart(ctx, BRIDGES.yanjiu_yunai, "yanjiu", false, metrics);
             drawBuilding(ctx, "yanjiu", metrics);
+          } else if (camX > 24) {
+            drawBuilding(ctx, "yanjiu", metrics);
+            drawBoxPart(ctx, BRIDGES.yanjiu_yunai, "yanjiu", false, metrics);
+            drawBuilding(ctx, "yunai", metrics);
           } else {
             drawBuilding(ctx, "yanjiu", metrics);
             drawBuilding(ctx, "yunai", metrics);
+            drawBoxPart(ctx, BRIDGES.yanjiu_yunai, "yanjiu", false, metrics);
           }
         };
 
         const drawCenterSouth = () => {
-          if (camX < 17) {
+          if (camX < 12) {
             drawBuilding(ctx, "heping", metrics);
+            drawBoxPart(ctx, BRIDGES.lujiang_heping, "lujiang", false, metrics);
             drawBuilding(ctx, "lujiang", metrics);
+          } else if (camX > 22) {
+            drawBuilding(ctx, "lujiang", metrics);
+            drawBoxPart(ctx, BRIDGES.lujiang_heping, "lujiang", false, metrics);
+            drawBuilding(ctx, "heping", metrics);
           } else {
             drawBuilding(ctx, "lujiang", metrics);
             drawBuilding(ctx, "heping", metrics);
+            drawBoxPart(ctx, BRIDGES.lujiang_heping, "lujiang", false, metrics);
           }
         };
 
@@ -2496,15 +2638,18 @@
 
         if (camX < -106) {
           drawEast();
+          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
           drawCenter();
           drawWest();
         } else if (camX > 124) {
           drawWest();
           drawCenter();
+          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
           drawEast();
         } else {
           drawWest();
           drawEast();
+          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
           drawCenter();
         }
       }
@@ -2709,6 +2854,7 @@
 
         state.hitRegions = [];
         drawSubtleCourtyardTrack(ctx, metrics);
+        drawCastShadows(ctx, metrics);
         drawBspCampus(ctx, metrics);
         const route = ROUTES[state.activeRoute] || ROUTES.all;
         draw3DRoutePath(ctx, route, metrics);
