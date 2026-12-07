@@ -1385,6 +1385,93 @@
       box-shadow: 0 2px 8px rgba(30, 58, 95, 0.2);
     }
 
+    .cal-ics-btn {
+      appearance: none;
+      border: 1px solid #C8D6E5;
+      background: #F0F5FA;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .cal-ics-btn:active { transform: scale(0.95); }
+
+    .quick-finder-results {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .finder-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid #DCE5F0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .finder-actions {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .finder-btn {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .finder-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .etiquette-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .etiquette-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FAF9F6;
+      border: 1px solid #ECE7DF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .etiquette-icon { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+
+    .wifi-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F3F8F6;
+      border: 1px solid #C8E2DA;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
     .grp-filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1692,7 +1779,7 @@
       <button class="nav-btn" data-tab="classes" data-idx="1">公開課班級</button>
       <button class="nav-btn" data-tab="venues" data-idx="2">互動地圖</button>
       <button class="nav-btn" data-tab="gallery" data-idx="3">鷺江風華</button>
-      <button class="nav-btn" data-tab="lecture" data-idx="4">講座回饋</button>
+      <button class="nav-btn" data-tab="lecture" data-idx="4">講座指南</button>
     </div>
   </nav>
 
@@ -1706,6 +1793,7 @@
       <div class="role-bar stagger-item">
         <div class="role-bar-title">
           <span>🎯 選擇您的場次（自動標記專屬教室與動線）</span>
+          <button type="button" class="cal-ics-btn" id="btn-add-calendar">📅 加入行事曆</button>
         </div>
         <div class="role-pills" id="role-pills">
           <button type="button" class="role-pill active" data-role="all">全部總覽</button>
@@ -1827,9 +1915,9 @@
             <div>
               <div class="event-title">
                 賦歸
-                <button type="button" class="mini-jump" onclick="switchTab('lecture')">✍️ 填寫回饋</button>
+                <button type="button" class="mini-jump" onclick="jumpToMapRoute('parking')">🚗 離校／停車指引</button>
               </div>
-              <div class="event-desc">感謝蒞臨指導，敬請填寫線上回饋單</div>
+              <div class="event-desc">感謝蒞臨指導，祝平安順心</div>
             </div>
           </li>
         </ul>
@@ -1843,6 +1931,15 @@
     <!-- 分頁 2：公開課班級 -->
     <section id="tab-classes" class="panel">
       <h2 class="section-title">公開課班級與內觀名單</h2>
+
+      <!-- 跨三班快找自己在哪一班／哪一組 -->
+      <div class="card" style="padding:12px 14px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:7px;">
+          🔎 跨班快查：不知道被分在哪一班？輸入姓名或學校立即定位
+        </div>
+        <input type="search" id="global-obs-search" class="obs-filter-input" style="margin-bottom:0;" placeholder="例如：秀朗、三峽、王、蔡..." aria-label="跨班搜尋內觀教師姓名或學校" />
+        <div id="global-obs-results" class="quick-finder-results"></div>
+      </div>
 
       <div class="class-pills">
         <button class="class-pill active" data-class="312">
@@ -1998,13 +2095,13 @@
       </div>
 
       <button type="button" class="next-step-btn" onclick="switchTab('lecture')">
-        下一步：下午場講師陣容與線上回饋 →
+        下一步：下午場專題講座與現場須知 →
       </button>
     </section>
 
-    <!-- 分頁 5：講座與回饋 -->
+    <!-- 分頁 5：專題講座與現場指南 -->
     <section id="tab-lecture" class="panel">
-      <h2 class="section-title">專題講座與線上回饋</h2>
+      <h2 class="section-title">專題講座與現場指南</h2>
 
       <div class="card stagger-item">
         <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">下午場講師與主持陣容</h3>
@@ -2023,11 +2120,41 @@
       </div>
 
       <div class="card stagger-item">
-        <h3 style="margin:0 0 12px; font-size:15px; color:var(--primary);">線上表單與完整手冊下載</h3>
-        <a id="link-feedback" href="#" class="cta-btn" target="_blank" rel="noopener">
-          ✍️ 填寫研習線上回饋單
-        </a>
-        <a id="link-full-pdf" href="#" class="cta-btn secondary" target="_blank" rel="noopener">
+        <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">🌿 學習共同體觀議課溫馨叮嚀</h3>
+        <ul class="etiquette-list">
+          <li>
+            <span class="etiquette-icon">🔕</span>
+            <div><strong>手機靜音、不交談：</strong>進入教室前請將手機切換為靜音或震動，專注聆聽師生與同儕的對話。</div>
+          </li>
+          <li>
+            <span class="etiquette-icon">👀</span>
+            <div><strong>站在小組斜側方觀察：</strong>觀察學生「聽、說、看、寫」的細微表情與互學歷程，不走入講台中央或打斷學生討論。</div>
+          </li>
+          <li>
+            <span class="etiquette-icon">📸</span>
+            <div><strong>尊重學習隱私：</strong>拍照或錄影時請關閉閃光燈與快門聲，避免近距離正對學生臉部拍攝。</div>
+          </li>
+          <li>
+            <span class="etiquette-icon">💬</span>
+            <div><strong>議課聚焦「學生的學習」：</strong>分享觀察到學生在哪裡卡住、如何被夥伴點亮，而非評斷教師教學技巧。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card stagger-item">
+        <h3 style="margin:0 0 10px; font-size:15px; color:var(--primary);">🏫 現場服務、網路與完整手冊</h3>
+        <div class="wifi-box" id="wifi-info-box"></div>
+        <div class="info-grid" style="margin-bottom:12px;">
+          <div class="info-box">
+            <div class="label">行政服務支援</div>
+            <div class="val">研究大樓 3F 教務／學務處</div>
+          </div>
+          <div class="info-box">
+            <div class="label">茶敘與飲水</div>
+            <div class="val">研究大樓 6F 視聽教室旁</div>
+          </div>
+        </div>
+        <a id="link-full-pdf" href="#" class="cta-btn secondary" style="margin-bottom:0;" target="_blank" rel="noopener">
           📥 下載完整觀議課手冊（PDF）
         </a>
       </div>
@@ -2059,7 +2186,7 @@
         <button type="button" class="note-prompt-chip" data-tpl="【協同學習】">+ 協同學習</button>
         <button type="button" class="note-prompt-chip" data-tpl="【議課提問】">+ 議課提問</button>
       </div>
-      <textarea id="notes-textarea" class="notes-textarea" placeholder="隨手記下學生討論瞬間、課堂觀察或下午佐藤學教授講座重點，議課或填回饋單時可一鍵複製貼上..."></textarea>
+      <textarea id="notes-textarea" class="notes-textarea" placeholder="隨手記下學生討論瞬間、課堂觀察或下午佐藤學教授講座重點，議課發言時可隨時查閱或一鍵複製..."></textarea>
       <div class="sheet-actions">
         <button type="button" class="btn-muted-sm" id="btn-clear-notes">🗑️ 清空</button>
         <button type="button" class="btn-primary-sm" id="btn-copy-notes">📋 複製全部筆記</button>
@@ -2086,12 +2213,13 @@
   <script>
     /* =====================================================================
      * 【日後更新只要改這裡！】
-     * 把下面的 "" 填入您的 Google 雲端硬碟連結或 Google 表單網址即可！
+     * 把下面的 "" 填入您的 Google 雲端硬碟連結或現場 Wi-Fi 資訊即可！
      * ===================================================================== */
     const RESOURCE_LINKS = {
       campusMap: "",      // 原始校園平面圖 PDF 或圖片連結
-      feedbackForm: "",   // 研習線上回饋單（Google 表單連結）
       fullHandbook: "",   // 完整手冊 PDF 連結
+      wifiSsid: "",       // 現場無線網路名稱（例如：LCPS-Guest，未填則顯示現場公告）
+      wifiPass: "",       // 現場無線網路密碼
       classes: {
         "312": { lessonPlan: "", seatMap: "", worksheet: "" },
         "617": { lessonPlan: "", seatMap: "", worksheet: "" },
@@ -4082,7 +4210,7 @@
       }
       try {
         await navigator.clipboard.writeText(txt);
-        showToast("已複製筆記！可直接貼到線上回饋單");
+        showToast("已複製筆記！可直接貼到備忘錄或群組");
       } catch {
         notesTextarea.select();
         document.execCommand("copy");
@@ -4157,6 +4285,122 @@
       else if (shareModal.classList.contains("open")) closeShareModal();
     });
 
+    // 一鍵加入手機行事曆 (.ics)
+    document.getElementById("btn-add-calendar").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Lujiang ES//2026 Learning Community Handbook//ZH",
+        "BEGIN:VEVENT",
+        "UID:20261223-lujiang-openclass@lcps.ntpc.edu.tw",
+        "DTSTAMP:20261208T000000Z",
+        "DTSTART;TZID=Asia/Taipei:20261223T083000",
+        "DTEND;TZID=Asia/Taipei:20261223T163000",
+        "SUMMARY:2026 新北市學習共同體市級公開課暨佐藤學教授專題講座",
+        "LOCATION:新北市蘆洲區鷺江國民小學（新北市蘆洲區民族路7號）",
+        "DESCRIPTION:08:30 研究大樓6F報到｜09:35 公開授課（312/617/618）｜13:30 佐藤學教授回饋與專題講座",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "2026新北市學習共同體公開課_鷺江國小.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("已產生行事曆檔案，請點開匯入提醒");
+    });
+
+    // 跨三班快查：不知道被分在哪一班時，輸入姓名或校名一秒定位
+    const globalSearchInput = document.getElementById("global-obs-search");
+    const globalResultsEl = document.getElementById("global-obs-results");
+    globalSearchInput.addEventListener("input", () => {
+      const q = globalSearchInput.value.trim().toLowerCase();
+      if (!q) {
+        globalResultsEl.innerHTML = "";
+        return;
+      }
+      const hits = [];
+      for (const [code, cls] of Object.entries(CLASS_DATA)) {
+        if (cls.teacher.toLowerCase().includes(q) || cls.host.toLowerCase().includes(q) || code.includes(q) || cls.name.includes(q)) {
+          hits.push({
+            code,
+            title: `${cls.name}（授課：${cls.teacher}）`,
+            sub: `授課：${cls.teachRoom}｜議課：${cls.discussRoom}`
+          });
+        }
+        for (const o of cls.observers) {
+          if (o.name.toLowerCase().includes(q) || o.org.toLowerCase().includes(q)) {
+            hits.push({
+              code,
+              title: `${o.name}（${o.org}）→ ${cls.name} ${o.grp}`,
+              sub: `授課：${cls.teachRoom}｜議課：${cls.discussRoom}`
+            });
+          }
+        }
+      }
+      if (!hits.length) {
+        globalResultsEl.innerHTML = "";
+        const emptyDiv = document.createElement("div");
+        emptyDiv.className = "finder-item";
+        emptyDiv.style.color = "var(--text-muted)";
+        emptyDiv.textContent = `查無「${globalSearchInput.value.trim()}」的公開課或內觀資料`;
+        globalResultsEl.appendChild(emptyDiv);
+        return;
+      }
+      globalResultsEl.innerHTML = hits
+        .slice(0, 6)
+        .map(
+          (h) => `
+          <div class="finder-item">
+            <div>
+              <div style="font-weight:700; color:var(--text);">${h.title}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${h.sub}</div>
+            </div>
+            <div class="finder-actions">
+              <button type="button" class="finder-btn primary" onclick="applyMyRole('${h.code}', true); showToast('已設為您的場次並開啟該班名冊')">設為我的班級</button>
+              <button type="button" class="finder-btn" onclick="jumpToMapRoute('${h.code}')">3D路線</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    });
+
+    // 現場 Wi-Fi 資訊渲染
+    const wifiBox = document.getElementById("wifi-info-box");
+    if (RESOURCE_LINKS.wifiSsid && RESOURCE_LINKS.wifiSsid.trim() !== "") {
+      const ssid = RESOURCE_LINKS.wifiSsid.trim();
+      const pass = (RESOURCE_LINKS.wifiPass || "").trim();
+      wifiBox.innerHTML = `
+        <div>
+          <div style="font-weight:700; color:var(--primary);">📶 現場無線網路（Wi-Fi）</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">帳號：<strong>${ssid}</strong>${pass ? ` ｜ 密碼：<strong>${pass}</strong>` : "（免密碼）"}</div>
+        </div>
+        ${pass ? `<button type="button" class="finder-btn primary" id="btn-copy-wifi">複製密碼</button>` : ""}
+      `;
+      const copyWifiBtn = document.getElementById("btn-copy-wifi");
+      if (copyWifiBtn) {
+        copyWifiBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(pass);
+            showToast("已複製 Wi-Fi 密碼！");
+          } catch {
+            showToast(`Wi-Fi 密碼：${pass}`);
+          }
+        });
+      }
+    } else {
+      wifiBox.innerHTML = `
+        <div>
+          <div style="font-weight:700; color:var(--primary);">📶 現場無線網路（Wi-Fi）</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">現場提供來賓無線上網（帳號密碼請見研究大樓 6F 報到處公告，或使用新北市公務／教育漫遊帳號）</div>
+        </div>
+      `;
+    }
+
     // Init
     applyFontSizePref(safeStorage.get("lujiang_large_text") === "1");
     updateNavIndicator(document.querySelector(".nav-btn.active"));
@@ -4170,7 +4414,6 @@
     if (savedRole && savedRole !== "all") {
       applyMyRole(savedRole, false);
     }
-    bindLinkButton(document.getElementById("link-feedback"), RESOURCE_LINKS.feedbackForm, "線上回饋單尚未開放");
     bindLinkButton(document.getElementById("link-full-pdf"), RESOURCE_LINKS.fullHandbook, "完整手冊 PDF 尚未上傳");
   </script>
 </body>
