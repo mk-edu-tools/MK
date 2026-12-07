@@ -489,17 +489,31 @@
 
     .hotspot {
       cursor: pointer;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-      transform-box: fill-box;
-      transform-origin: center;
+      transition: opacity 0.22s ease;
     }
 
-    .hotspot:hover {
-      transform: scale(1.08);
+    .hotspot .pill-rect {
+      transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .hotspot.selected .pill-rect {
+      fill: #C07A2D;
+      stroke: #FFF3D6;
+      stroke-width: 4;
     }
 
     .hotspot.dimmed {
-      opacity: 0.35;
+      opacity: 0.45;
+    }
+
+    @keyframes cardFlash {
+      0% { box-shadow: 0 0 0 0 rgba(192, 122, 45, 0.55); border-color: #C07A2D; }
+      60% { box-shadow: 0 0 0 8px rgba(192, 122, 45, 0); border-color: #C07A2D; }
+      100% { box-shadow: var(--shadow); border-color: #D5E2EF; }
+    }
+
+    .map-detail-card.flash {
+      animation: cardFlash 0.65s ease;
     }
 
     /* Radar pulse animation */
@@ -582,6 +596,73 @@
       padding: 9px 22px;
       border-radius: 999px;
       cursor: pointer;
+    }
+
+    /* Step-by-step Walking Flow Diagram (replaces imprecise overlay lines) */
+    .flow-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFD 100%);
+      border: 1.5px solid #D5E2EF;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .flow-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      border: 1.5px solid #D2DFEC;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 5px rgba(30, 58, 95, 0.05);
+    }
+
+    .flow-node.start {
+      background: #EDF8F6;
+      border-color: #9DD6CC;
+      color: #145B52;
+    }
+
+    .flow-node.end {
+      background: #FFF4E6;
+      border-color: #EBC390;
+      color: #8A4F14;
+    }
+
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.45; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+
+    .flow-arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      animation: arrowPulse 1.5s ease-in-out infinite;
+      padding: 0 2px;
     }
 
     /* Map Detail Drawer Card */
@@ -963,14 +1044,11 @@
         <button class="route-chip" data-route="parking">🚗 停車與正門</button>
       </div>
 
-      <!-- 動態手繪 3D 鳥瞰校園導覽圖（底圖 + 動態 SVG 路線與脈衝標記） -->
+      <!-- 動態手繪 3D 鳥瞰校園導覽圖（底圖 + 乾淨定點呼吸標記） -->
       <div class="map-stage">
         <div class="map-canvas-wrap">
           <img src="campus-map.jpg" alt="鷺江國小手繪校園導覽圖" class="campus-img" />
-          <svg id="campus-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鷺江國小動態路線與建築標記">
-            <!-- 動態步行路線圖層 -->
-            <g id="dynamic-routes"></g>
-            <!-- 可點擊建築標記圖層 -->
+          <svg id="campus-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鷺江國小互動建築定位標記">
             <g id="dynamic-beacons"></g>
           </svg>
           <button type="button" class="map-zoom-btn" id="btn-open-lightbox">🔍 放大原圖</button>
@@ -978,10 +1056,13 @@
 
         <div class="map-legend">
           <span><i class="legend-dot" style="background:#FF6B2C;"></i>公開課／議課重點場地</span>
-          <span><i class="legend-dot" style="background:#0F9D8A;"></i>正門／停車入口</span>
-          <span>👆 點擊標記或上方路線查看動態指引</span>
+          <span><i class="legend-dot" style="background:#0F9D8A;"></i>正門入口／右側電梯</span>
+          <span>👆 點擊地圖標記可查看該棟樓層資訊</span>
         </div>
       </div>
+
+      <!-- 步驟式步行路線示意圖 -->
+      <div id="map-flow-card"></div>
 
       <!-- 動態建築資訊卡片 -->
       <div id="map-detail-card" class="map-detail-card"></div>
@@ -1223,75 +1304,96 @@
       }
     };
 
-    /* 對應 1024x1024 手繪鳥瞰校園導覽圖的精準座標（1000x1000 比例） */
+    /* 各情境的重點定點標記 + 精準步驟式步行示意圖 */
     const ROUTES = {
       all: {
-        paths: [],
         beacons: [
-          { bldg: "yanjiu", x: 605, y: 345, color: "orange", label: "🏛️ 主會場・議課區", w: 176 },
-          { bldg: "yunai", x: 765, y: 495, color: "orange", label: "🏫 617・618 公開課(5F)", w: 196 },
-          { bldg: "heping", x: 405, y: 650, color: "orange", label: "🏫 312 公開課(4F)", w: 168 },
-          { bldg: "lujiang", x: 225, y: 510, color: "teal", label: "🚗 正門・B1停車", w: 152 },
-          { bldg: "zhongxiao", x: 665, y: 705, color: "muted", label: "忠孝樓", w: 82 },
-          { bldg: "bade", x: 385, y: 290, color: "muted", label: "八德樓", w: 82 }
+          { bldg: "yanjiu", x: 585, y: 345, color: "orange", label: "🏛️ 研究大樓（主會場／議課）", w: 236 },
+          { bldg: "yunai", x: 752, y: 495, color: "orange", label: "🏫 耘愛樓 5F（617・618）", w: 214 },
+          { bldg: "heping", x: 398, y: 650, color: "orange", label: "🏫 和平樓 4F（312班）", w: 196 },
+          { bldg: "lujiang", x: 230, y: 525, color: "teal", label: "🚗 鷺江樓（正門／B1停車）", w: 220 },
+          { bldg: "zhongxiao", x: 650, y: 720, color: "muted", label: "忠孝樓", w: 86 },
+          { bldg: "bade", x: 385, y: 270, color: "muted", label: "八德樓", w: 86 }
         ],
         focusBldg: "yanjiu",
-        summary: "👆 點擊手繪地圖上的發光標記，或切換上方路線膠囊，即可觀看動態步行路線與各棟樓層說明。"
+        flowTitle: "🧭 校園重點場地總覽",
+        steps: [
+          { text: "🚗 民族路正門（鷺江樓）", type: "start" },
+          { text: "🏃 穿越操場", type: "" },
+          { text: "🛗 研究大樓右側電梯上 6F 報到", type: "end" }
+        ]
       },
       main: {
-        paths: [
-          { d: "M 245 535 Q 290 420 420 360 T 585 355", color: "#0F9D8A" }
-        ],
         beacons: [
-          { bldg: "lujiang", x: 235, y: 525, color: "teal", label: "起點：正門／B1停車場", w: 186 },
-          { bldg: "yanjiu", x: 605, y: 345, color: "orange", label: "終點：研究大樓 6F 報到", w: 196 }
+          { bldg: "lujiang", x: 235, y: 545, color: "teal", label: "① 正門（鷺江樓1F穿堂）", w: 214 },
+          { bldg: "yanjiu", x: 618, y: 388, color: "orange", label: "② 研究大樓右側電梯 → 6F", w: 224 }
         ],
         focusBldg: "yanjiu",
-        summary: "🚶 <strong>報到／講座路線：</strong>由民族路正門（或鷺江樓 B1 停車場上 1 樓）沿操場上方跑道旁步行，搭電梯至<strong>研究大樓 6 樓</strong>。"
+        flowTitle: "🏛️ 報到／下午講座步行路線",
+        steps: [
+          { text: "🚪 民族路正門入校", type: "start" },
+          { text: "🏫 經鷺江樓 1F 穿堂", type: "" },
+          { text: "🏃 穿越操場", type: "" },
+          { text: "🛗 研究大樓右側電梯", type: "" },
+          { text: "🏛️ 6F 報到／視聽教室", type: "end" }
+        ]
       },
       "312": {
-        paths: [
-          { d: "M 415 635 Q 525 565 595 455 L 590 365", color: "#FF6B2C" }
-        ],
         beacons: [
-          { bldg: "heping", x: 405, y: 650, color: "orange", label: "① 312授課（和平樓4F）", w: 204 },
-          { bldg: "yanjiu", x: 605, y: 345, color: "teal", label: "② 2-2議課（研究2F）", w: 188 }
+          { bldg: "heping", x: 398, y: 650, color: "orange", label: "① 312教室（和平樓 4F）", w: 210 },
+          { bldg: "yanjiu", x: 618, y: 388, color: "teal", label: "② 2-2議課（研究大樓 2F）", w: 218 }
         ],
         focusBldg: "heping",
-        summary: "📘 <strong>312 班動線：</strong>09:20 前往<strong>和平樓 4F（312 班）</strong>觀課 → 10:25 沿操場右側步行至<strong>研究大樓 2F（英語情境 2-2）</strong>議課。"
+        flowTitle: "📘 312 班公開課 → 議課步行路線",
+        steps: [
+          { text: "🏫 和平樓 4F（312班）", type: "start" },
+          { text: "⬇️ 下樓梯至 1F", type: "" },
+          { text: "🏃 穿越操場", type: "" },
+          { text: "🛗 研究大樓右側樓梯／電梯", type: "" },
+          { text: "📘 2F 英語情境 2-2 議課", type: "end" }
+        ]
       },
       "617": {
-        paths: [
-          { d: "M 755 495 Q 690 430 615 360", color: "#FF6B2C" }
-        ],
         beacons: [
-          { bldg: "yunai", x: 765, y: 495, color: "orange", label: "① 617授課（耘愛樓5F）", w: 204 },
-          { bldg: "yanjiu", x: 605, y: 345, color: "teal", label: "② 2-3議課（研究2F）", w: 188 }
+          { bldg: "yanjiu", x: 618, y: 388, color: "teal", label: "① 研究大樓右側／2F(2-3)", w: 216 },
+          { bldg: "yunai", x: 752, y: 495, color: "orange", label: "② 617教室（耘愛樓 5F）", w: 210 }
         ],
         focusBldg: "yunai",
-        summary: "📗 <strong>617 班動線：</strong>09:20 由研究大樓往右至<strong>耘愛樓 5F（617 班）</strong>觀課 → 10:25 返回<strong>研究大樓 2F（英語情境 2-3）</strong>議課。"
+        flowTitle: "📗 617 班公開課 ↔ 議課步行路線",
+        steps: [
+          { text: "🏛️ 研究大樓右側下樓", type: "start" },
+          { text: "🏃 走過健康中心前跑道", type: "" },
+          { text: "⬆️ 耘愛樓樓梯上 5F（617班）", type: "" },
+          { text: "📗 議課原路回研究大樓 2F（英語 2-3）", type: "end" }
+        ]
       },
       "618": {
-        paths: [
-          { d: "M 755 495 Q 690 430 615 360", color: "#FF6B2C" }
-        ],
         beacons: [
-          { bldg: "yunai", x: 765, y: 495, color: "orange", label: "① 618授課（耘愛樓5F）", w: 204 },
-          { bldg: "yanjiu", x: 605, y: 345, color: "teal", label: "② 方寸之境（研究7F）", w: 192 }
+          { bldg: "yanjiu", x: 618, y: 388, color: "teal", label: "① 研究大樓右側電梯 → 7F", w: 224 },
+          { bldg: "yunai", x: 752, y: 495, color: "orange", label: "② 618教室（耘愛樓 5F）", w: 210 }
         ],
         focusBldg: "yunai",
-        summary: "📙 <strong>618 班動線：</strong>09:20 由研究大樓往右至<strong>耘愛樓 5F（618 班）</strong>觀課 → 10:25 返回<strong>研究大樓 7F（方寸之境）</strong>議課。"
+        flowTitle: "📙 618 班公開課 ↔ 議課步行路線",
+        steps: [
+          { text: "🏛️ 研究大樓右側下樓", type: "start" },
+          { text: "🏃 走過健康中心前跑道", type: "" },
+          { text: "⬆️ 耘愛樓樓梯上 5F（618班）", type: "" },
+          { text: "📙 議課原路回研究大樓右側電梯上 7F（方寸之境）", type: "end" }
+        ]
       },
       parking: {
-        paths: [
-          { d: "M 160 605 L 235 530 Q 290 420 420 360 T 585 355", color: "#0F9D8A" }
-        ],
         beacons: [
-          { bldg: "lujiang", x: 225, y: 515, color: "teal", label: "B1 停車場／正門志工", w: 182 },
-          { bldg: "yanjiu", x: 605, y: 345, color: "orange", label: "研究大樓 6F 報到處", w: 176 }
+          { bldg: "lujiang", x: 235, y: 545, color: "teal", label: "① 鷺江樓 B1 停車 → 1F正門", w: 232 },
+          { bldg: "yanjiu", x: 618, y: 388, color: "orange", label: "② 研究大樓右側電梯 → 6F", w: 224 }
         ],
         focusBldg: "lujiang",
-        summary: "🚗 <strong>停車與入校動線：</strong>08:00 起由民族路正門進入鷺江樓 B1 停車場，停妥後由志工引導上一樓穿堂前往研究大樓 6 樓。"
+        flowTitle: "🚗 停車與入校步行路線",
+        steps: [
+          { text: "🚗 鷺江樓 B1 停車場", type: "start" },
+          { text: "⬆️ 志工引導上 1F 正門穿堂", type: "" },
+          { text: "🏃 穿越操場", type: "" },
+          { text: "🛗 研究大樓右側電梯上 6F", type: "end" }
+        ]
       }
     };
 
@@ -1416,6 +1518,27 @@
       `;
     }
 
+    function renderFlowCard(title, steps) {
+      const container = document.getElementById("map-flow-card");
+      if (!steps || !steps.length) {
+        container.innerHTML = "";
+        return;
+      }
+      const stepsHtml = steps
+        .map((s, i) => {
+          const arrow = i < steps.length - 1 ? `<span class="flow-arrow">➔</span>` : "";
+          return `<span class="flow-node ${s.type || ""}">${s.text}</span>${arrow}`;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="flow-card">
+          <div class="flow-title">${title}</div>
+          <div class="flow-steps">${stepsHtml}</div>
+        </div>
+      `;
+    }
+
     function applyRoute(routeKey) {
       const r = ROUTES[routeKey] || ROUTES.all;
 
@@ -1424,48 +1547,59 @@
         c.classList.toggle("active", c.dataset.route === routeKey);
       });
 
-      // Draw animated paths with white outer halo for crisp visibility on illustrated map
-      const routeLayer = document.getElementById("dynamic-routes");
-      routeLayer.innerHTML = r.paths
-        .map(
-          (p) => `
-          <path class="route-path-halo" d="${p.d}"/>
-          <path class="route-path" d="${p.d}" stroke="${p.color}"/>`
-        )
-        .join("");
-
-      // Draw interactive pulsing beacons directly over the illustrated buildings
+      // Draw clean pulsing beacons over buildings (no awkward roof-cutting lines)
       const beaconLayer = document.getElementById("dynamic-beacons");
       beaconLayer.innerHTML = r.beacons
         .map((b) => {
           const isMuted = b.color === "muted";
           const dotColor = b.color === "teal" ? "#0F9D8A" : isMuted ? "#64748B" : "#FF6B2C";
           const ringCls = b.color === "teal" ? "pulse-ring teal" : "pulse-ring";
-          const pillW = b.w || 150;
+          const pillW = b.w || 180;
           const halfW = pillW / 2;
-          const pillBg = isMuted ? "rgba(51, 65, 85, 0.82)" : "rgba(20, 41, 68, 0.92)";
+          const pillBg = isMuted ? "rgba(51, 65, 85, 0.85)" : "rgba(20, 41, 68, 0.94)";
           const pulseHtml = isMuted ? "" : `<circle class="${ringCls}" cx="0" cy="0" r="14"/>`;
           const bobCls = isMuted ? "" : "pin-bob";
 
           return `
-            <g class="hotspot" data-bldg="${b.bldg}" transform="translate(${b.x}, ${b.y})" onclick="selectHotspot('${b.bldg}')">
+            <g class="hotspot" data-bldg="${b.bldg}" transform="translate(${b.x}, ${b.y})" role="button" tabindex="0" aria-label="${b.label}">
+              <rect x="${-halfW - 10}" y="-66" width="${pillW + 20}" height="86" fill="transparent"/>
               ${pulseHtml}
-              <circle cx="0" cy="0" r="${isMuted ? 9 : 12}" fill="${dotColor}" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="0" cy="0" r="${isMuted ? 10 : 13}" fill="${dotColor}" stroke="#FFFFFF" stroke-width="4"/>
               <g class="${bobCls}" transform="translate(0, -24)">
-                <rect x="${-halfW}" y="-30" width="${pillW}" height="34" rx="17" fill="${pillBg}" stroke="#FFFFFF" stroke-width="2"/>
-                <text x="0" y="-8" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">${b.label}</text>
+                <rect class="pill-rect" x="${-halfW}" y="-32" width="${pillW}" height="36" rx="18" fill="${pillBg}" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="0" y="-8" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF" style="pointer-events:none;">${b.label}</text>
               </g>
             </g>`;
         })
         .join("");
 
-      renderBuildingDetail(r.focusBldg, r.summary);
+      renderFlowCard(r.flowTitle, r.steps);
+      renderBuildingDetail(r.focusBldg);
     }
 
-    function selectHotspot(bldgKey) {
+    function selectHotspot(bldgKey, clickedEl) {
+      const b = BUILDINGS[bldgKey];
+      if (!b) return;
+      document.querySelectorAll("#dynamic-beacons .hotspot").forEach((el) => {
+        el.classList.toggle("selected", el === clickedEl);
+      });
       renderBuildingDetail(bldgKey);
-      document.getElementById("map-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const card = document.getElementById("map-detail-card");
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(`已切換：${b.title.replace(/^[^\s]+\s/, "")}`);
     }
+
+    // Event delegation on SVG so dynamic icons ALWAYS respond on mobile & desktop
+    document.getElementById("campus-svg").addEventListener("click", (e) => {
+      const spot = e.target.closest(".hotspot");
+      if (spot && spot.dataset.bldg) {
+        e.stopPropagation();
+        selectHotspot(spot.dataset.bldg, spot);
+      }
+    });
 
     // Main tab click
     document.querySelectorAll(".nav-btn").forEach((btn) => {
