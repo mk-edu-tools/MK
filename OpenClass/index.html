@@ -1744,26 +1744,26 @@
     };
 
     /*
-     * 3D 校園導覽路線設定（無背景雜訊，純粹聚焦建築與步行立體動線）
+     * 依 115 學年度校園規劃配置圖 (95班) 精準對位之 3D 步行導引路線
      */
     const ROUTES = {
       all: {
         path3d: [],
         pathColor: "#1F7A6E",
-        camYaw: 0.56,
-        camPitch: 0.58,
+        camYaw: 0.24,
+        camPitch: 0.62,
         beacons: [
-          { bldg: "yanjiu", color: "orange", label: "🏛️ 研究大樓（主會場／議課）" },
+          { bldg: "yanjiu", color: "orange", label: "🏛️ 研究大樓 7F（主會場／議課）" },
           { bldg: "yunai", color: "orange", label: "🏫 耘愛樓 5F（617・618）" },
           { bldg: "heping", color: "orange", label: "🏫 和平樓 4F（312班）" },
-          { bldg: "lujiang", color: "teal", label: "🚗 鷺江樓（正門／B1）" },
-          { bldg: "zhongxiao", color: "muted", label: "忠孝樓" },
-          { bldg: "bade", color: "muted", label: "八德樓" },
-          { bldg: "renai", color: "muted", label: "仁愛樓" },
-          { bldg: "siwei", color: "muted", label: "四維樓" }
+          { bldg: "lujiang", color: "teal", label: "🚗 鷺江樓 5F活動中心（正門／B1）" },
+          { bldg: "zhongxiao", color: "muted", label: "忠孝樓 4F" },
+          { bldg: "bade", color: "muted", label: "八德樓 5F" },
+          { bldg: "renai", color: "muted", label: "仁愛樓 2F" },
+          { bldg: "siwei", color: "muted", label: "四維樓 5F" }
         ],
         focusBldg: "yanjiu",
-        flowTitle: "🧭 校園重點場地總覽（可 360° 旋轉檢視）",
+        flowTitle: "🧭 校園重點場地總覽（依配置圖 1:1 方位建立，可 360° 旋轉）",
         steps: [
           { text: "🚗 民族路正門（鷺江樓）", type: "start", bldg: "lujiang" },
           { text: "🏃 穿越中央操場", type: "" },
@@ -1772,15 +1772,15 @@
       },
       main: {
         path3d: [
-          [-92, 4, 8],
-          [-45, 4, -8],
-          [20, 4, -32],
-          [82, 4, -56],
-          [104, 18, -60]
+          [-44, 4, 114],
+          [-44, 4, 62],
+          [-30, 4, 8],
+          [-4, 4, -46],
+          [8, 14, -72]
         ],
         pathColor: "#1F7A6E",
-        camYaw: 0.45,
-        camPitch: 0.62,
+        camYaw: 0.22,
+        camPitch: 0.64,
         beacons: [
           { bldg: "lujiang", color: "teal", label: "① 正門（鷺江樓1F穿堂）" },
           { bldg: "yanjiu", color: "orange", label: "② 研究大樓右側電梯 → 6F" }
@@ -1797,15 +1797,15 @@
       },
       "312": {
         path3d: [
-          [-50, 14, 68],
-          [-32, 4, 38],
-          [24, 4, -12],
-          [84, 4, -56],
-          [104, 18, -60]
+          [66, 16, 66],
+          [52, 4, 44],
+          [26, 4, -12],
+          [12, 4, -56],
+          [8, 14, -72]
         ],
         pathColor: "#C07A2D",
-        camYaw: 0.25,
-        camPitch: 0.60,
+        camYaw: -0.18,
+        camPitch: 0.62,
         beacons: [
           { bldg: "heping", color: "orange", label: "① 312教室（和平樓 4F）" },
           { bldg: "yanjiu", color: "teal", label: "② 2-2議課（研究大樓 2F）" }
@@ -1815,21 +1815,21 @@
         steps: [
           { text: "🏫 和平樓 4F（312班）", type: "start", bldg: "heping" },
           { text: "⬇️ 下樓梯至 1F", type: "" },
-          { text: "🏃 沿操場右側步行", type: "" },
+          { text: "🏃 經中庭操場東側步行", type: "" },
           { text: "🛗 研究大樓右側樓梯／電梯", type: "", bldg: "yanjiu" },
           { text: "📘 2F 英語情境 2-2 議課", type: "end", bldg: "yanjiu" }
         ]
       },
       "617": {
         path3d: [
-          [104, 18, -60],
-          [78, 4, -42],
-          [78, 4, -10],
-          [92, 16, -6]
+          [8, 14, -72],
+          [18, 4, -60],
+          [54, 4, -60],
+          [70, 14, -70]
         ],
         pathColor: "#1F7A6E",
-        camYaw: -0.58,
-        camPitch: 0.56,
+        camYaw: -0.30,
+        camPitch: 0.58,
         beacons: [
           { bldg: "yanjiu", color: "teal", label: "① 研究大樓右側／2F(2-3)" },
           { bldg: "yunai", color: "orange", label: "② 617教室（耘愛樓 5F）" }
@@ -1845,14 +1845,14 @@
       },
       "618": {
         path3d: [
-          [104, 18, -60],
-          [78, 4, -42],
-          [78, 4, -10],
-          [92, 16, -6]
+          [8, 14, -72],
+          [18, 4, -60],
+          [54, 4, -60],
+          [70, 14, -70]
         ],
         pathColor: "#C07A2D",
-        camYaw: -0.58,
-        camPitch: 0.56,
+        camYaw: -0.30,
+        camPitch: 0.58,
         beacons: [
           { bldg: "yanjiu", color: "teal", label: "① 研究大樓右側電梯 → 7F" },
           { bldg: "yunai", color: "orange", label: "② 618教室（耘愛樓 5F）" }
@@ -1868,15 +1868,15 @@
       },
       parking: {
         path3d: [
-          [-92, 4, 8],
-          [-45, 4, -8],
-          [20, 4, -32],
-          [82, 4, -56],
-          [104, 18, -60]
+          [-44, 2, 122],
+          [-44, 4, 62],
+          [-30, 4, 8],
+          [-4, 4, -46],
+          [8, 14, -72]
         ],
         pathColor: "#1F7A6E",
-        camYaw: 0.76,
-        camPitch: 0.55,
+        camYaw: 0.34,
+        camPitch: 0.60,
         beacons: [
           { bldg: "lujiang", color: "teal", label: "① 鷺江樓 B1 停車 → 1F正門" },
           { bldg: "yanjiu", color: "orange", label: "② 研究大樓右側電梯 → 6F" }
@@ -2048,69 +2048,77 @@
      * 純淨去背 3D 鷺江國小建築群互動引擎（支援手機單指旋轉／雙指縮放／桌機滑鼠）
      * ===================================================================== */
     const Lujiang3DEngine = (() => {
-      // 8 棟彼此於 (X, Z) 空間嚴格分離的建築物模型定義（無外圍樹叢與背景）
+      /*
+       * 依「115學年度校園規劃配置圖(95班)-1150804」精準還原 8 棟建築位置、座向、長寬與樓層高度：
+       * - 北側橫向：研究大樓 (7F 最高, x:-96..14, z:-116..-74) ＋ 耘愛樓 (5F, x:24..116, z:-108..-70)
+       * - 西側縱向：八德樓 (5F, x:-152..-112, z:-90..6) ＋ 四維樓 (5F, x:-152..-114, z:30..112)
+       * - 東側縱向：忠孝樓 (4F 全校最長棟, x:130..168, z:-110..94) ＋ 仁愛樓 (2F 小棟, x:88..118, z:-46..-12)
+       * - 南側橫向：鷺江樓 (5F 活動中心大屋頂, x:-100..12, z:64..116) ＋ 和平樓 (4F, x:22..116, z:66..104)
+       */
       const MODELS = {
         yanjiu: {
-          center: [64, 70, -95],
+          center: [-41, 70, -95],
           parts: [
-            { x0: 14, x1: 114, y0: 0, y1: 68, z0: -118, z1: -72, wall: "#EFE9DC", roof: "#DCE4EE", floors: 7, trim: "#385B80", style: "porthole" },
-            { x0: 94, x1: 114, y0: 0, y1: 64, z0: -72, z1: -52, wall: "#E3EBEC", roof: "#2A7A70", floors: 7, trim: "#1F7A6E", style: "elevator" }
+            { x0: -96, x1: 14, y0: 0, y1: 68, z0: -116, z1: -74, wall: "#EFE9DD", roof: "#DCE4EE", floors: 7, trim: "#3E5E82", style: "porthole" },
+            { x0: -60, x1: -16, y0: 0, y1: 12, z0: -74, z1: -62, wall: "#E5ECF3", roof: "#365C82", floors: 1, trim: "#1E3A5F", style: "gate" },
+            { x0: 0, x1: 14, y0: 68, y1: 73, z0: -114, z1: -76, wall: "#DDE7E5", roof: "#2A7A70", floors: 0, trim: "#1F7A6E", style: "elevator" }
           ]
         },
         yunai: {
-          center: [105, 50, -6],
+          center: [70, 50, -89],
           parts: [
-            { x0: 86, x1: 124, y0: 0, y1: 48, z0: -46, z1: 34, wall: "#F1ECE1", roof: "#D7E6DF", floors: 5, trim: "#4D8A73", style: "planter" },
-            { x0: 92, x1: 118, y0: 48, y1: 52, z0: -38, z1: 24, wall: "#2B4C65", roof: "#1E3A5F", floors: 0, trim: "#1E3A5F", style: "solar" }
+            { x0: 24, x1: 116, y0: 0, y1: 48, z0: -108, z1: -70, wall: "#F1ECE2", roof: "#D7E6DF", floors: 5, trim: "#4D8A73", style: "planter" },
+            { x0: 34, x1: 106, y0: 48, y1: 52, z0: -102, z1: -76, wall: "#2B4C65", roof: "#1E3A5F", floors: 0, trim: "#1E3A5F", style: "solar" }
           ]
         },
         renai: {
-          center: [104, 32, 51],
+          center: [103, 24, -29],
           parts: [
-            { x0: 86, x1: 122, y0: 0, y1: 30, z0: 38, z1: 64, wall: "#EEE8DA", roof: "#DDD8CC", floors: 3, trim: "#6F8A7B", style: "std" }
+            { x0: 88, x1: 118, y0: 0, y1: 22, z0: -46, z1: -12, wall: "#EEE8DA", roof: "#DDD8CC", floors: 2, trim: "#6F8A7B", style: "std" }
           ]
         },
         zhongxiao: {
-          center: [58, 40, 94],
+          center: [149, 40, -8],
           parts: [
-            { x0: -6, x1: 122, y0: 0, y1: 38, z0: 72, z1: 116, wall: "#EFE9DC", roof: "#D8E4DD", floors: 4, trim: "#4F8770", style: "planter" },
-            { x0: 42, x1: 74, y0: 0, y1: 14, z0: 116, z1: 128, wall: "#E7EFF6", roof: "#36658E", floors: 1, trim: "#1E3A5F", style: "gate" }
+            { x0: 130, x1: 168, y0: 0, y1: 38, z0: -110, z1: 94, wall: "#EFE9DC", roof: "#D8E4DD", floors: 4, trim: "#4F8770", style: "planter" },
+            { x0: 168, x1: 178, y0: 0, y1: 14, z0: -12, z1: 24, wall: "#E7EFF6", roof: "#36658E", floors: 1, trim: "#1E3A5F", style: "gate" }
           ]
         },
         heping: {
-          center: [-51, 40, 86],
+          center: [69, 40, 85],
           parts: [
-            { x0: -88, x1: -14, y0: 0, y1: 38, z0: 68, z1: 104, wall: "#F0EAD9", roof: "#D9E4DC", floors: 4, trim: "#588C75", style: "planter" },
-            { x0: -60, x1: -42, y0: 38, y1: 44, z0: 76, z1: 94, wall: "#E6E0D2", roof: "#8DA89B", floors: 0, trim: "#588C75", style: "cap" }
+            { x0: 22, x1: 116, y0: 0, y1: 38, z0: 66, z1: 104, wall: "#F0EAD9", roof: "#D9E4DC", floors: 4, trim: "#588C75", style: "planter" },
+            { x0: 14, x1: 22, y0: 0, y1: 26, z0: 76, z1: 96, wall: "#E5E0D4", roof: "#93ACA0", floors: 2, trim: "#588C75", style: "std" },
+            { x0: 58, x1: 80, y0: 38, y1: 43, z0: 74, z1: 94, wall: "#E6E0D2", roof: "#8DA89B", floors: 0, trim: "#588C75", style: "cap" }
           ]
         },
         lujiang: {
-          center: [-106, 54, 2],
+          center: [-44, 60, 90],
           parts: [
-            { x0: -126, x1: -86, y0: 0, y1: 40, z0: -48, z1: 52, wall: "#EFEAE0", roof: "#BCE0D0", floors: 4, trim: "#3E8B78", style: "planter" },
-            { x0: -122, x1: -90, y0: 40, y1: 48, z0: -32, z1: 36, wall: "#82BEA9", roof: "#9ED4BF", floors: 0, trim: "#3E8B78", style: "vault" },
-            { x0: -118, x1: -94, y0: 48, y1: 53, z0: -18, z1: 20, wall: "#71B09A", roof: "#AEE0CB", floors: 0, trim: "#3E8B78", style: "vault" },
-            { x0: -134, x1: -126, y0: 0, y1: 13, z0: -14, z1: 16, wall: "#E6EEF5", roof: "#3E8B78", floors: 1, trim: "#1F7A6E", style: "gate" }
+            { x0: -100, x1: 12, y0: 0, y1: 50, z0: 64, z1: 116, wall: "#EFEAE0", roof: "#BCE0D0", floors: 5, trim: "#3E8B78", style: "planter" },
+            { x0: -82, x1: -6, y0: 50, y1: 57, z0: 70, z1: 110, wall: "#7EC0A8", roof: "#9FD6C1", floors: 0, trim: "#3E8B78", style: "vault" },
+            { x0: -64, x1: -24, y0: 57, y1: 62, z0: 76, z1: 104, wall: "#6EB09A", roof: "#B1E2CD", floors: 0, trim: "#3E8B78", style: "vault" },
+            { x0: -60, x1: -28, y0: 0, y1: 14, z0: 116, z1: 126, wall: "#E6EEF5", roof: "#3E8B78", floors: 1, trim: "#1F7A6E", style: "gate" }
           ]
         },
         siwei: {
-          center: [-116, 40, -82],
+          center: [-133, 48, 71],
           parts: [
-            { x0: -138, x1: -94, y0: 0, y1: 38, z0: -108, z1: -56, wall: "#ECE6D8", roof: "#CEDFD5", floors: 4, trim: "#588B76", style: "std" }
+            { x0: -152, x1: -114, y0: 0, y1: 46, z0: 30, z1: 112, wall: "#ECE6D8", roof: "#CEDFD5", floors: 5, trim: "#588B76", style: "std" }
           ]
         },
         bade: {
-          center: [-41, 42, -97],
+          center: [-132, 48, -42],
           parts: [
-            { x0: -86, x1: 4, y0: 0, y1: 38, z0: -118, z1: -76, wall: "#EFE8DA", roof: "#D5E0EA", floors: 4, trim: "#516F8E", style: "std" },
-            { x0: -86, x1: -66, y0: 38, y1: 49, z0: -114, z1: -80, wall: "#E6E1D6", roof: "#7EB9A5", floors: 1, trim: "#3E8B78", style: "cap" }
+            { x0: -152, x1: -112, y0: 0, y1: 46, z0: -90, z1: 6, wall: "#EFE8DA", roof: "#D5E0EA", floors: 5, trim: "#516F8E", style: "std" },
+            { x0: -148, x1: -116, y0: 46, y1: 55, z0: -86, z1: -64, wall: "#E6E1D6", roof: "#7EB9A5", floors: 1, trim: "#3E8B78", style: "cap" }
           ]
         }
       };
 
       const state = {
-        yaw: 0.56,
-        pitch: 0.58,
+        yaw: 0.24,
+        pitch: 0.62,
         zoom: 1.0,
         targetYaw: null,
         targetPitch: null,
@@ -2384,12 +2392,14 @@
 
         // 依攝影機方位排序同一棟的附屬量體，確保 360° 旋轉無遮擋錯誤
         let orderedParts = m.parts;
-        if (bldgKey === "yanjiu" && metrics.camZ < -72) {
+        if (bldgKey === "yanjiu") {
+          orderedParts = metrics.camZ < -74 ? [m.parts[1], m.parts[0], m.parts[2]] : [m.parts[0], m.parts[2], m.parts[1]];
+        } else if (bldgKey === "zhongxiao" && metrics.camX < 168) {
           orderedParts = [m.parts[1], m.parts[0]];
-        } else if (bldgKey === "zhongxiao" && metrics.camZ < 116) {
-          orderedParts = [m.parts[1], m.parts[0]];
-        } else if (bldgKey === "lujiang" && metrics.camX > -126) {
+        } else if (bldgKey === "lujiang" && metrics.camZ < 116) {
           orderedParts = [m.parts[3], m.parts[0], m.parts[1], m.parts[2]];
+        } else if (bldgKey === "heping" && metrics.camX > 22) {
+          orderedParts = [m.parts[1], m.parts[0], m.parts[2]];
         }
         for (const part of orderedParts) {
           drawBoxPart(ctx, part, bldgKey, isSelected, metrics);
@@ -2397,13 +2407,13 @@
       }
 
       function drawSubtleCourtyardTrack(ctx, metrics) {
-        // 極簡中庭參考線（無樹叢、無外圍草地、無背景色塊，僅供辨識「穿越操場」方向）
+        // 極簡中庭操場參考線（依配置圖位於研究大樓南側、八德樓東側、鷺江樓北側）
         const steps = 36;
         const pts = [];
         for (let i = 0; i <= steps; i++) {
           const a = (i / steps) * Math.PI * 2;
-          const x = Math.cos(a) * 60;
-          const z = Math.sin(a) * 38 - 4;
+          const x = -40 + Math.cos(a) * 52;
+          const z = -4 + Math.sin(a) * 36;
           pts.push(projectPoint(x, 0.5, z, metrics));
         }
         ctx.save();
@@ -2414,73 +2424,88 @@
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
         ctx.stroke();
+
+        // 耘愛樓與和平樓之間籃球場參考線
+        const c0 = projectPoint(36, 0.5, 4, metrics);
+        const c1 = projectPoint(98, 0.5, 4, metrics);
+        const c2 = projectPoint(98, 0.5, 44, metrics);
+        const c3 = projectPoint(36, 0.5, 44, metrics);
+        ctx.strokeStyle = "rgba(44, 82, 130, 0.11)";
+        ctx.beginPath();
+        ctx.moveTo(c0.x, c0.y);
+        ctx.lineTo(c1.x, c1.y);
+        ctx.lineTo(c2.x, c2.y);
+        ctx.lineTo(c3.x, c3.y);
+        ctx.closePath();
+        ctx.stroke();
         ctx.restore();
       }
 
       function drawBspCampus(ctx, metrics) {
         const { camX, camZ } = metrics;
 
-        const drawNorth = () => {
-          if (camX < -90) {
-            drawBuilding(ctx, "yanjiu", metrics);
-            drawBuilding(ctx, "bade", metrics);
-            drawBuilding(ctx, "siwei", metrics);
-          } else if (camX > 9) {
+        const drawWest = () => {
+          if (camZ < 18) {
             drawBuilding(ctx, "siwei", metrics);
             drawBuilding(ctx, "bade", metrics);
-            drawBuilding(ctx, "yanjiu", metrics);
           } else {
-            drawBuilding(ctx, "siwei", metrics);
-            drawBuilding(ctx, "yanjiu", metrics);
             drawBuilding(ctx, "bade", metrics);
+            drawBuilding(ctx, "siwei", metrics);
           }
         };
 
-        const drawMid = () => {
-          const drawEast = () => {
-            if (camZ < 36) {
-              drawBuilding(ctx, "renai", metrics);
-              drawBuilding(ctx, "yunai", metrics);
-            } else {
-              drawBuilding(ctx, "yunai", metrics);
-              drawBuilding(ctx, "renai", metrics);
-            }
-          };
-          if (camX < 0) {
-            drawEast();
+        const drawCenterNorth = () => {
+          if (camX < 19) {
+            drawBuilding(ctx, "yunai", metrics);
+            drawBuilding(ctx, "yanjiu", metrics);
+          } else {
+            drawBuilding(ctx, "yanjiu", metrics);
+            drawBuilding(ctx, "yunai", metrics);
+          }
+        };
+
+        const drawCenterSouth = () => {
+          if (camX < 17) {
+            drawBuilding(ctx, "heping", metrics);
             drawBuilding(ctx, "lujiang", metrics);
           } else {
             drawBuilding(ctx, "lujiang", metrics);
-            drawEast();
-          }
-        };
-
-        const drawSouth = () => {
-          if (camX < -10) {
-            drawBuilding(ctx, "zhongxiao", metrics);
             drawBuilding(ctx, "heping", metrics);
-          } else {
-            drawBuilding(ctx, "heping", metrics);
-            drawBuilding(ctx, "zhongxiao", metrics);
           }
         };
 
-        const drawMidSouth = () => {
-          if (camZ < 66) {
-            drawSouth();
-            drawMid();
+        const drawCenter = () => {
+          if (camZ < -54) {
+            drawCenterSouth();
+            drawBuilding(ctx, "renai", metrics);
+            drawCenterNorth();
+          } else if (camZ > 20) {
+            drawCenterNorth();
+            drawBuilding(ctx, "renai", metrics);
+            drawCenterSouth();
           } else {
-            drawMid();
-            drawSouth();
+            drawCenterNorth();
+            drawCenterSouth();
+            drawBuilding(ctx, "renai", metrics);
           }
         };
 
-        if (camZ < -50) {
-          drawMidSouth();
-          drawNorth();
+        const drawEast = () => {
+          drawBuilding(ctx, "zhongxiao", metrics);
+        };
+
+        if (camX < -106) {
+          drawEast();
+          drawCenter();
+          drawWest();
+        } else if (camX > 124) {
+          drawWest();
+          drawCenter();
+          drawEast();
         } else {
-          drawNorth();
-          drawMidSouth();
+          drawWest();
+          drawEast();
+          drawCenter();
         }
       }
 
@@ -2677,9 +2702,9 @@
           camX: -camDist * cosP * sinY,
           camY: camDist * sinP,
           camZ: camDist * cosP * cosY,
-          halfW: rect.width * 0.5,
+          halfW: rect.width * 0.49,
           halfH: rect.height * 0.54,
-          scale: (Math.min(rect.width, rect.height) / 315) * state.zoom
+          scale: (Math.min(rect.width, rect.height) / 385) * state.zoom
         };
 
         state.hitRegions = [];
