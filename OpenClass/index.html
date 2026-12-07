@@ -151,6 +151,34 @@
       margin-bottom: 10px;
     }
 
+    .hero-tools {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .hero-mini-btn:active { transform: scale(0.95); }
+    .hero-mini-btn.active {
+      background: var(--accent);
+      border-color: #F4C07A;
+    }
+
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -762,23 +790,79 @@
     .viewer-hint-badge {
       position: absolute;
       top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+      right: 10px;
       z-index: 5;
       background: rgba(20, 41, 68, 0.78);
       color: #FFFFFF;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       pointer-events: none;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
-      max-width: calc(100% - 20px);
+      max-width: calc(100% - 76px);
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* 隨 3D 旋轉同步轉動的指北針 */
+    .compass-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(30, 58, 95, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      backdrop-filter: blur(4px);
+      transition: transform 0.15s ease;
+    }
+    .compass-btn:active { transform: scale(0.93); }
+    .compass-dial {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.06s linear;
+    }
+    .compass-n {
+      position: absolute;
+      top: 1px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #C93B2B;
+      line-height: 1;
+    }
+    .compass-arrow {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 10px solid #C93B2B;
+      position: relative;
+      top: 2px;
+    }
+    .compass-arrow::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 10px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 8px solid #64748B;
     }
 
     .viewer-zoom-stack {
@@ -1256,6 +1340,307 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
+    /* 我的場次鎖定列 & 組別快篩 & 交通手風琴 & 筆記抽屜 & 分享 QR */
+    .role-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .role-bar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .role-pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #FAF8F4;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .role-pill:active { transform: scale(0.95); }
+    .role-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.2);
+    }
+
+    .grp-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .grp-filter-btn {
+      appearance: none;
+      border: 1px solid #D5DEE8;
+      background: #F4F7FA;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .grp-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .info-accordion {
+      padding: 0;
+      overflow: hidden;
+    }
+    .info-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .info-accordion summary::-webkit-details-marker { display: none; }
+    .info-accordion summary::after {
+      content: "▾";
+      font-size: 15px;
+      color: var(--text-muted);
+      transition: transform 0.22s ease;
+    }
+    .info-accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding: 0 16px 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .accordion-body ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .next-step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #D5E0EC;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .next-step-btn:active { transform: scale(0.98); }
+
+    /* 懸浮觀課筆記按鈕與抽屜 */
+    .notes-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      z-index: 90;
+      appearance: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: linear-gradient(135deg, #C07A2D 0%, #D98F3A 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(192, 122, 45, 0.36);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s ease;
+    }
+    .notes-fab:active { transform: scale(0.94); }
+    .notes-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(16px); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    @media (min-width: 540px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.32);
+      transform: translateY(20px);
+      transition: transform 0.26s var(--ease-out);
+    }
+    .modal-backdrop.open .sheet-card { transform: translateY(0); }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 16px; color: var(--primary); }
+    .sheet-close {
+      border: none;
+      background: #F1F5F9;
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .note-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .note-prompt-chip {
+      border: 1px solid #D9E2EC;
+      background: #F8FAFC;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .notes-textarea {
+      width: 100%;
+      min-height: 145px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      background: #FAF9F6;
+      color: var(--text);
+    }
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sheet-actions button {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary-sm { background: var(--primary); color: #FFFFFF; }
+    .btn-muted-sm { background: #F1EFEA; color: var(--text-muted); }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: #FAF8F4;
+      border: 1px dashed #D5CFC4;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .qr-box img {
+      width: 196px;
+      height: 196px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 8px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.1);
+    }
+
+    /* 護眼大字體模式 */
+    body.large-text { font-size: 17px; }
+    body.large-text .event-title { font-size: 16.5px; }
+    body.large-text .event-desc,
+    body.large-text .notice-bar,
+    body.large-text .floor-row,
+    body.large-text .accordion-body { font-size: 15px; }
+    body.large-text .time-badge { font-size: 14px; }
+    body.large-text .info-box .val { font-size: 15.5px; }
+    body.large-text .observer-list li { font-size: 15.5px; }
+
+    /* 友善列印樣式 */
+    @media print {
+      .nav-wrap, .scroll-progress, .notes-fab, .hero-tools,
+      .viewer-zoom-stack, .viewer-controls, .viewer-hint-badge,
+      .compass-btn, .next-step-btn, .mini-jump { display: none !important; }
+      body { background: #FFFFFF; padding-bottom: 0; }
+      .hero { background: #1E3A5F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+      .stagger-item { opacity: 1 !important; transform: none !important; }
+    }
+
     /* 尊重系統減少動態偏好設定 */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1281,10 +1666,14 @@
     <div class="hero-inner">
       <div class="hero-top-row hero-enter d1">
         <div class="hero-tag">📘 手機版觀議課電子手冊</div>
-        <button type="button" class="live-status-pill" id="live-status-pill" title="點擊查看當日流程">
-          <span class="status-dot"></span>
-          <span id="live-status-text">12/23 全日活動總覽</span>
-        </button>
+        <div class="hero-tools">
+          <button type="button" class="live-status-pill" id="live-status-pill" title="點擊查看當日流程">
+            <span class="status-dot"></span>
+            <span id="live-status-text">12/23 全日活動總覽</span>
+          </button>
+          <button type="button" class="hero-mini-btn" id="btn-font-size" title="切換護眼大字體">A+ 大字</button>
+          <button type="button" class="hero-mini-btn" id="btn-share-qr" title="顯示分享 QR Code">📲 分享</button>
+        </div>
       </div>
       <h1 class="hero-enter d2">2026 新北市學習共同體市級公開課<br>暨日本佐藤學教授專題講座</h1>
       <p class="hero-sub hero-enter d3">新北市蘆洲區鷺江國民小學</p>
@@ -1313,7 +1702,21 @@
     <section id="tab-schedule" class="panel active">
       <h2 class="section-title">當日活動流程</h2>
 
-      <div class="notice-bar stagger-item">
+      <!-- 我的場次快速鎖定（會自動記住設定） -->
+      <div class="role-bar stagger-item">
+        <div class="role-bar-title">
+          <span>🎯 選擇您的場次（自動標記專屬教室與動線）</span>
+        </div>
+        <div class="role-pills" id="role-pills">
+          <button type="button" class="role-pill active" data-role="all">全部總覽</button>
+          <button type="button" class="role-pill" data-role="312">📘 312 班</button>
+          <button type="button" class="role-pill" data-role="617">📗 617 班</button>
+          <button type="button" class="role-pill" data-role="618">📙 618 班</button>
+          <button type="button" class="role-pill" data-role="pm">🌇 僅下午講座</button>
+        </div>
+      </div>
+
+      <div class="notice-bar stagger-item" id="schedule-notice">
         💡 <strong>報到提醒：</strong>上午請至<strong>研究大樓 6 樓視聽教室／會議室</strong>報到簽名並確認便當葷素；點擊流程中的快捷按鈕可直接查看路線或班級資訊。
       </div>
 
@@ -1341,7 +1744,7 @@
             <div class="time-badge">09:20–09:30</div>
             <div>
               <div class="event-title">移動至授課教室</div>
-              <div class="event-desc">由引導人員帶領前往 312、617、618 班教室</div>
+              <div class="event-desc" id="desc-move-teach">由引導人員帶領前往 312、617、618 班教室</div>
             </div>
           </li>
           <li class="highlight-item" data-start="09:35" data-end="10:25">
@@ -1351,7 +1754,7 @@
                 市級公開授課
                 <button type="button" class="mini-jump" onclick="switchTab('classes')">👩‍🏫 班級與名冊</button>
               </div>
-              <div class="event-desc">312 蔡明芬老師｜617 李麗華老師｜618 戴秀真老師</div>
+              <div class="event-desc" id="desc-teach">312 蔡明芬老師｜617 李麗華老師｜618 戴秀真老師</div>
             </div>
           </li>
           <li data-start="10:25" data-end="10:40">
@@ -1359,16 +1762,16 @@
             <div>
               <div class="event-title">
                 移動至議課教室
-                <button type="button" class="mini-jump" onclick="jumpToMapRoute('all')">🧭 校園導覽</button>
+                <button type="button" class="mini-jump" id="btn-jump-discuss" onclick="jumpToMapRoute('all')">🧭 校園導覽</button>
               </div>
-              <div class="event-desc">前往研究大樓 2 樓（英語教室）及 7 樓（方寸之境）</div>
+              <div class="event-desc" id="desc-move-discuss">前往研究大樓 2 樓（英語教室）及 7 樓（方寸之境）</div>
             </div>
           </li>
           <li class="highlight-item" data-start="10:40" data-end="12:00">
             <div class="time-badge">10:40–12:00</div>
             <div>
               <div class="event-title">分組專題議課</div>
-              <div class="event-desc">核對學生分組學習表現，進行深度觀議課交流</div>
+              <div class="event-desc" id="desc-discuss">核對學生分組學習表現，進行深度觀議課交流</div>
             </div>
           </li>
           <li data-start="12:00" data-end="13:10">
@@ -1431,6 +1834,10 @@
           </li>
         </ul>
       </div>
+
+      <button type="button" class="next-step-btn" onclick="switchTab('classes')">
+        下一步：查看公開課班級與名冊 →
+      </button>
     </section>
 
     <!-- 分頁 2：公開課班級 -->
@@ -1454,6 +1861,10 @@
 
       <div id="class-detail-card" class="card"></div>
       <div id="class-observers-card" class="card"></div>
+
+      <button type="button" class="next-step-btn" onclick="switchTab('venues')">
+        下一步：前往 3D 校園互動導覽地圖 →
+      </button>
     </section>
 
     <!-- 分頁 3：動態互動校園地圖 -->
@@ -1473,7 +1884,13 @@
       <!-- 純淨去背 3D 可旋轉校園建築模型 -->
       <div class="map-stage stagger-item">
         <div class="map-canvas-wrap">
-          <div class="viewer-hint-badge">👆 單指拖曳 360° 旋轉｜雙指縮放｜點建築看樓層</div>
+          <button type="button" class="compass-btn" id="btn-compass" title="指北針（點擊面向正北）" aria-label="指北針，點擊面向正北">
+            <span class="compass-dial" id="compass-dial">
+              <span class="compass-n">N</span>
+              <span class="compass-arrow"></span>
+            </span>
+          </button>
+          <div class="viewer-hint-badge">👆 單指旋轉｜雙指縮放平移｜點建築</div>
           <canvas id="campus-3d-canvas" class="campus-3d-canvas" aria-label="鷺江國小 3D 互動旋轉建築模型"></canvas>
           <div class="viewer-zoom-stack">
             <button type="button" class="viewer-mini-btn" id="btn-zoom-out" aria-label="縮小視角">－</button>
@@ -1484,14 +1901,17 @@
 
         <div class="viewer-controls">
           <button type="button" class="ctrl-btn" id="btn-auto-orbit">🔄 自動環繞</button>
-          <button type="button" class="ctrl-btn" id="btn-reset-view">🏛️ 預設視角</button>
-          <button type="button" class="ctrl-btn" id="btn-top-view">🦅 俯視動線</button>
+          <button type="button" class="ctrl-btn" id="btn-reset-view">🏛️ 預設 3D</button>
+          <button type="button" class="ctrl-btn" id="btn-north-view">📐 正北配置</button>
+          <button type="button" class="ctrl-btn" id="btn-top-view">🦅 高空鳥瞰</button>
+          <button type="button" class="ctrl-btn" id="btn-facilities">🚻 廁所／電梯</button>
+          <button type="button" class="ctrl-btn" id="btn-center-pan">🎯 歸位中心</button>
         </div>
 
         <div class="map-legend">
           <span><i class="legend-dot" style="background:#FF6B2C;"></i>公開課／議課建築</span>
-          <span><i class="legend-dot" style="background:#0F9D8A;"></i>正門入口／電梯轉乘</span>
-          <span>👆 拖曳即可 360° 立體檢視</span>
+          <span><i class="legend-dot" style="background:#0F9D8A;"></i>入口／電梯轉乘</span>
+          <span>✨ 目標樓層亮燈提示</span>
         </div>
       </div>
 
@@ -1501,6 +1921,18 @@
       <!-- 動態建築資訊卡片 -->
       <div id="map-detail-card" class="map-detail-card"></div>
 
+      <!-- 交通與停車指引摺疊卡 -->
+      <details class="card info-accordion">
+        <summary>🚇 交通與停車指引（捷運／公車／開車）</summary>
+        <div class="accordion-body">
+          <ul>
+            <li><strong>捷運：</strong>搭乘蘆洲線至「<strong>三民高中站 2 號出口</strong>」，沿復興路／三民路轉入<strong>民族路 7 號</strong>，步行約 5 分鐘。</li>
+            <li><strong>公車：</strong>可搭乘 221、261、264、857、紅9、橘16、橘17、橘19 等路線至「<strong>鷺江國小站</strong>」或「<strong>溪墘站</strong>」。</li>
+            <li><strong>開車停車：</strong>08:00 起由民族路正門（<strong>鷺江樓 B1 停車場</strong>）依警衛與志工引導停放，再經 1F 穿堂穿越操場前往研究大樓 6F 報到。</li>
+          </ul>
+        </div>
+      </details>
+
       <button type="button" class="map-jump-btn" style="margin-top:0; margin-bottom:14px;" onclick="switchTab('gallery')">
         📸 欣賞鷺江校園實景相簿與行銷影片 →
       </button>
@@ -1508,10 +1940,16 @@
       <!-- 全螢幕 3D 互動檢視燈箱 -->
       <div id="map-lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="鷺江校園 3D 建築全螢幕旋轉檢視">
         <div class="lightbox-top">
-          <span class="lightbox-title">🏫 鷺江國小 3D 校園建築模型（可自由旋轉縮放）</span>
+          <span class="lightbox-title">🏫 鷺江 3D 建築模型（單指旋轉｜雙指縮放平移）</span>
           <button type="button" class="lightbox-close" id="btn-close-lightbox">✕ 關閉</button>
         </div>
         <div class="lightbox-canvas-wrap">
+          <button type="button" class="compass-btn" id="btn-compass-fs" title="指北針（點擊面向正北）" aria-label="全螢幕指北針">
+            <span class="compass-dial" id="compass-dial-fs">
+              <span class="compass-n">N</span>
+              <span class="compass-arrow"></span>
+            </span>
+          </button>
           <canvas id="campus-3d-fullscreen" class="campus-3d-canvas"></canvas>
         </div>
       </div>
@@ -1558,6 +1996,10 @@
           </a>
         </div>
       </div>
+
+      <button type="button" class="next-step-btn" onclick="switchTab('lecture')">
+        下一步：下午場講師陣容與線上回饋 →
+      </button>
     </section>
 
     <!-- 分頁 5：講座與回饋 -->
@@ -1589,6 +2031,10 @@
           📥 下載完整觀議課手冊（PDF）
         </a>
       </div>
+
+      <button type="button" class="next-step-btn" onclick="switchTab('schedule')">
+        ↩ 回到當日活動流程總覽
+      </button>
     </section>
 
   </main>
@@ -1596,6 +2042,44 @@
   <footer>
     新北市蘆洲區鷺江國民小學 教務處製｜2026 新北市學習共同體市級公開課
   </footer>
+
+  <!-- 懸浮觀課筆記按鈕與抽屜 -->
+  <button type="button" class="notes-fab" id="btn-open-notes" aria-label="開啟觀課隨手記">
+    📝 觀課筆記
+  </button>
+
+  <div id="notes-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="觀課隨手記">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3>📝 觀課隨手記（自動存於本機）</h3>
+        <button type="button" class="sheet-close" id="btn-close-notes" aria-label="關閉筆記">✕</button>
+      </div>
+      <div class="note-prompt-chips">
+        <button type="button" class="note-prompt-chip" data-tpl="【學生亮點】">+ 學生亮點</button>
+        <button type="button" class="note-prompt-chip" data-tpl="【協同學習】">+ 協同學習</button>
+        <button type="button" class="note-prompt-chip" data-tpl="【議課提問】">+ 議課提問</button>
+      </div>
+      <textarea id="notes-textarea" class="notes-textarea" placeholder="隨手記下學生討論瞬間、課堂觀察或下午佐藤學教授講座重點，議課或填回饋單時可一鍵複製貼上..."></textarea>
+      <div class="sheet-actions">
+        <button type="button" class="btn-muted-sm" id="btn-clear-notes">🗑️ 清空</button>
+        <button type="button" class="btn-primary-sm" id="btn-copy-notes">📋 複製全部筆記</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分享 QR Code 視窗 -->
+  <div id="share-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="分享電子手冊 QR Code">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3>📲 分享電子手冊給同伴</h3>
+        <button type="button" class="sheet-close" id="btn-close-share" aria-label="關閉分享視窗">✕</button>
+      </div>
+      <div class="qr-box" id="qr-container"></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-primary-sm" id="btn-copy-url">🔗 複製手冊網址</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite">資料準備中，敬請期待</div>
 
@@ -1892,6 +2376,22 @@
       }
     };
 
+    const safeStorage = {
+      get(key, fallback = "") {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch {}
+      }
+    };
+
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
@@ -1950,25 +2450,27 @@
       applyRoute(routeKey);
     }
 
-    /* 班級資訊與內觀人員名冊（含搜尋篩選） */
+    /* 班級資訊與內觀人員名冊（含組別快篩與關鍵字搜尋） */
     let currentClassCode = "312";
+    let currentObsGroup = "all";
 
-    function renderObserversList(c, query = "") {
+    function renderObserversList(c, query = "", grpFilter = currentObsGroup) {
       const q = query.trim().toLowerCase();
-      const filtered = q
-        ? c.observers.filter(
-            (o) =>
-              o.grp.toLowerCase().includes(q) ||
-              o.org.toLowerCase().includes(q) ||
-              o.name.toLowerCase().includes(q)
-          )
-        : c.observers;
+      const filtered = c.observers.filter((o) => {
+        const matchGrp = grpFilter === "all" || o.grp === grpFilter;
+        const matchQuery =
+          !q ||
+          o.grp.toLowerCase().includes(q) ||
+          o.org.toLowerCase().includes(q) ||
+          o.name.toLowerCase().includes(q);
+        return matchGrp && matchQuery;
+      });
 
       const listEl = document.getElementById("observer-list-ul");
       if (!listEl) return;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<li style="justify-content:center; color:var(--text-muted); animation-delay:0s;">查無符合「${query}」的教師資料</li>`;
+        listEl.innerHTML = `<li style="justify-content:center; color:var(--text-muted); animation-delay:0s;">查無符合條件的教師資料</li>`;
         return;
       }
 
@@ -1988,8 +2490,13 @@
 
     function renderClass(code) {
       currentClassCode = code;
+      currentObsGroup = "all";
       const c = CLASS_DATA[code];
       const links = RESOURCE_LINKS.classes[code] || {};
+
+      document.querySelectorAll(".class-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.class === code);
+      });
 
       const makeDocBtn = (icon, title, url) => {
         const hasUrl = url && url.trim() !== "";
@@ -2030,18 +2537,31 @@
         </button>
       `;
 
+      const groups = ["all", ...new Set(c.observers.map((o) => o.grp))];
+      const grpBtnsHtml = groups
+        .map((g) => `<button type="button" class="grp-filter-btn ${g === "all" ? "active" : ""}" data-grp="${g}">${g === "all" ? "全部組別" : g}</button>`)
+        .join("");
+
       obsCard.innerHTML = `
         <div class="observer-header">
           <h3>內圈觀課教師名冊</h3>
           <span class="count-chip">內觀 ${c.observers.length} 人（含主持人 ${c.observers.length + 1} 人）</span>
         </div>
-        <input type="search" id="obs-search" class="obs-filter-input" placeholder="🔍 搜尋組別、校名或教師姓名..." aria-label="篩選內圈觀課教師" />
+        <div class="grp-filter-bar" id="grp-filter-bar">${grpBtnsHtml}</div>
+        <input type="search" id="obs-search" class="obs-filter-input" placeholder="🔍 搜尋校名或教師姓名..." aria-label="篩選內圈觀課教師" />
         <ul class="observer-list" id="observer-list-ul"></ul>
       `;
 
-      renderObserversList(c, "");
+      renderObserversList(c, "", "all");
       const searchEl = document.getElementById("obs-search");
-      searchEl.addEventListener("input", (e) => renderObserversList(c, e.target.value));
+      searchEl.addEventListener("input", (e) => renderObserversList(c, e.target.value, currentObsGroup));
+      document.getElementById("grp-filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".grp-filter-btn");
+        if (!btn) return;
+        currentObsGroup = btn.dataset.grp;
+        document.querySelectorAll("#grp-filter-bar .grp-filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderObserversList(c, searchEl.value, currentObsGroup);
+      });
     }
 
     /* =====================================================================
@@ -2121,16 +2641,64 @@
         heping_zhongxiao: { x0: 116, x1: 130, y0: 0, y1: 12, z0: 72, z1: 90, wall: "#E5E0D5", roof: "#C5D1CA", floors: 1, trim: "#4C806B", style: "std" }
       };
 
+      // 依配置圖標示各棟廁所、右側電梯與無障礙坡道
+      const FACILITIES = [
+        { pos: [10, 42, -76], label: "🛗 研究右側電梯", type: "elev" },
+        { pos: [-92, 34, -95], label: "🚻 研究廁所", type: "wc" },
+        { pos: [26, 26, -88], label: "🚻 耘愛廁所", type: "wc" },
+        { pos: [124, 10, -110], label: "♿ 無障礙坡道", type: "ramp" },
+        { pos: [16, 10, 96], label: "♿ 通道坡道", type: "ramp" },
+        { pos: [-96, 24, 90], label: "🚻 鷺江廁所", type: "wc" },
+        { pos: [26, 22, 86], label: "🚻 和平廁所", type: "wc" },
+        { pos: [-132, 22, -4], label: "🚻 八德廁所", type: "wc" },
+        { pos: [149, 20, 82], label: "🚻 忠孝廁所", type: "wc" }
+      ];
+
+      // 依不同路線讓對應樓層窗帶在 3D 模型上發光（f=0 為頂樓, f=floors-1 為 1F）
+      const ROUTE_HIGHLIGHT_FLOORS = {
+        all: {
+          yanjiu: [{ f: 0, color: "#FFB347" }, { f: 1, color: "#FFB347" }],
+          yunai: [{ f: 0, color: "#FFB347" }],
+          heping: [{ f: 0, color: "#FFB347" }],
+          lujiang: [{ f: 4, color: "#2DD4BF" }]
+        },
+        main: {
+          lujiang: [{ f: 4, color: "#2DD4BF" }],
+          yanjiu: [{ f: 1, color: "#FFB347" }]
+        },
+        parking: {
+          lujiang: [{ f: 4, color: "#2DD4BF" }],
+          yanjiu: [{ f: 1, color: "#FFB347" }]
+        },
+        "312": {
+          heping: [{ f: 0, color: "#FFB347" }],
+          yanjiu: [{ f: 5, color: "#2DD4BF" }]
+        },
+        "617": {
+          yunai: [{ f: 0, color: "#FFB347" }],
+          yanjiu: [{ f: 5, color: "#2DD4BF" }]
+        },
+        "618": {
+          yunai: [{ f: 0, color: "#FFB347" }],
+          yanjiu: [{ f: 0, color: "#2DD4BF" }]
+        }
+      };
+
       const state = {
         yaw: 0.28,
         pitch: 0.70,
         zoom: 1.0,
+        panX: 0,
+        panY: 0,
         targetYaw: null,
         targetPitch: null,
         targetZoom: null,
+        targetPanX: null,
+        targetPanY: null,
         velYaw: 0,
         velPitch: 0,
         autoOrbit: false,
+        showFacilities: false,
         activeRoute: "all",
         selectedBldg: "yanjiu",
         isFullscreen: false,
@@ -2197,19 +2765,23 @@
         return lerpPt(top, bot, v);
       }
 
-      function drawWallDetails(ctx, pTL, pTR, pBR, pBL, part, shade) {
+      function drawWallDetails(ctx, pTL, pTR, pBR, pBL, part, shade, bldgKey) {
         const floors = part.floors || 0;
         if (floors <= 0) return;
 
-        // 寫實立面窗格（含水平窗帶、直向窗框分隔與陽台飾條）
+        const routeMap = ROUTE_HIGHLIGHT_FLOORS[state.activeRoute] || {};
+        const floorAlerts = part.y0 === 0 && floors >= 2 ? (routeMap[bldgKey] || []) : [];
+
+        // 寫實立面窗格（含水平窗帶、直向窗框分隔、陽台飾條與目標樓層發光）
         for (let f = 0; f < floors; f++) {
           const vTop = (f + 0.24) / floors;
           const vBot = (f + 0.68) / floors;
           const isTopPorthole = part.style === "porthole" && f === 0;
+          const alertInfo = floorAlerts.find((a) => a.f === f);
 
           if (isTopPorthole) {
             const cnt = 5;
-            ctx.fillStyle = shadeHex("#435E7A", shade);
+            ctx.fillStyle = alertInfo ? alertInfo.color : shadeHex("#435E7A", shade);
             for (let k = 0; k < cnt; k++) {
               const u0 = 0.09 + k * 0.175;
               const u1 = u0 + 0.11;
@@ -2230,7 +2802,11 @@
             const q1 = quadPoint(pTL, pTR, pBR, pBL, 0.93, vTop);
             const q2 = quadPoint(pTL, pTR, pBR, pBL, 0.93, vBot);
             const q3 = quadPoint(pTL, pTR, pBR, pBL, 0.07, vBot);
-            ctx.fillStyle = part.style === "elevator" ? shadeHex("#2B7D72", shade) : shadeHex("#4E6985", shade);
+            ctx.fillStyle = alertInfo
+              ? alertInfo.color
+              : part.style === "elevator"
+                ? shadeHex("#2B7D72", shade)
+                : shadeHex("#4E6985", shade);
             ctx.beginPath();
             ctx.moveTo(q0.x, q0.y);
             ctx.lineTo(q1.x, q1.y);
@@ -2239,9 +2815,18 @@
             ctx.closePath();
             ctx.fill();
 
+            if (alertInfo) {
+              const pulseAlpha = 0.45 + 0.45 * Math.sin(state.animPhase * 4.2);
+              ctx.save();
+              ctx.strokeStyle = `rgba(255, 255, 255, ${pulseAlpha})`;
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.restore();
+            }
+
             // 細緻窗框分隔線
             const faceW = Math.hypot(pTR.x - pTL.x, pTR.y - pTL.y);
-            if (faceW > 38) {
+            if (faceW > 38 && !alertInfo) {
               const cols = Math.min(8, Math.max(3, Math.floor(faceW / 18)));
               ctx.strokeStyle = shadeHex(part.wall, shade * 0.96);
               ctx.lineWidth = 0.85;
@@ -2463,7 +3048,7 @@
           ctx.fill();
 
           if (f.isWall) {
-            drawWallDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, f.shade);
+            drawWallDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, f.shade, bldgKey);
           } else {
             drawRoofDetails(ctx, f.pts[0], f.pts[1], f.pts[2], f.pts[3], part, isSelected);
           }
@@ -2819,6 +3404,49 @@
         ctx.restore();
       }
 
+      // 依配置圖繪製廁所、右側電梯與無障礙坡道 3D 標記
+      function draw3DFacilities(ctx, metrics, canvasW) {
+        if (!state.showFacilities) return;
+        const items = FACILITIES
+          .map((fac) => ({ ...fac, pt: projectPoint(fac.pos[0], fac.pos[1], fac.pos[2], metrics) }))
+          .sort((a, b) => b.pt.depth - a.pt.depth);
+
+        ctx.save();
+        ctx.font = `700 ${canvasW < 420 ? 10.5 : 11.5}px "Noto Sans TC", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (const item of items) {
+          const { x, y } = item.pt;
+          const tw = ctx.measureText(item.label).width;
+          const pw = tw + 14;
+          const ph = 21;
+          const cx = Math.max(pw / 2 + 6, Math.min(canvasW - pw / 2 - 6, x));
+          const bg = item.type === "elev" ? "rgba(31, 122, 110, 0.94)" : item.type === "ramp" ? "rgba(192, 122, 45, 0.94)" : "rgba(51, 65, 85, 0.9)";
+
+          ctx.beginPath();
+          ctx.arc(x, y + 12, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          drawRoundedPill(ctx, cx, y - 4, pw, ph, ph / 2, bg, "#FFFFFF", 1.5);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(item.label, cx, y - 3.5);
+        }
+        ctx.restore();
+      }
+
+      function updateCompassUI() {
+        const deg = ((-state.yaw * 180) / Math.PI).toFixed(1);
+        const dial = document.getElementById("compass-dial");
+        const dialFs = document.getElementById("compass-dial-fs");
+        if (dial) dial.style.transform = `rotate(${deg}deg)`;
+        if (dialFs) dialFs.style.transform = `rotate(${deg}deg)`;
+      }
+
       function renderCanvas(canvas) {
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
@@ -2847,8 +3475,8 @@
           camX: -camDist * cosP * sinY,
           camY: camDist * sinP,
           camZ: camDist * cosP * cosY,
-          halfW: rect.width * 0.49,
-          halfH: rect.height * 0.54,
+          halfW: rect.width * 0.49 + state.panX,
+          halfH: rect.height * 0.54 + state.panY,
           scale: (Math.min(rect.width, rect.height) / 385) * state.zoom
         };
 
@@ -2859,6 +3487,8 @@
         const route = ROUTES[state.activeRoute] || ROUTES.all;
         draw3DRoutePath(ctx, route, metrics);
         draw3DBeacons(ctx, route, metrics, rect.width);
+        draw3DFacilities(ctx, metrics, rect.width);
+        updateCompassUI();
 
         ctx.restore();
       }
@@ -2873,24 +3503,32 @@
 
           if (state.autoOrbit) {
             state.yaw += dt * 0.34;
-          } else if (state.targetYaw !== null) {
-            const dy = normalizeAngleDiff(state.targetYaw, state.yaw);
-            const dp = (state.targetPitch ?? state.pitch) - state.pitch;
-            const dz = (state.targetZoom ?? state.zoom) - state.zoom;
+          } else if (state.targetYaw !== null || state.targetPanX !== null) {
+            const dy = state.targetYaw !== null ? normalizeAngleDiff(state.targetYaw, state.yaw) : 0;
+            const dp = state.targetPitch !== null ? state.targetPitch - state.pitch : 0;
+            const dz = state.targetZoom !== null ? state.targetZoom - state.zoom : 0;
+            const dpx = state.targetPanX !== null ? state.targetPanX - state.panX : 0;
+            const dpy = state.targetPanY !== null ? state.targetPanY - state.panY : 0;
             state.yaw += dy * 0.14;
             state.pitch += dp * 0.14;
             state.zoom += dz * 0.14;
-            if (Math.abs(dy) < 0.004 && Math.abs(dp) < 0.004 && Math.abs(dz) < 0.004) {
-              state.yaw = state.targetYaw;
-              state.pitch = state.targetPitch ?? state.pitch;
-              state.zoom = state.targetZoom ?? state.zoom;
+            state.panX += dpx * 0.16;
+            state.panY += dpy * 0.16;
+            if (Math.abs(dy) < 0.004 && Math.abs(dp) < 0.004 && Math.abs(dz) < 0.004 && Math.abs(dpx) < 0.5 && Math.abs(dpy) < 0.5) {
+              if (state.targetYaw !== null) state.yaw = state.targetYaw;
+              if (state.targetPitch !== null) state.pitch = state.targetPitch;
+              if (state.targetZoom !== null) state.zoom = state.targetZoom;
+              if (state.targetPanX !== null) state.panX = state.targetPanX;
+              if (state.targetPanY !== null) state.panY = state.targetPanY;
               state.targetYaw = null;
               state.targetPitch = null;
               state.targetZoom = null;
+              state.targetPanX = null;
+              state.targetPanY = null;
             }
           } else {
             state.yaw += state.velYaw;
-            state.pitch = Math.max(0.24, Math.min(1.36, state.pitch + state.velPitch));
+            state.pitch = Math.max(0.24, Math.min(1.42, state.pitch + state.velPitch));
             state.velYaw *= 0.91;
             state.velPitch *= 0.91;
             if (Math.abs(state.velYaw) < 0.0002) state.velYaw = 0;
@@ -2907,8 +3545,12 @@
         if (!canvas) return;
         const pointers = new Map();
         let lastPinchDist = null;
+        let lastPinchMid = null;
         let dragStart = null;
         let totalMoved = 0;
+        let isRightPan = false;
+
+        canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
         canvas.addEventListener("pointerdown", (e) => {
           canvas.setPointerCapture(e.pointerId);
@@ -2917,16 +3559,20 @@
           state.targetYaw = null;
           state.targetPitch = null;
           state.targetZoom = null;
+          state.targetPanX = null;
+          state.targetPanY = null;
           updateAutoOrbitBtn();
 
           if (pointers.size === 1) {
             dragStart = { x: e.clientX, y: e.clientY };
             totalMoved = 0;
+            isRightPan = e.button === 2 || e.shiftKey;
             state.velYaw = 0;
             state.velPitch = 0;
           } else if (pointers.size === 2) {
             const pts = Array.from(pointers.values());
             lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            lastPinchMid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
           }
         });
 
@@ -2939,20 +3585,31 @@
 
           if (pointers.size === 1) {
             totalMoved += Math.hypot(dx, dy);
-            const dYaw = dx * 0.0085;
-            const dPitch = dy * 0.007;
-            state.yaw += dYaw;
-            state.pitch = Math.max(0.24, Math.min(1.36, state.pitch + dPitch));
-            state.velYaw = dYaw * 0.85;
-            state.velPitch = dPitch * 0.85;
+            if (isRightPan) {
+              state.panX = Math.max(-180, Math.min(180, state.panX + dx));
+              state.panY = Math.max(-160, Math.min(160, state.panY + dy));
+            } else {
+              const dYaw = dx * 0.0085;
+              const dPitch = dy * 0.007;
+              state.yaw += dYaw;
+              state.pitch = Math.max(0.24, Math.min(1.42, state.pitch + dPitch));
+              state.velYaw = dYaw * 0.85;
+              state.velPitch = dPitch * 0.85;
+            }
           } else if (pointers.size === 2) {
             const pts = Array.from(pointers.values());
             const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const mid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
             if (lastPinchDist) {
               const ratio = dist / lastPinchDist;
-              state.zoom = Math.max(0.65, Math.min(2.15, state.zoom * ratio));
+              state.zoom = Math.max(0.65, Math.min(2.35, state.zoom * ratio));
+            }
+            if (lastPinchMid) {
+              state.panX = Math.max(-180, Math.min(180, state.panX + (mid.x - lastPinchMid.x)));
+              state.panY = Math.max(-160, Math.min(160, state.panY + (mid.y - lastPinchMid.y)));
             }
             lastPinchDist = dist;
+            lastPinchMid = mid;
           }
         });
 
@@ -2960,9 +3617,12 @@
           if (!pointers.has(e.pointerId)) return;
           const wasSingle = pointers.size === 1;
           pointers.delete(e.pointerId);
-          if (pointers.size < 2) lastPinchDist = null;
+          if (pointers.size < 2) {
+            lastPinchDist = null;
+            lastPinchMid = null;
+          }
 
-          if (wasSingle && dragStart && totalMoved < 8) {
+          if (wasSingle && !isRightPan && dragStart && totalMoved < 8) {
             const rect = canvas.getBoundingClientRect();
             const px = e.clientX - rect.left;
             const py = e.clientY - rect.top;
@@ -2973,7 +3633,10 @@
               }
             }
           }
-          if (pointers.size === 0) dragStart = null;
+          if (pointers.size === 0) {
+            dragStart = null;
+            isRightPan = false;
+          }
         };
 
         canvas.addEventListener("pointerup", endPointer);
@@ -2984,7 +3647,7 @@
           (e) => {
             e.preventDefault();
             const factor = e.deltaY > 0 ? 0.92 : 1.08;
-            state.zoom = Math.max(0.65, Math.min(2.15, state.zoom * factor));
+            state.zoom = Math.max(0.65, Math.min(2.35, state.zoom * factor));
           },
           { passive: false }
         );
@@ -3014,6 +3677,8 @@
             state.targetYaw = r.camYaw;
             state.targetPitch = r.camPitch;
             state.targetZoom = 1.0;
+            state.targetPanX = 0;
+            state.targetPanY = 0;
           }
         },
         selectBldg(bldgKey) {
@@ -3024,13 +3689,36 @@
           state.targetYaw = null;
           updateAutoOrbitBtn();
         },
+        toggleFacilities() {
+          state.showFacilities = !state.showFacilities;
+          const btn = document.getElementById("btn-facilities");
+          if (btn) btn.classList.toggle("active", state.showFacilities);
+          showToast(state.showFacilities ? "已顯示廁所、電梯與無障礙坡道" : "已隱藏設施標記");
+        },
         resetView() {
           const r = ROUTES[state.activeRoute] || ROUTES.all;
           state.autoOrbit = false;
           updateAutoOrbitBtn();
-          state.targetYaw = r.camYaw ?? 0.56;
-          state.targetPitch = r.camPitch ?? 0.58;
+          state.targetYaw = r.camYaw ?? 0.28;
+          state.targetPitch = r.camPitch ?? 0.70;
           state.targetZoom = 1.0;
+          state.targetPanX = 0;
+          state.targetPanY = 0;
+        },
+        northTopView() {
+          state.autoOrbit = false;
+          updateAutoOrbitBtn();
+          state.targetYaw = 0;
+          state.targetPitch = 1.32;
+          state.targetZoom = 1.0;
+          state.targetPanX = 0;
+          state.targetPanY = 0;
+        },
+        goNorth() {
+          state.autoOrbit = false;
+          updateAutoOrbitBtn();
+          state.targetYaw = 0;
+          state.targetPitch = Math.max(0.58, state.pitch);
         },
         topView() {
           state.autoOrbit = false;
@@ -3039,8 +3727,13 @@
           state.targetPitch = 1.24;
           state.targetZoom = 1.0;
         },
+        centerPan() {
+          state.targetPanX = 0;
+          state.targetPanY = 0;
+          state.targetZoom = 1.0;
+        },
         zoomBy(factor) {
-          state.targetZoom = Math.max(0.65, Math.min(2.15, (state.targetZoom ?? state.zoom) * factor));
+          state.targetZoom = Math.max(0.65, Math.min(2.35, (state.targetZoom ?? state.zoom) * factor));
           if (state.targetYaw === null) {
             state.targetYaw = state.yaw;
             state.targetPitch = state.pitch;
@@ -3048,6 +3741,8 @@
         },
         setFullscreen(open) {
           state.isFullscreen = open;
+          const fab = document.getElementById("btn-open-notes");
+          if (fab) fab.classList.toggle("hidden", open);
           setTimeout(() => renderCanvas(open ? fullCanvas : mainCanvas), 30);
         },
         resizeAll() {
@@ -3138,7 +3833,50 @@
       showToast(`已切換：${b.title.replace(/^[^\s]+\s/, "")}`);
     }
 
-    /* 依系統日期與時間自動標記當日進行中時段（活動日 2026-12-23 自動啟動） */
+    /* 我的場次鎖定（自動更新流程提示並記憶於手機） */
+    function applyMyRole(role, persist = true) {
+      if (persist) safeStorage.set("lujiang_my_role", role);
+      document.querySelectorAll("#role-pills .role-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.role === role);
+      });
+
+      const noticeEl = document.getElementById("schedule-notice");
+      const descMoveTeach = document.getElementById("desc-move-teach");
+      const descTeach = document.getElementById("desc-teach");
+      const descMoveDiscuss = document.getElementById("desc-move-discuss");
+      const descDiscuss = document.getElementById("desc-discuss");
+      const btnJumpDiscuss = document.getElementById("btn-jump-discuss");
+
+      if (role === "all") {
+        noticeEl.innerHTML = `💡 <strong>報到提醒：</strong>上午請至<strong>研究大樓 6 樓視聽教室／會議室</strong>報到簽名並確認便當葷素；點擊流程中的快捷按鈕可直接查看路線或班級資訊。`;
+        descMoveTeach.textContent = "由引導人員帶領前往 312、617、618 班教室";
+        descTeach.textContent = "312 蔡明芬老師｜617 李麗華老師｜618 戴秀真老師";
+        descMoveDiscuss.textContent = "前往研究大樓 2 樓（英語教室）及 7 樓（方寸之境）";
+        descDiscuss.textContent = "核對學生分組學習表現，進行深度觀議課交流";
+        btnJumpDiscuss.setAttribute("onclick", "jumpToMapRoute('all')");
+      } else if (role === "pm") {
+        noticeEl.innerHTML = `🌇 <strong>下午場提醒：</strong>請於 <strong>13:00–13:30</strong> 直接前往<strong>研究大樓 6 樓視聽教室</strong>進行平板簽到。`;
+        descMoveTeach.textContent = "（上午場次，下午場貴賓可直接於 13:00 報到）";
+        descTeach.textContent = "上午為公開授課時段";
+        descMoveDiscuss.textContent = "下午 13:30 準時於研究大樓 6 樓視聽教室開始教學回饋";
+        descDiscuss.textContent = "下午場地點：研究大樓 6 樓視聽教室";
+        btnJumpDiscuss.setAttribute("onclick", "jumpToMapRoute('main')");
+        applyRoute("main");
+      } else {
+        const c = CLASS_DATA[role];
+        if (!c) return;
+        noticeEl.innerHTML = `🎯 <strong>您的專屬場次（${c.name}）：</strong>授課教室在 <strong>${c.teachRoom}</strong>，議課場地在 <strong>${c.discussRoom}</strong>。`;
+        descMoveTeach.innerHTML = `前往 <strong>${c.teachRoom}</strong>（${c.name}教室）`;
+        descTeach.innerHTML = `<strong>${c.name}</strong>｜授課：${c.teacher}（協助：${c.assistant}）`;
+        descMoveDiscuss.innerHTML = `前往 <strong>${c.discussRoom}</strong>`;
+        descDiscuss.innerHTML = `主持人：<strong>${c.host}</strong>｜核對學生學習表現與深度議課`;
+        btnJumpDiscuss.setAttribute("onclick", `jumpToMapRoute('${role}')`);
+        renderClass(role);
+        applyRoute(role);
+      }
+    }
+
+    /* 依系統日期與時間自動標記當日進行中時段與下一場倒數提醒（活動日 2026-12-23 自動啟動） */
     function updateLiveScheduleStatus() {
       const now = new Date();
       const isEventDay = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 23;
@@ -3157,20 +3895,37 @@
       };
 
       let activeLi = null;
+      let nextLi = null;
+      let nextDiff = Infinity;
+
       document.querySelectorAll(".timeline li[data-start][data-end]").forEach((li) => {
         const s = parseMin(li.dataset.start);
         const e = parseMin(li.dataset.end);
         const isCurrent = nowMinutes >= s && nowMinutes < e;
         li.classList.toggle("is-now", isCurrent);
         if (isCurrent) activeLi = li;
+        if (s > nowMinutes && s - nowMinutes < nextDiff) {
+          nextDiff = s - nowMinutes;
+          nextLi = li;
+        }
       });
 
+      const getPureTitle = (li) => {
+        const titleEl = li ? li.querySelector(".event-title") : null;
+        return titleEl ? titleEl.childNodes[0].textContent.trim() : "";
+      };
+
       if (activeLi) {
-        const titleEl = activeLi.querySelector(".event-title");
-        const pureTitle = titleEl ? titleEl.childNodes[0].textContent.trim() : "活動進行中";
-        statusText.textContent = `進行中：${pureTitle}`;
+        const rem = parseMin(activeLi.dataset.end) - nowMinutes;
+        const curTitle = getPureTitle(activeLi);
+        if (nextLi && nextDiff <= 10) {
+          statusText.textContent = `進行中：${curTitle}（${nextDiff}分後下一場）`;
+        } else {
+          statusText.textContent = `進行中：${curTitle}（剩${rem}分）`;
+        }
       } else if (nowMinutes < parseMin("08:30")) {
-        statusText.textContent = "今日 08:30 開始報到";
+        const minsLeft = parseMin("08:30") - nowMinutes;
+        statusText.textContent = minsLeft <= 60 ? `距報到還有 ${minsLeft} 分鐘` : "今日 08:30 開始報到";
       } else {
         statusText.textContent = "今日活動圓滿結束";
       }
@@ -3216,6 +3971,14 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    // Role selector click
+    document.querySelectorAll("#role-pills .role-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        applyMyRole(pill.dataset.role, true);
+        showToast(`已切換場次檢視：${pill.textContent.trim()}`);
+      });
+    });
+
     // Status pill click -> jump to schedule
     document.getElementById("live-status-pill").addEventListener("click", () => {
       switchTab("schedule");
@@ -3225,13 +3988,23 @@
       }
     });
 
+    // Font size toggle (護眼大字模式)
+    const fontBtn = document.getElementById("btn-font-size");
+    function applyFontSizePref(isLarge) {
+      document.body.classList.toggle("large-text", isLarge);
+      fontBtn.classList.toggle("active", isLarge);
+      fontBtn.textContent = isLarge ? "A- 標準字" : "A+ 大字";
+    }
+    fontBtn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("large-text");
+      applyFontSizePref(next);
+      safeStorage.set("lujiang_large_text", next ? "1" : "0");
+      showToast(next ? "已開啟護眼大字體模式" : "已恢復標準字體");
+    });
+
     // Class switcher click
     document.querySelectorAll(".class-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".class-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        renderClass(pill.dataset.class);
-      });
+      pill.addEventListener("click", () => renderClass(pill.dataset.class));
     });
 
     // Route chips click
@@ -3242,7 +4015,18 @@
     // 3D Viewer controls
     document.getElementById("btn-auto-orbit").addEventListener("click", () => Lujiang3DEngine.toggleAutoOrbit());
     document.getElementById("btn-reset-view").addEventListener("click", () => Lujiang3DEngine.resetView());
+    document.getElementById("btn-north-view").addEventListener("click", () => Lujiang3DEngine.northTopView());
     document.getElementById("btn-top-view").addEventListener("click", () => Lujiang3DEngine.topView());
+    document.getElementById("btn-facilities").addEventListener("click", () => Lujiang3DEngine.toggleFacilities());
+    document.getElementById("btn-center-pan").addEventListener("click", () => Lujiang3DEngine.centerPan());
+    document.getElementById("btn-compass").addEventListener("click", () => {
+      Lujiang3DEngine.goNorth();
+      showToast("已將北方轉正上方");
+    });
+    document.getElementById("btn-compass-fs").addEventListener("click", () => {
+      Lujiang3DEngine.goNorth();
+      showToast("已將北方轉正上方");
+    });
     document.getElementById("btn-zoom-in").addEventListener("click", () => Lujiang3DEngine.zoomBy(1.18));
     document.getElementById("btn-zoom-out").addEventListener("click", () => Lujiang3DEngine.zoomBy(0.85));
 
@@ -3265,19 +4049,127 @@
     }
     openLightboxBtn.addEventListener("click", openLightbox);
     closeLightboxBtn.addEventListener("click", closeLightbox);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("open")) {
-        closeLightbox();
+
+    // 觀課筆記抽屜
+    const notesModal = document.getElementById("notes-modal");
+    const notesTextarea = document.getElementById("notes-textarea");
+    const openNotesBtn = document.getElementById("btn-open-notes");
+    const closeNotesBtn = document.getElementById("btn-close-notes");
+
+    notesTextarea.value = safeStorage.get("lujiang_notes", "");
+    notesTextarea.addEventListener("input", () => {
+      safeStorage.set("lujiang_notes", notesTextarea.value);
+    });
+    document.querySelectorAll(".note-prompt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prefix = notesTextarea.value && !notesTextarea.value.endsWith("\n") ? "\n" : "";
+        notesTextarea.value += `${prefix}${chip.dataset.tpl} `;
+        safeStorage.set("lujiang_notes", notesTextarea.value);
+        notesTextarea.focus();
+      });
+    });
+    document.getElementById("btn-clear-notes").addEventListener("click", () => {
+      if (!notesTextarea.value.trim()) return;
+      notesTextarea.value = "";
+      safeStorage.set("lujiang_notes", "");
+      showToast("已清空觀課筆記");
+    });
+    document.getElementById("btn-copy-notes").addEventListener("click", async () => {
+      const txt = notesTextarea.value.trim();
+      if (!txt) {
+        showToast("尚未輸入任何筆記內容");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("已複製筆記！可直接貼到線上回饋單");
+      } catch {
+        notesTextarea.select();
+        document.execCommand("copy");
+        showToast("已複製筆記內容");
+      }
+    });
+    openNotesBtn.addEventListener("click", () => {
+      notesModal.classList.add("open");
+      notesModal.setAttribute("aria-hidden", "false");
+      notesTextarea.focus();
+    });
+    function closeNotesModal() {
+      notesModal.classList.remove("open");
+      notesModal.setAttribute("aria-hidden", "true");
+      openNotesBtn.focus();
+    }
+    closeNotesBtn.addEventListener("click", closeNotesModal);
+    notesModal.addEventListener("click", (e) => {
+      if (e.target === notesModal) closeNotesModal();
+    });
+
+    // 分享 QR Code 視窗
+    const shareModal = document.getElementById("share-modal");
+    const openShareBtn = document.getElementById("btn-share-qr");
+    const closeShareBtn = document.getElementById("btn-close-share");
+    const qrContainer = document.getElementById("qr-container");
+
+    function openShareModal() {
+      const url = window.location.href;
+      if (window.location.protocol.startsWith("http")) {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
+        qrContainer.innerHTML = `
+          <img src="${qrSrc}" alt="2026 鷺江國小觀議課電子手冊 QR Code" />
+          <div style="font-size:12.5px; color:var(--text-muted); word-break:break-all;">${url}</div>
+        `;
+      } else {
+        qrContainer.innerHTML = `
+          <div style="font-size:34px;">📲</div>
+          <div style="font-size:13.5px; font-weight:700; color:var(--primary);">目前為本機離線檔案預覽</div>
+          <div style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+            將此電子手冊上傳至學校網站或雲端網頁空間（HTTPS 網址）後，這裡會自動產生可供現場掃描的專屬 QR Code！
+          </div>
+        `;
+      }
+      shareModal.classList.add("open");
+      shareModal.setAttribute("aria-hidden", "false");
+      closeShareBtn.focus();
+    }
+    function closeShareModal() {
+      shareModal.classList.remove("open");
+      shareModal.setAttribute("aria-hidden", "true");
+      openShareBtn.focus();
+    }
+    openShareBtn.addEventListener("click", openShareModal);
+    closeShareBtn.addEventListener("click", closeShareModal);
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
+    document.getElementById("btn-copy-url").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("已複製手冊連結！");
+      } catch {
+        showToast("請直接從瀏覽器網址列複製分享");
       }
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (lightbox.classList.contains("open")) closeLightbox();
+      else if (notesModal.classList.contains("open")) closeNotesModal();
+      else if (shareModal.classList.contains("open")) closeShareModal();
+    });
+
     // Init
+    applyFontSizePref(safeStorage.get("lujiang_large_text") === "1");
     updateNavIndicator(document.querySelector(".nav-btn.active"));
     updateLiveScheduleStatus();
+    setInterval(updateLiveScheduleStatus, 30000);
     revealVisibleStaggerItems();
     renderClass("312");
     Lujiang3DEngine.init();
     applyRoute("all");
+    const savedRole = safeStorage.get("lujiang_my_role", "all");
+    if (savedRole && savedRole !== "all") {
+      applyMyRole(savedRole, false);
+    }
     bindLinkButton(document.getElementById("link-feedback"), RESOURCE_LINKS.feedbackForm, "線上回饋單尚未開放");
     bindLinkButton(document.getElementById("link-full-pdf"), RESOURCE_LINKS.fullHandbook, "完整手冊 PDF 尚未上傳");
   </script>
