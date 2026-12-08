@@ -2338,8 +2338,10 @@
       renai: {
         title: "仁愛樓",
         tag: "一般教學區",
-        desc: "位於耘愛樓與和平樓之間，設有教研室與專科教室。",
-        floors: [{ f: "動線", style: "", text: "連接耘愛樓、忠孝樓與和平樓之中繼區域" }]
+        desc: "位於耘愛樓南側、忠孝樓西側，與忠孝樓以轉角樓梯間相連，設有班級、教研室與專科教室。",
+        floors: [
+          { f: "1F–4F", style: "", text: "東側轉角樓梯間直通「忠孝樓」，南側緊鄰中庭籃球場" }
+        ]
       },
       bade: {
         title: "八德樓",
@@ -2371,7 +2373,7 @@
           { bldg: "lujiang", color: "teal", label: "🚗 鷺江樓 5F活動中心（正門／B1）" },
           { bldg: "zhongxiao", color: "muted", label: "忠孝樓 4F" },
           { bldg: "bade", color: "muted", label: "八德樓 5F" },
-          { bldg: "renai", color: "muted", label: "仁愛樓 2F" },
+          { bldg: "renai", color: "muted", label: "仁愛樓 4F" },
           { bldg: "siwei", color: "muted", label: "四維樓 5F" }
         ],
         focusBldg: "yanjiu",
@@ -2702,7 +2704,7 @@
        * - 研究大樓 (7F 最高主棟 + 1F司令台 + 屋頂光電/機房)
        * - 耘愛樓 (5F + 屋頂太陽能光電板陣列)
        * - 鷺江樓 (5F + 6F挑高活動中心真圓弧拱頂 + 南側正門玄關)
-       * - 和平樓 (4F + 連接梯)、忠孝樓 (4F 全校最長東側棟)、八德樓 (5F)、四維樓 (5F)、仁愛樓 (2F)
+       * - 和平樓 (4F + 連接梯)、忠孝樓 (4F 全校最長東側棟)、八德樓 (5F)、四維樓 (5F)、仁愛樓 (4F 經轉角樓梯間與忠孝樓相連)
        */
       const MODELS = {
         yanjiu: {
@@ -2720,9 +2722,9 @@
           ]
         },
         renai: {
-          center: [103, 24, -29],
+          center: [88, 40, -29],
           parts: [
-            { x0: 88, x1: 118, y0: 0, y1: 22, z0: -46, z1: -12, wall: "#E9E3D5", roof: "#D1CEC6", floors: 2, trim: "#698274", style: "std" }
+            { x0: 54, x1: 116, y0: 0, y1: 38, z0: -46, z1: -12, wall: "#EAE4D7", roof: "#C9D5CD", floors: 4, trim: "#4C806B", style: "planter", roofDetail: "mech" }
           ]
         },
         zhongxiao: {
@@ -2762,11 +2764,13 @@
         }
       };
 
-      // 各棟之間的 1F~2F 連接穿堂／走廊量體（維持 BSP 空間分離）
+      // 各棟之間的 1F~4F 連接穿堂／轉角樓梯間量體（維持 BSP 空間分離）
       const BRIDGES = {
         yanjiu_yunai: { x0: 14, x1: 24, y0: 0, y1: 16, z0: -98, z1: -82, wall: "#E5E1D6", roof: "#C5D1CA", floors: 2, trim: "#49846D", style: "std" },
         lujiang_heping: { x0: 12, x1: 22, y0: 0, y1: 24, z0: 74, z1: 96, wall: "#E5E0D5", roof: "#BACBC2", floors: 2, trim: "#53846F", style: "std" },
-        heping_zhongxiao: { x0: 116, x1: 130, y0: 0, y1: 12, z0: 72, z1: 90, wall: "#E5E0D5", roof: "#C5D1CA", floors: 1, trim: "#4C806B", style: "std" }
+        renai_zhongxiao: { x0: 116, x1: 130, y0: 0, y1: 38, z0: -46, z1: -6, wall: "#E6DFCE", roof: "#C9D5CD", floors: 4, trim: "#4C806B", style: "planter" },
+        renai_zhongxiao_cap: { x0: 118, x1: 129, y0: 38, y1: 42, z0: -42, z1: -10, wall: "#E2DCD0", roof: "#89A396", floors: 0, trim: "#4C806B", style: "cap" },
+        heping_zhongxiao: { x0: 116, x1: 130, y0: 0, y1: 38, z0: 66, z1: 100, wall: "#E6DFCE", roof: "#C9D5CD", floors: 4, trim: "#4C806B", style: "planter" }
       };
 
       // 依配置圖標示各棟廁所、右側電梯與無障礙坡道
@@ -3192,14 +3196,10 @@
 
       // Google Maps 3D 方向性地面投影陰影（建立強烈立體空間深度）
       function drawCastShadows(ctx, metrics) {
-        ctx.save();
-        for (const [key, m] of Object.entries(MODELS)) {
-          const p = m.parts[0];
+        const drawShadowBox = (p, isSelected) => {
           const h = p.y1;
           const sx = h * 0.44;
           const sz = -h * 0.28;
-          const isSelected = state.selectedBldg === key;
-
           const pts = [
             projectPoint(p.x0, 0.2, p.z0, metrics),
             projectPoint(p.x1, 0.2, p.z0, metrics),
@@ -3208,14 +3208,20 @@
             projectPoint(p.x0 + sx, 0.2, p.z1 + sz, metrics),
             projectPoint(p.x0, 0.2, p.z1, metrics)
           ];
-
           ctx.fillStyle = isSelected ? "rgba(192, 122, 45, 0.22)" : "rgba(28, 46, 68, 0.13)";
           ctx.beginPath();
           ctx.moveTo(pts[0].x, pts[0].y);
           for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
           ctx.closePath();
           ctx.fill();
+        };
+
+        ctx.save();
+        for (const [key, m] of Object.entries(MODELS)) {
+          drawShadowBox(m.parts[0], state.selectedBldg === key);
         }
+        drawShadowBox(BRIDGES.renai_zhongxiao, state.selectedBldg === "renai");
+        drawShadowBox(BRIDGES.heping_zhongxiao, state.selectedBldg === "heping");
         ctx.restore();
       }
 
@@ -3349,20 +3355,43 @@
           drawBuilding(ctx, "zhongxiao", metrics);
         };
 
+        const drawEastBridges = () => {
+          const drawRenaiBridge = () => {
+            const sel = state.selectedBldg === "renai";
+            drawBoxPart(ctx, BRIDGES.renai_zhongxiao, "renai", sel, metrics);
+            drawBoxPart(ctx, BRIDGES.renai_zhongxiao_cap, "renai", sel, metrics);
+          };
+          const drawHepingBridge = () => {
+            drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", state.selectedBldg === "heping", metrics);
+          };
+          if (camZ < 30) {
+            drawHepingBridge();
+            drawRenaiBridge();
+          } else {
+            drawRenaiBridge();
+            drawHepingBridge();
+          }
+        };
+
         if (camX < -106) {
           drawEast();
-          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
+          drawEastBridges();
           drawCenter();
           drawWest();
-        } else if (camX > 124) {
+        } else if (camX > 130) {
           drawWest();
           drawCenter();
-          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
+          drawEastBridges();
           drawEast();
+        } else if (camX >= 116) {
+          drawWest();
+          drawCenter();
+          drawEast();
+          drawEastBridges();
         } else {
           drawWest();
           drawEast();
-          drawBoxPart(ctx, BRIDGES.heping_zhongxiao, "heping", false, metrics);
+          drawEastBridges();
           drawCenter();
         }
       }
