@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鷺江國小 3D 走路引導地圖｜校門 → 研究大樓 1F 電梯（研習來訪導引）</title>
+  <meta name="description" content="新北市蘆洲區鷺江國民小學研習來訪 3D 步行導引：從民族路 7 號校門穿過鷺江樓穿堂、操場，直達研究大樓 1F 電梯口。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="鷺江國小 3D 走路引導地圖｜校門 → 研究大樓 1F 電梯" />
+  <meta property="og:description" content="研習來賓專用 3D 互動引導地圖，免安裝 App，手機瀏覽器即可預覽從民族路 7 號校門走到研究大樓 1F 電梯口的完整動線！" />
+  <meta property="og:image" content="./assets/photos/streetview.jpg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-title">新北市蘆洲區鷺江國民小學 3D 走路引導地圖</div>
+    <div class="loader-sub">正在載入 3D 校園模型（民族路 7 號校門 → 研究大樓 1F 電梯）…</div>
+  </div>
+
+  <!-- Three.js WebGL Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D Projected World Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-bar">
+    <div class="brand-card">
+      <div class="brand-badge">📍 研習來訪 3D 實境導引</div>
+      <div class="brand-title">新北市蘆洲區鷺江國民小學｜校門 ➔ 研究大樓電梯</div>
+      <div class="brand-sub">
+        <span>📮 民族路 7 號大門入口</span>
+        <span>🚶 約 115 公尺（1.5 分鐘）</span>
+        <span>🛗 研究大樓 1F 搭梯上樓</span>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="pill-group" role="tablist" aria-label="檢視模式">
+        <button class="pill-btn active" data-mode="guided">🚶 走路導覽</button>
+        <button class="pill-btn" data-mode="free">🧭 自由漫遊</button>
+        <button class="pill-btn" data-mode="orbit">🦅 3D 鳥瞰</button>
+        <button class="pill-btn" id="btn-show-elev" title="檢視研究大樓各樓層研習場地">🏢 樓層表</button>
+        <button class="pill-btn" id="btn-share-qr" title="產生本頁 QR Code 給研習來賓掃碼">📱 分享</button>
+      </div>
+      <div class="route-select-group" role="group" aria-label="選擇行走路線">
+        <button class="route-btn active" data-route="standard">☀️ 晴天快捷動線</button>
+        <button class="route-btn" data-route="accessible">♿ 無障礙／八德樓電梯動線</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Waypoint Timeline Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>🗺️ 沿途引導站點</h3>
+      <button class="icon-btn" id="btn-collapse-sidebar" title="收合清單">✕</button>
+    </div>
+    <div class="waypoint-list" id="waypoint-list"></div>
+  </aside>
+  <button class="sidebar-toggle-fab" id="sidebar-toggle-fab">🗺️ 展開站點清單</button>
+
+  <!-- Free Walk Hint -->
+  <div class="walk-hint" id="walk-hint">
+    <strong>自由漫遊操作</strong><br />
+    • <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> 或方向鍵移動<br />
+    • 滑鼠拖曳／手指滑動環顧四周<br />
+    • 可直接走進鷺江樓穿堂與研究大樓 1F 電梯廳！
+  </div>
+
+  <!-- Research Building Elevator Directory Panel -->
+  <aside class="elevator-panel" id="elevator-panel">
+    <div class="elev-header">
+      <div class="elev-title">🛗 研究大樓電梯樓層導覽</div>
+      <button class="icon-btn" id="btn-close-elev" title="關閉">✕</button>
+    </div>
+    <div class="elev-floors">
+      <div class="elev-floor-row highlight">
+        <span class="floor-badge">7F</span>
+        <span><strong>多功能會議室</strong>、校長室</span>
+      </div>
+      <div class="elev-floor-row highlight">
+        <span class="floor-badge">6F</span>
+        <span><strong>視聽教室、資訊教室</strong>（研習常用）</span>
+      </div>
+      <div class="elev-floor-row highlight">
+        <span class="floor-badge">5F</span>
+        <span><strong>輔導室、資訊教室</strong></span>
+      </div>
+      <div class="elev-floor-row">
+        <span class="floor-badge">4F</span>
+        <span>總務處、人事室、會計室</span>
+      </div>
+      <div class="elev-floor-row">
+        <span class="floor-badge">3F</span>
+        <span>教務處、學務處、家長會</span>
+      </div>
+      <div class="elev-floor-row highlight">
+        <span class="floor-badge">2F</span>
+        <span><strong>英語情境教室</strong>（英二／三／五）</span>
+      </div>
+      <div class="elev-floor-row current">
+        <span class="floor-badge">1F</span>
+        <span>司令台、健康中心、電梯廳（您在此）</span>
+      </div>
+    </div>
+    <div class="elev-note">
+      💡 <strong>無障礙貼心提示</strong>：若現場研習需使用大型外部無障礙電梯，可由研究大樓左側黃色風雨走廊步行約 25 公尺至「八德樓透明景觀電梯」（1–5F），或洽總務處 (02)2281-9980。
+    </div>
+  </aside>
+
+  <!-- Bottom Guided Tour Control Dock -->
+  <section class="bottom-dock">
+    <div class="step-card-top">
+      <div class="step-photo-thumb" id="step-thumb-box" title="點擊放大檢視地標實景參考">
+        <img id="step-thumb-img" src="./assets/photos/streetview.jpg" alt="站點參考圖" />
+        <span class="photo-zoom-badge">🔍 放大</span>
+      </div>
+      <div class="step-text-area">
+        <div class="step-kicker">
+          <span id="step-kicker-text">站點 1 / 6</span>
+          <span class="step-dist-tag" id="step-dist-tag">距校門 0 m</span>
+        </div>
+        <div class="step-headline" id="step-headline">抵達鷺江國小校門口（民族路 7 號）</div>
+        <div class="step-desc" id="step-desc">左側為警衛室，右側為校名牆。</div>
+      </div>
+    </div>
+
+    <div class="playback-row">
+      <button class="ctrl-btn primary" id="btn-play">▶ 開始走路導覽</button>
+      <button class="ctrl-btn" id="btn-prev" title="上一站">⏮ 上一站</button>
+      <button class="ctrl-btn" id="btn-next" title="下一站">下一站 ⏭</button>
+      <div class="progress-wrap">
+        <input type="range" id="route-slider" min="0" max="1000" value="0" aria-label="導覽進度" />
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <button class="ctrl-btn" id="btn-speed" title="切換步行速度">速度 1x</button>
+    </div>
+  </section>
+
+  <!-- Bottom-Right Live 2D Mini-Map -->
+  <div class="minimap-card">
+    <div class="minimap-head">
+      <span>校園即時位置</span>
+      <span class="compass-chip">N ↗ 真北</span>
+    </div>
+    <canvas id="minimap-canvas" width="186" height="156" title="點擊小地圖站點可快速跳轉"></canvas>
+  </div>
+
+  <!-- Real Photo / Landmark Lightbox Modal -->
+  <div class="photo-modal" id="photo-modal">
+    <div class="photo-modal-box">
+      <div class="photo-modal-head">
+        <h4 id="modal-title">地標參考圖</h4>
+        <button class="icon-btn" id="btn-close-modal">✕</button>
+      </div>
+      <div class="photo-modal-img-wrap">
+        <img id="modal-img" src="" alt="地標參考圖" />
+      </div>
+      <div class="photo-modal-caption">
+        <span id="modal-desc"></span>
+        <span class="photo-source" id="modal-source"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share / QR Code Modal (for GitHub Pages workshop invitations) -->
+  <div class="photo-modal" id="share-modal">
+    <div class="photo-modal-box share-modal-box">
+      <div class="photo-modal-head">
+        <h4>📱 分享給研習來賓（QR Code）</h4>
+        <button class="icon-btn" id="btn-close-share">✕</button>
+      </div>
+      <div class="share-modal-body">
+        <p class="share-hint">部署至 GitHub Pages 後，來賓手機掃描下方 QR Code 即可直接開啟 3D 走路導覽！</p>
+        <div class="qr-frame">
+          <img id="share-qr-img" src="" alt="3D 走路導引地圖 QR Code" width="210" height="210" />
+        </div>
+        <div class="share-url-row">
+          <input type="text" id="share-url-input" readonly />
+          <button class="ctrl-btn primary" id="btn-copy-url">複製網址</button>
+        </div>
+        <p class="share-tip" id="share-status-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js r147 UMD (works seamlessly on GitHub Pages, http://, and file://) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="./js/waypoints-config.js"></script>
+  <script src="./js/campus-builder.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
