@@ -27,6 +27,24 @@
 #bigPic{background:#102520;border:none;padding:5px;width:97vw;max-width:97vw;text-align:right}#bigPic::backdrop{background:#000b}#bigPic img{max-height:82vh}#bigPic button{padding:5px 14px;margin-bottom:5px}
 @media(max-width:540px){.views button{padding:8px 6px;font-size:14px}.views{gap:4px}}
 @media print{#scenes{display:none!important}}</style>
+<style>
+#seatEntry{margin:0 auto 12px;font-size:15px;color:#48675f;text-align:center}
+#seatOpen,#seatClose{background:#15584f;color:white;padding:10px 14px;border:0;border-radius:10px;font-size:16px}
+#seatOpen{width:100%}
+#seatDialog{color:#174a42;background:#fffcf6;border:0;border-radius:18px;margin:auto;width:min(480px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(10px,3vw,20px);text-align:left}
+#seatDialog::backdrop{background:#0b2928aa}
+.seatTop{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+#seatGuide,#seatStatus{font-size:14px;line-height:1.5;margin:9px 0}
+#seatGrid{display:grid;grid-template-columns:1fr 1fr 38px;gap:8px 5%;font-size:14px;text-align:center;align-items:stretch}
+#seatGrid>*{display:grid;align-content:center;background:#e4eee8;color:#19473e;border-radius:7px;padding:6px 0;font-style:normal}
+#seatGrid em{background:#fae5bd;color:#794324}
+#seatGrid aside{grid-area:2/3/5/4;writing-mode:vertical-rl;letter-spacing:5px;justify-items:center}
+#seatGrid button{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e1eee9;border:2px solid transparent;padding:5px;font-size:14px}
+#seatGrid button b{grid-column:span 2}
+#seatGrid button span{font-size:18px;line-height:1.65;font-weight:bold;color:#153f3a;background:white;border-radius:5px}
+#seatGrid button[aria-pressed=true]{background:#ffe2ab;border-color:#b55a25}
+@media print{#seatEntry,#seatDialog{display:none}}
+</style>
 <header><div><a href="#home" class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="28" cy="10" r="8" fill="#ffcc4e"/><path fill="#09685f" d="M2 10Q13 11 19 20V36Q11 28 2 28ZM38 14Q28 14 21 21V36Q28 29 38 29Z"/></svg>鷺江國小 <small>公開課 2026</small></a><nav><a href="#map">班級地圖</a><a href="#agenda">活動議程</a><a href="#list">觀課名單</a><a href="#book">手冊</a><a href="#travel">交通資訊</a></nav></div></header>
 <main id="home"><div class="hero"><div><div class="eyebrow">2026.12.23　星期三　｜　新北市蘆洲區</div><h1>新北市學習共同體<br><em>市級公開課</em></h1><p class="lead">暨日本佐藤學教授專題講座</p><h2 class="print">鷺江國小場｜公開課手冊</h2><p>走進鷺江國小的三間教室，聽孩子怎麼說，<br>也看看他們如何聽見彼此。</p><div class="actions"><a class="btn primary" href="#map">找我的教室　↓</a><a href="#book" class="btn">閱讀公開課手冊</a></div></div>
 <figure><img src="0.jpg" alt="鷺江國小操場與校舍"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffd052" d="M50 0 59 19 75 6 75 27 94 25 82 42 100 50 82 59 94 75 74 74 75 94 59 82 50 100 41 82 25 94 26 74 6 75 18 59 0 50 18 41 6 25 26 26 25 6 41 19Z"/><path d="M31 47Q41 44 50 55Q59 44 69 47" fill="none" stroke="#17394a" stroke-width="4" stroke-linecap="round"/></svg><figcaption>新北市蘆洲區・鷺江國小</figcaption></figure></div>
@@ -39,6 +57,11 @@
 <button id="enlarge" aria-label="放大照片"><img id="sceneImg" alt=""></button>
 <div id="pager"><button id="prevPic">← 上一張</button><button id="zoomPic">放大照片</button><button id="nextPic">下一張 →</button></div>
 <dialog id="bigPic"><button>關閉 ×</button><img alt=""></dialog></section>
+<div id="seatEntry"></div>
+<dialog id="seatDialog" aria-labelledby="seatTitle"><div class="seatTop"><strong id="seatTitle"></strong><button id="seatClose">關閉 ×</button></div>
+<div id="seatGuide">從教室後方向講台看，點選小組可突出顯示。</div>
+<div id="seatGrid"><span>電腦桌</span><b>講台區</b><em>前門</em><aside>學生櫃子</aside><span>老師辦公桌</span><span>電腦桌</span><em>後門</em></div>
+<div id="seatStatus" aria-live="polite"></div></dialog>
 <div class="model" hidden><output aria-live="polite" id="dest"></output>
 <div id="legs"><button>① 報到</button><button>② 觀課</button><button>③ 議課</button></div><p id="step" aria-live="polite"></p><canvas tabindex="0" aria-label="校園動線示意圖。可用左右方向鍵旋轉，加減鍵縮放。"></canvas>
 <div id="motion"><button id="playRoute">播放動線</button><button id="again">從校門重播</button></div><p id="hint"></p>
@@ -279,7 +302,31 @@ $('#realView').onclick=()=>real(photoIndex);$('#matchPic').onclick=()=>real(4);
 $('#prevPic').onclick=()=>showShot(photoIndex-1);$('#nextPic').onclick=()=>showShot(photoIndex+1);
 $('#zoomPic').onclick=$('#enlarge').onclick=()=>{let im=big.querySelector('img');im.src=pic.src;im.alt=pic.alt;big.showModal()};
 big.querySelector('button').onclick=()=>big.close();
+
+const seating={312:null,617:null,618:[[4, 22, 1, 13, 17], [1, 6, 3, 23, 25], [5, 18, 12, 14, 15], [2, 4, 20, 11, 5], [6, 21, 24, 7, 9], [3, 16, 8, 10, 19]]};
+const seatDialog=$('#seatDialog'),seatGrid=$('#seatGrid');
+$('#seatClose').onclick=()=>seatDialog.close();
+function updateSeats(){
+ const n=document.querySelector('.tabs button[aria-pressed="true"]').textContent.match(/\d+/)[0],groups=seating[n],entry=$('#seatEntry');
+ entry.textContent=n+' 班學生座位圖・待補';
+ if(!groups)return;
+ const open=document.createElement('button');open.id='seatOpen';open.textContent='查看 '+n+' 班學生座位圖　›';entry.replaceChildren(open);
+ open.onclick=()=>{
+ $('#seatTitle').textContent=n+' 班座位圖';
+ const status=$('#seatStatus'),info=groups.length+' 組・共 '+groups.reduce((a,g)=>a+g.length-1,0)+' 個座位　數字為座號';
+ status.textContent=info;
+ seatGrid.querySelectorAll('button').forEach(e=>e.remove());
+ groups.forEach(([id,...nums],i)=>{
+ let btn=document.createElement('button');btn.style.gridArea=(2+Math.floor(i/2))+' / '+(1+i%2);btn.setAttribute('aria-pressed',false);
+ btn.innerHTML='<b>第 '+id+' 組</b>'+nums.map(v=>'<span>'+v+'</span>').join('');
+ btn.onclick=()=>{let active=btn.getAttribute('aria-pressed')!=='true';seatGrid.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',active&&e===btn));status.textContent=active?'第 '+id+' 組　座號 '+nums.join('、'):info};
+ seatGrid.append(btn)
+ });seatDialog.showModal();seatDialog.scrollTop=0
+ }
+}
+new MutationObserver(updateSeats).observe($('#current'),{childList:true});updateSeats();
 function mode(on){
+
  gallery.hidden=true;$('#realView').setAttribute('aria-pressed',false);
  planar=!on;panel.hidden=false;flat.style.display='none';panel.classList.toggle('plan',planar);closeUp=false;zoom=1;
  $('#flat').setAttribute('aria-pressed',!on);$('#solid').setAttribute('aria-pressed',on);
