@@ -303,7 +303,7 @@ $('#prevPic').onclick=()=>showShot(photoIndex-1);$('#nextPic').onclick=()=>showS
 $('#zoomPic').onclick=$('#enlarge').onclick=()=>{let im=big.querySelector('img');im.src=pic.src;im.alt=pic.alt;big.showModal()};
 big.querySelector('button').onclick=()=>big.close();
 
-const seating={312:null,617:null,618:[[4, 22, 1, 13, 17], [1, 6, 3, 23, 25], [5, 18, 12, 14, 15], [2, 4, 20, 11, 5], [6, 21, 24, 7, 9], [3, 16, 8, 10, 19]]};
+const seating={312:null,617:[[4,6,7,1,11],[1,14,4,20,9],[5,5,16,19,12],[2,15,13,22,3],[6,23,8,21,17],[3,10,2,18]],618:[[4, 22, 1, 13, 17], [1, 6, 3, 23, 25], [5, 18, 12, 14, 15], [2, 4, 20, 11, 5], [6, 21, 24, 7, 9], [3, 16, 8, 10, 19]]};
 const seatDialog=$('#seatDialog'),seatGrid=$('#seatGrid');
 $('#seatClose').onclick=()=>seatDialog.close();
 function updateSeats(){
@@ -311,6 +311,8 @@ function updateSeats(){
  entry.textContent=n+' 班學生座位圖・待補';
  if(!groups)return;
  const open=document.createElement('button');open.id='seatOpen';open.textContent='查看 '+n+' 班學生座位圖　›';entry.replaceChildren(open);
+ if(n==='617'){const title=document.createElement('div');title.textContent='李麗華老師｜《臺灣漫遊錄》第一章〈瓜子〉'; entry.prepend(title)}
+ seatGrid.querySelectorAll(':scope > span')[2].style.visibility=n==='617'?'hidden':'visible';
  open.onclick=()=>{
  $('#seatTitle').textContent=n+' 班座位圖';
  const status=$('#seatStatus'),info=groups.length+' 組・共 '+groups.reduce((a,g)=>a+g.length-1,0)+' 個座位　數字為座號';
