@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>鷺江國小研習場地實景導引｜研究大樓 6F 視聽中心／7F 多功能會議室</title>
+<style>
+:root{--bg:#f6f5ef;--ink:#142d3e;--teal:#075e58;--teal2:#0d8a7a;--gold:#f4c14e;--coral:#cf3f2c;--line:#d5e1db;--shadow:0 12px 32px rgba(14,42,56,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#123045 0%,#095550 100%);color:#fff;padding:13px 16px;border-bottom:3px solid var(--gold)}
+.hdr{max-width:1340px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.hdr small{display:block;color:#ffdf7d;font-size:12px;font-weight:700;letter-spacing:.05em}
+.hdr h1{margin:2px 0 0;font-size:clamp(18px,2.2vw,24px);line-height:1.3}
+.venue-switch{display:inline-flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.24)}
+.venue-switch button{border:0;background:transparent;color:#e5f2ef;font:800 13px "Noto Sans TC",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .16s ease;white-space:nowrap}
+.venue-switch button[aria-pressed=true]{background:var(--gold);color:#142d3e;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.share-hdr{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;font:800 13px "Noto Sans TC",sans-serif;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.share-hdr:hover{background:#fff;color:#142d3e}
+.floor-card{background:#f3f9f6;border:1px solid #cce0d7;border-radius:12px;padding:10px 12px;margin-top:10px}
+.floor-card strong{display:block;font-size:13px;color:#0c4743;margin-bottom:6px}
+.floor-card svg{display:block;width:100%;height:auto}
+.gen-qr{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1px dashed #d5e1db}
+.gen-qr img{width:132px;height:132px;border:1px solid #d5e1db;border-radius:10px;background:#fff;padding:4px}
+.gen-qr a{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:10px;background:#edf5f1;color:#075e58;border:1px solid #b5cfc5;font-weight:800;font-size:13px;text-decoration:none}
+.gen-qr a:hover{background:#075e58;color:#fff}
+.info-pills{display:grid;gap:8px;margin:12px 0}
+.info-pill{background:#f7faf8;border:1px solid #dce6e1;border-left:4px solid var(--teal);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.mode-bar{max-width:1340px;margin:12px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.mode-tabs{display:inline-flex;flex-wrap:wrap;gap:6px}
+.mode-tabs button{border:1px solid #bfd3cb;background:#fff;color:#0c4743;font:800 14px "Noto Sans TC",sans-serif;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .15s ease}
+.mode-tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 12px rgba(7,94,88,.2)}
+.dest-summary{font-size:13px;font-weight:700;color:#2e5159;background:#ebf4f0;border:1px solid #cce0d7;padding:6px 13px;border-radius:999px}
+main{max-width:1340px;margin:12px auto 24px;padding:0 12px}
+.view-panel[hidden]{display:none}
+.sv-grid{display:grid;grid-template-columns:1.58fr .72fr;gap:14px;align-items:start}
+.sv-shell{background:#0e1d24;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #223842}
+.sv-stage{position:relative;width:100%;aspect-ratio:16/9;background:#0e1d24;overflow:hidden;user-select:none;touch-action:pan-y}
+.sv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1)}
+.sv-photo.stepping{transform:scale(1.05);opacity:.35}
+.sv-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,22,30,.50) 0%,rgba(8,22,30,0) 24%,rgba(8,22,30,0) 64%,rgba(8,22,30,.72) 100%)}
+.sv-top{position:absolute;top:12px;left:12px;right:12px;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.sv-badge{background:rgba(12,35,46,.82);backdrop-filter:blur(6px);color:#fff;padding:7px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);max-width:78%}
+.sv-badge small{display:block;color:#ffdf7d;font-size:11px;font-weight:800;letter-spacing:.05em}
+.sv-badge strong{display:block;font-size:clamp(14px,1.5vw,17px);line-height:1.35}
+.sv-zoom{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(12,35,46,.78);color:#fff;border-radius:10px;padding:7px 11px;font:700 12px inherit;cursor:pointer}
+.sv-zoom:hover{background:var(--teal)}
+#svPins{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sv-pin{position:absolute;transform:translate(-50%,-50%);background:rgba(12,39,52,.86);color:#fff;border:2px solid #ffdf7d;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.sv-pin.goal{background:rgba(196,52,36,.94);border-color:#fff}
+.sv-arrow-wrap{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;padding:0;color:#fff}
+.sv-chevrons{width:74px;height:60px;display:grid;place-items:center;transform:perspective(260px) rotateX(48deg);filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.sv-chevrons svg{width:70px;height:58px;animation:svPulse 1.5s ease-in-out infinite}
+.sv-arrow-lbl{background:rgba(7,94,88,.94);color:#fff;border:2px solid #fff;border-radius:999px;padding:4px 13px;font:800 13px/1.2 "Noto Sans TC",sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.sv-arrow-wrap:hover .sv-arrow-lbl{background:#0ea18e;transform:scale(1.05)}
+@keyframes svPulse{0%,100%{transform:translateY(3px);opacity:.92}50%{transform:translateY(-5px);opacity:1}}
+.sv-arrival{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;background:linear-gradient(135deg,#075e58,#0d8a7a);color:#fff;border:2px solid #ffdf7d;border-radius:14px;padding:10px 18px;font-weight:800;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.45);text-align:center;max-width:94%}
+.sv-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:#132630;border-top:1px solid #243b47}
+.sv-controls button{font:800 13px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid #355261;background:#1c3644;color:#fff;cursor:pointer;flex:1 1 auto;min-height:38px}
+.sv-controls button:hover{background:#0b7168;border-color:#0b7168}
+.sv-controls button.go{background:#0a8275;border-color:#15a393}
+.sv-controls button.auto[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.sv-controls button:disabled{opacity:.4;cursor:not-allowed}
+.sv-strip{display:flex;gap:6px;padding:8px 10px 10px;background:#0e1d24;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sv-thumb{flex:none;width:88px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#1b2e38;cursor:pointer;position:relative;opacity:.68;transition:all .16s ease}
+.sv-thumb img{display:block;width:100%;height:50px;object-fit:cover}
+.sv-thumb b{position:absolute;left:4px;top:3px;background:rgba(10,28,38,.84);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px}
+.sv-thumb[aria-current=step]{opacity:1;border-color:var(--gold);transform:translateY(-2px)}
+.side{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:17px;color:#0c4743}
+.card p{margin:0 0 8px;font-size:14px;color:#354f5b}
+.tip{background:#fff8e6;border:1px solid #edd08c;border-left:4px solid #d4891a;border-radius:10px;padding:8px 10px;font-size:13px;color:#6c450c}
+.minimap-wrap{background:#edf4f0;border:1px solid #cddcd5;border-radius:12px;padding:8px}
+.minimap-wrap svg{display:block;width:100%;height:auto}
+.mm-dot{cursor:pointer}
+.prog{height:6px;border-radius:999px;background:#e3ece7;overflow:hidden;margin:8px 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#075e58,#14a38f);transition:width .3s ease}
+.dist{display:flex;justify-content:space-between;font-size:12px;color:#526b73;font-weight:700}
+.map-box{position:relative;border-radius:14px;overflow:hidden;border:1px solid #cddcd5;background:#f7f4e9;max-width:960px;margin:auto}
+.map-box img{display:block;width:100%;height:auto}
+.map-pin{position:absolute;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+.map-pin.gate{background:#c87814}
+.map-pin.dest{background:#cf3f2c}
+.travel-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}
+.travel-grid img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.btn-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.btn-link.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+footer{max-width:1340px;margin:10px auto 28px;padding:0 12px;font-size:13px;color:#526b73}
+.gen-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px}
+.gen-box summary{cursor:pointer;font-weight:800;color:#0c4743}
+.gen-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.gen-form select,.gen-form input{font:inherit;padding:8px 10px;border:1px solid #b5cfc5;border-radius:10px;background:#fff}
+.gen-form input{flex:1 1 220px}
+.gen-form button{padding:8px 14px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:800 13px inherit;cursor:pointer}
+.gen-out{margin-top:8px;font-size:12px;word-break:break-all;background:#f3f7f5;padding:8px 10px;border-radius:8px;color:#142d3e}
+#bigModal{background:#0d1c22;border:0;border-radius:14px;padding:8px;max-width:96vw;max-height:94vh}
+#bigModal::backdrop{background:rgba(0,0,0,.82)}
+#bigModal img{display:block;max-width:92vw;max-height:84vh;border-radius:8px;margin:auto}
+#bigModal button{display:block;margin:0 0 6px auto;padding:6px 14px;border:0;border-radius:8px;background:#fff;color:#142d3e;font:700 14px inherit;cursor:pointer}
+@media(max-width:960px){.sv-grid,.travel-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.venue-switch{width:100%;justify-content:center}.venue-switch button{flex:1;padding:7px 8px;font-size:12px}.sv-pin{font-size:11px;padding:3px 8px}.sv-arrow-lbl{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hdr">
+  <div>
+    <small id="eventSub">新北市蘆洲區鷺江國民小學 ｜ 萬用研習場地實景導引</small>
+    <h1 id="pageHeading">民族路校門口 → 研究大樓 6 樓視聽中心</h1>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+    <div aria-label="切換研習場地" class="venue-switch" id="venueSwitch" role="group">
+      <button aria-pressed="true" data-venue="6f" type="button">📍 6F 視聽中心</button>
+      <button aria-pressed="false" data-venue="7f" type="button">📍 7F 多功能會議室</button>
+    </div>
+    <a class="share-hdr" href="index.html#elevator" style="text-decoration:none">← 返回公開課網站</a>
+    <button class="share-hdr" id="shareRouteBtn" type="button">📤 分享路線</button>
+  </div>
+</div>
+</header>
+
+<div class="mode-bar">
+  <div aria-label="導覽模式" class="mode-tabs" id="modeTabs" role="group">
+    <button aria-pressed="true" data-mode="sv" id="svModeTabBtn" type="button">🚶 實景街景步步走（9 站）</button>
+    <button aria-pressed="false" data-mode="map" type="button">🗺 115 校園配置圖</button>
+    <button aria-pressed="false" data-mode="travel" type="button">🚇 捷運與交通</button>
+  </div>
+  <div class="dest-summary" id="destSummary">目的地：研究大樓 6 樓視聽中心（出電梯左轉）</div>
+</div>
+
+<main>
+  <!-- Mode 1: Street View -->
+  <section class="view-panel" id="panel-sv">
+    <div class="sv-grid">
+      <div class="sv-shell">
+        <div class="sv-stage" id="svStage">
+          <img class="sv-photo" id="svPhoto" alt="校園街景實景"/>
+          <div class="sv-vignette"></div>
+          <div class="sv-top">
+            <div class="sv-badge"><small id="svStepNum">第 1 站 / 共 8 站</small><strong id="svTitle"></strong></div>
+            <button class="sv-zoom" id="svZoom" type="button">🔍 放大原圖</button>
+          </div>
+          <div id="svPins"></div>
+          <button class="sv-arrow-wrap" id="svForward" type="button">
+            <span class="sv-chevrons"><svg viewBox="0 0 80 66"><path d="M12 54 L40 30 L68 54" fill="none" stroke="#ffdf7d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34 L40 12 L64 34" fill="none" stroke="#18e0be" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="sv-arrow-lbl" id="svArrowLbl">往前走</span>
+          </button>
+          <div class="sv-arrival" id="svArrival" hidden></div>
+        </div>
+        <div class="sv-controls">
+          <button id="btnPrev" type="button">◀ 上一步</button>
+          <button class="go" id="btnNext" type="button">往前走 ▶</button>
+          <button class="auto" id="btnAuto" aria-pressed="false" type="button">▶ 自動前進導覽</button>
+          <button id="btnRestart" type="button">↺ 回校門口</button>
+        </div>
+        <div class="sv-strip" id="svStrip" aria-label="快速跳至各站實景"></div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h2 id="sideTitle"></h2>
+          <div class="prog"><i id="progBar" style="width:10%"></i></div>
+          <div class="dist"><span id="distWalked">已步行 0 公尺</span><span id="distLeft">距電梯約 125 公尺</span></div>
+          <p id="sideDesc" style="margin-top:10px"></p>
+          <div class="tip" id="sideTip"></div>
+          <div class="floor-card" id="floorCard">
+            <strong id="floorCardTitle">🛗 出電梯後怎麼走（研究大樓 6 樓）</strong>
+            <svg viewBox="0 0 320 76" role="img" aria-label="研究大樓出電梯樓層方向示意">
+              <rect x="6" y="10" width="54" height="54" rx="8" fill="#edf5f1" stroke="#8fb5a8"/>
+              <text x="33" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#355954">洗手間</text>
+              <rect x="70" y="10" width="144" height="54" rx="8" fill="#fff4d6" stroke="#d4891a" stroke-width="1.8"/>
+              <text id="floorRoomSvg" x="142" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4208">★ 6F 視聽中心</text>
+              <text id="floorHintSvg" x="142" y="51" text-anchor="middle" font-size="10" fill="#7a4208">出電梯／樓梯往左即達</text>
+              <rect x="224" y="10" width="90" height="54" rx="8" fill="#075e58"/>
+              <text x="269" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">東側電梯</text>
+              <text x="269" y="50" text-anchor="middle" font-size="10" fill="#ffdf7d">與樓梯口</text>
+              <path d="M222 37 L196 37" stroke="#cf3f2c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M204 31 L194 37 L204 43" fill="none" stroke="#cf3f2c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:15px;margin-bottom:8px">📍 同步校園小地圖（點擊圓點可跳站）</h2>
+          <div class="minimap-wrap">
+            <svg viewBox="0 0 340 245" role="img" aria-label="校門口至研究大樓電梯即時位置小地圖">
+              <rect x="12" y="18" width="32" height="122" rx="6" fill="#fff" stroke="#9eb3ab"/>
+              <text x="28" y="84" text-anchor="middle" font-size="10" fill="#466068" style="writing-mode:vertical-rl">八德樓</text>
+              <rect x="52" y="14" width="128" height="44" rx="7" fill="#f7e4dc" stroke="#b97b6d" stroke-width="1.5"/>
+              <text x="112" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#7a3425">研究大樓 7F</text>
+              <text id="mmDestText" x="112" y="49" text-anchor="middle" font-size="9.5" fill="#7a3425">6F 視聽中心・東側 1F 電梯</text>
+              <rect x="188" y="14" width="96" height="44" rx="7" fill="#fff" stroke="#9eb3ab"/>
+              <text x="236" y="40" text-anchor="middle" font-size="11" fill="#466068">耘愛樓 5F</text>
+              <rect x="292" y="14" width="36" height="148" rx="6" fill="#fff" stroke="#9eb3ab"/>
+              <text x="310" y="92" text-anchor="middle" font-size="10" fill="#466068" style="writing-mode:vertical-rl">忠孝樓</text>
+              <rect x="52" y="70" width="152" height="72" rx="36" fill="#89bce0" stroke="#3168a3" stroke-width="7"/>
+              <rect x="76" y="84" width="104" height="44" rx="8" fill="#d9e8dc"/>
+              <text x="128" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#234d68">藍色操場</text>
+              <rect x="52" y="158" width="118" height="42" rx="7" fill="#f6efe0" stroke="#a69374" stroke-width="1.3"/>
+              <rect x="88" y="158" width="24" height="42" fill="#c95b66"/>
+              <text x="142" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5e4b30">鷺江樓</text>
+              <text x="100" y="182" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">穿堂</text>
+              <rect x="184" y="162" width="100" height="38" rx="7" fill="#fff" stroke="#9eb3ab"/>
+              <text x="234" y="185" text-anchor="middle" font-size="11" fill="#466068">和平樓 4F</text>
+              <text x="170" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#536b73">─── 民族路（正門方向） ───</text>
+              <path d="M100 218 L100 150 L132 108 L164 62 L168 48" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M100 218 L100 150 L132 108 L164 62 L168 48" fill="none" stroke="#0d9a87" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="mmDots"></g>
+              <circle id="mmYouHalo" cx="100" cy="218" r="11" fill="rgba(207,63,44,.25)"/>
+              <circle id="mmYou" cx="100" cy="218" r="6" fill="#cf3f2c" stroke="#fff" stroke-width="2"/>
+            </svg>
+          </div>
+          <p style="font-size:12px;color:#5a727a;margin:8px 0 0">💡 鍵盤 <b>← / →</b> 方向鍵或手機左右滑動照片，皆可輕鬆前進或退後。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mode 2: Official 115 Campus Map -->
+  <section class="view-panel card" hidden id="panel-map">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+      <div><h2 style="margin:0">鷺江國小 115 學年度校園規劃配置圖</h2><p style="margin:2px 0 0;font-size:13px">紅點為本次研習目的地（切換上方 6F / 7F 可即時更新標記），點圖可放大檢視。</p></div>
+      <a class="btn-link alt" href="campus-map-115.pdf" rel="noopener" target="_blank">開啟原始 PDF ↗</a>
+    </div>
+    <div class="map-box" id="mapBox" style="cursor:zoom-in">
+      <img alt="鷺江國小 115 學年度校園規劃配置圖" loading="lazy" src="campus-map-115.jpg"/>
+      <div class="map-pin gate" style="left:24.89%;top:89.35%">① 民族路正門</div>
+      <div class="map-pin dest" id="mapDestPin" style="left:34.56%;top:20.18%">★ 6F 視聽中心</div>
+    </div>
+  </section>
+
+  <!-- Mode 3: Travel -->
+  <section class="view-panel card" hidden id="panel-travel">
+    <div class="travel-grid">
+      <div>
+        <h2>新北市蘆洲區民族路 7 號｜鷺江國民小學</h2>
+        <div class="info-pills">
+          <div class="info-pill"><strong>🚇 搭乘捷運：</strong>中和新蘆線（蘆洲線）至<strong>「三民高中站」</strong>，由 <strong>2 號出口</strong>沿三民路步行，右轉民族路約 5 分鐘抵達校門。</div>
+          <div class="info-pill"><strong>🚕 計程車／接送下車點：</strong>請導航設定「新北市蘆洲區民族路 7 號（鷺江國小正門）」，於校門口下車後直入穿堂。</div>
+          <div class="info-pill"><strong>🅿️ 開車停車建議：</strong>校內停車位有限，建議停放鄰近收費停車場或捷運三民高中站周邊停車場後步行入校。</div>
+          <div class="info-pill" id="travelDestNote"><strong>🚶 入校與無障礙動線：</strong>從警衛室旁大門進入鷺江樓 1F 紅色室內跑道穿堂，斜越藍色操場至研究大樓東側「內輪差」大卡車彩繪牆旁，搭 1F 電梯上 6 樓，左轉即達視聽中心。</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+          <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=新北市蘆洲區民族路7號鷺江國小" rel="noopener" target="_blank">Google 導航至校門 ↗</a>
+          <a class="btn-link alt" href="https://www.google.com/maps/search/停車場/@25.0853,121.4737,16z" rel="noopener" target="_blank">🅿️ 搜尋周邊停車場 ↗</a>
+          <button class="btn-link alt" id="goSvFromTravel" style="cursor:pointer" type="button">🚶 切換實景街景導覽</button>
+        </div>
+      </div>
+      <a href="walk.jpg" rel="noopener" target="_blank"><img alt="捷運三民高中站步行至鷺江國小路線圖" loading="lazy" src="walk.jpg"/></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>新北市蘆洲區鷺江國民小學・教務處製作 ｜ 同一網址支援 6F 視聽中心與 7F 多功能會議室研習導引</div>
+  <details class="gen-box">
+    <summary>🔗 承辦人工具：產生本次研習專屬導引網址（免改程式碼）</summary>
+    <div class="gen-form">
+      <select aria-label="選擇本次研習場地" id="genVenue">
+        <option value="6f">研究大樓 6 樓・視聽中心</option>
+        <option value="7f">研究大樓 7 樓・多功能會議室</option>
+      </select>
+      <input id="genEvent" placeholder="選填：輸入本次研習名稱（例如 115 學年度國語領域共備研習）" type="text"/>
+      <button id="genCopy" type="button">📋 複製專屬連結</button>
+    </div>
+    <div class="gen-out" id="genOut"></div>
+    <div class="gen-qr"><img alt="本次研習專屬 QR Code" id="genQrImg" loading="lazy"/><div style="font-size:13px;color:#354f5b"><div style="font-weight:800;color:#0c4743;margin-bottom:6px">公文／海報／立牌專用 QR Code</div><a download="lujiang-venue-qrcode.png" href="#" id="genQrDownload" rel="noopener" target="_blank">⬇ 開啟／下載高解析 QR Code ↗</a></div></div>
+  </details>
+</footer>
+
+<dialog id="bigModal"><button id="closeBig" type="button">關閉 ×</button><img id="bigImg" alt=""/></dialog>
+
+<script>
+const VENUES = {
+  '6f': {
+    name: '研究大樓 6 樓視聽中心',
+    short: '6F 視聽中心',
+    floor: '6 樓',
+    afterElev: '出電梯／樓梯後左轉即達「視聽中心」（洗手間位於同層西側）',
+    arrival: '🎉 已抵達研究大樓 1F 電梯口！請搭電梯上 6 樓，出梯左轉即達「視聽中心」',
+    mapPin: { x: 34.56, y: 20.18, txt: '★ 6F 視聽中心' },
+    mmText: '6F 視聽中心・東側 1F 電梯'
+  },
+  '7f': {
+    name: '研究大樓 7 樓多功能會議室',
+    short: '7F 多功能會議室',
+    floor: '7 樓',
+    afterElev: '出電梯／樓梯即達「7 樓多功能會議室」（洗手間位於同層西側）',
+    arrival: '🎉 已抵達研究大樓 1F 電梯口！請搭電梯上 7 樓，出梯即達「多功能會議室」',
+    mapPin: { x: 38.09, y: 17.76, txt: '★ 7F 多功能會議室' },
+    mmText: '7F 多功能會議室・東側 1F 電梯'
+  }
+};
+
+const params = new URLSearchParams(location.search);
+let curVenue = (params.get('venue') || '6f').toLowerCase() === '7f' ? '7f' : '6f';
+const customEvent = (params.get('event') || '').trim();
+if (customEvent) {
+  document.getElementById('eventSub').textContent = '新北市蘆洲區鷺江國民小學 ｜ ' + customEvent;
+}
+
+const BASE_STATIONS = [
+  {
+    photo:'sv-02.jpg', meters:0,
+    title:'民族路 7 號校門口（警衛室旁）',
+    desc:'從捷運三民高中站 2 號出口步行約 5 分鐘抵達民族路 7 號正門，穿過警衛室旁大門即進入鷺江樓 1 樓挑高穿堂。',
+    tip:'認明地標：「民族路 7 號」門牌與警衛室旁入口，直行即進入紅色室內跑道穿堂。',
+    arrow:{x:64, y:78, rot:14, lbl:'往前走：進入 1F 紅色跑道穿堂'},
+    pins:[{x:75, y:39, txt:'民族路 7 號門牌'}, {x:63, y:56, txt:'警衛室旁穿堂入口'}],
+    mm:[100, 214]
+  },
+  {
+    photo:'sv-03.jpg', meters:22,
+    title:'鷺江樓 1F 紅色室內跑道（起點）',
+    desc:'踏上階梯後看見標有「1 2 3 4」的四道紅色室內跑道，沿跑道筆直往前走即可。',
+    tip:'認明地標：地面有明顯 1–4 號紅色室內跑道，不怕日曬雨淋。',
+    arrow:{x:74, y:74, rot:16, lbl:'往前走：沿紅色跑道直行'},
+    pins:[{x:24, y:86, txt:'1–4 號紅色室內跑道'}, {x:84, y:48, txt:'直行穿過穿堂'}],
+    mm:[100, 188]
+  },
+  {
+    photo:'sv-04.jpg', meters:38,
+    title:'穿堂中段・看見前方操場陽光',
+    desc:'繼續沿著紅色跑道直行，穿過兩側綠色彩繪圓柱，前方開闊陽光處即為中央操場。',
+    tip:'直走到底下 3 階即步出穿堂。',
+    arrow:{x:42, y:75, rot:0, lbl:'往前走：步出穿堂至操場'},
+    pins:[{x:72, y:44, txt:'綠色彩繪圓柱'}, {x:36, y:44, txt:'前方即中央操場'}],
+    mm:[100, 168]
+  },
+  {
+    photo:'sv-05.jpg', meters:60,
+    title:'步出穿堂・面對研究大樓',
+    desc:'走出穿堂正對面 7 層樓高的教學大樓即為「研究大樓」。電梯位於研究大樓最右側（靠近右側黃色耘愛樓）。',
+    tip:'方向重點：斜向右前方橫越藍色操場，直直朝研究大樓最右側東側電梯入口前進！',
+    arrow:{x:62, y:80, rot:14, lbl:'往右前方走：直達東側電梯入口'},
+    pins:[{x:34, y:26, txt:'研究大樓（6F／7F 研習場地）'}, {x:63, y:68, txt:'往最右側東側電梯'}],
+    mm:[108, 138]
+  },
+  {
+    photo:'sv-07.jpg', meters:95,
+    title:'研究大樓東側・樓梯與電梯入口',
+    desc:'橫越藍色跑道來到研究大樓東側，正前方入口直通樓梯與 1F 電梯，右側牆面為「內輪差」大卡車彩繪牆。',
+    tip:'直接朝正前方入口進入，即可抵達樓梯與 1F 電梯口。',
+    arrow:{x:50, y:74, rot:0, lbl:'往前走：進入樓梯與電梯口'},
+    pins:[{x:49, y:45, txt:'樓梯與 1F 電梯入口'}, {x:64, y:39, txt:'「內輪差」大卡車彩繪牆'}],
+    mm:[152, 80]
+  },
+  {
+    photo:'sv-08.jpg', meters:112,
+    title:'進入樓梯與電梯入口廊道',
+    desc:'來到研究大樓東側入口處，請由右側「內輪差」大卡車彩繪牆旁的廊道直行進入。',
+    tip:'認明右側綠色大卡車彩繪牆，從左側入口直走進去即達樓梯與電梯。',
+    arrow:{x:36, y:75, rot:-4, lbl:'往前走：進入電梯廊道'},
+    pins:[{x:64, y:44, txt:'「內輪差」大卡車彩繪牆'}, {x:32, y:46, txt:'樓梯與 1F 電梯廊道'}],
+    mm:[164, 62]
+  },
+  {
+    photo:'sv-09.jpg', meters:120,
+    title:'進入廊道・經過右側紅色消防栓',
+    desc:'走進廊道後，右側牆面為鮮明的紅色消防栓箱，左側為東側樓梯間，電梯門就在紅色消防栓正前方 2 步處！',
+    tip:'小提醒：若不搭電梯，左側樓梯亦可直上 6F／7F。',
+    arrow:{x:55, y:75, rot:0, lbl:'最後 2 步：抵達電梯口'},
+    pins:[{x:80, y:62, txt:'右側紅色消防栓箱'}, {x:18, y:62, txt:'左側東側樓梯'}, {x:56, y:44, txt:'前方即 1F 電梯'}],
+    mm:[166, 54]
+  },
+  {
+    photo:'sv-10.jpg', meters:125,
+    title:'研究大樓 1F 彩繪電梯口',
+    desc:'', tip:'',
+    arrow:null,
+    pins:[],
+    mm:[168, 46]
+  }
+];
+let STATIONS = [];
+let idx = 0, autoTimer = null, touchX = null;
+const photo = document.getElementById('svPhoto');
+const pinsEl = document.getElementById('svPins');
+const fwdBtn = document.getElementById('svForward');
+const arrEl = document.getElementById('svArrival');
+const stripEl = document.getElementById('svStrip');
+const mmDots = document.getElementById('mmDots');
+
+function rebuildChrome() {
+  stripEl.replaceChildren();
+  mmDots.replaceChildren();
+  STATIONS.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sv-thumb';
+    b.innerHTML = `<img src="${s.photo}" alt="第${i+1}站" loading="lazy"/><b>${i+1}</b>`;
+    b.onclick = () => { stopAuto(); go(i); };
+    stripEl.appendChild(b);
+
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', s.mm[0]); c.setAttribute('cy', s.mm[1]); c.setAttribute('r', '4');
+    c.setAttribute('fill', i === 0 ? '#d88a1c' : i === STATIONS.length - 1 ? '#cf3f2c' : '#075e58');
+    c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '1.5');
+    c.setAttribute('class', 'mm-dot');
+    c.onclick = () => { stopAuto(); go(i); };
+    mmDots.appendChild(c);
+  });
+}
+
+function applyVenue(v) {
+  curVenue = VENUES[v] ? v : '6f';
+  const cfg = VENUES[curVenue];
+  STATIONS = BASE_STATIONS.map(s => ({ ...s, pins: s.pins.map(p => ({ ...p })), arrow: s.arrow ? { ...s.arrow } : null }));
+  STATIONS[3].pins[0].txt = '研究大樓（本次：' + cfg.short + '）';
+  const elev = STATIONS[7];
+  if (curVenue === '6f') {
+    elev.desc = '抵達研究大樓 1F 彩繪電梯口，請搭乘電梯上「6 樓」（或由左側樓梯上 6 樓），出梯後往左即達視聽中心。';
+    elev.tip = '點選「搭電梯上 6 樓」可預覽 6 樓視聽中心實景！';
+    elev.arrow = { x:48, y:76, rot:0, lbl:'🛗 搭電梯上 6 樓：進入視聽中心' };
+    elev.pins = [
+      {x:38, y:48, txt:'1F 彩繪電梯門（按 6 樓）', goal:true},
+      {x:76, y:34, txt:'6F 視聽中心索引牌', goal:true}
+    ];
+    STATIONS.push({
+      photo:'venue-6f.jpg', meters:125,
+      title:'抵達終點！研究大樓 6 樓視聽中心',
+      desc:'歡迎蒞臨鷺江國小研究大樓 6 樓視聽中心！場地採階梯式視聽座椅與大型投影銀幕，洗手間位於同層西側。',
+      tip:'出電梯／樓梯後往左走即為視聽中心入口；祝您研習收穫滿滿！',
+      arrow:null,
+      pins:[{x:48, y:52, txt:'舞台與投影銀幕', goal:true}, {x:26, y:72, txt:'階梯式視聽座椅'}],
+      mm:[112, 34]
+    });
+  } else {
+    elev.desc = '抵達研究大樓 1F 彩繪電梯口，請搭乘電梯上「7 樓」（或由左側樓梯上 7 樓），出梯即達多功能會議室。';
+    elev.tip = '點選「搭電梯上 7 樓」可預覽 7 樓多功能會議室實景！';
+    elev.arrow = { x:48, y:76, rot:0, lbl:'🛗 搭電梯上 7 樓：進入多功能會議室' };
+    elev.pins = [
+      {x:38, y:48, txt:'1F 彩繪電梯門（按 7 樓）', goal:true},
+      {x:76, y:34, txt:'7F 多功能會議室索引牌', goal:true}
+    ];
+    STATIONS.push({
+      photo:'venue-7f.jpg', meters:125,
+      title:'抵達終點！研究大樓 7 樓多功能會議室',
+      desc:'歡迎蒞臨鷺江國小研究大樓 7 樓多功能會議室！空間配備大型投影銀幕、無線麥克風與分組討論桌椅，適合研習與工作坊共備。',
+      tip:'出電梯／樓梯即達會議室入口，洗手間位於同層西側；祝您研習收穫滿滿！',
+      arrow:null,
+      pins:[{x:35, y:48, txt:'大型投影銀幕與講台', goal:true}, {x:68, y:74, txt:'分組討論桌椅區'}],
+      mm:[112, 34]
+    });
+  }
+  document.getElementById('svModeTabBtn').textContent = '🚶 實景街景步步走（' + STATIONS.length + ' 站）';
+  document.querySelectorAll('#venueSwitch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.venue === curVenue)));
+  document.getElementById('pageHeading').textContent = '民族路校門口 → ' + cfg.name;
+  document.getElementById('destSummary').textContent = '目的地：' + cfg.name + '（' + cfg.afterElev + '）';
+  document.getElementById('mmDestText').textContent = cfg.mmText;
+  document.getElementById('floorCardTitle').textContent = '🛗 出電梯後怎麼走（研究大樓 ' + cfg.floor + '）';
+  document.getElementById('floorRoomSvg').textContent = '★ ' + cfg.short;
+  document.getElementById('floorHintSvg').textContent = curVenue === '6f' ? '出電梯／樓梯往左即達' : '出電梯／樓梯即達會議室';
+  document.getElementById('travelDestNote').innerHTML = '<strong>🚶 入校與無障礙動線：</strong>從警衛室旁大門進入鷺江樓 1F 紅色室內跑道穿堂，斜越藍色操場至研究大樓東側「內輪差」大卡車彩繪牆旁，搭 1F 電梯（或走東側樓梯）上 <strong>' + cfg.floor + '</strong>，' + cfg.afterElev + '。';
+  const mp = document.getElementById('mapDestPin');
+  mp.style.left = cfg.mapPin.x + '%'; mp.style.top = cfg.mapPin.y + '%'; mp.textContent = cfg.mapPin.txt;
+  arrEl.textContent = curVenue === '6f' ? '🎉 已抵達研究大樓 6 樓視聽中心！歡迎蒞臨鷺江國小' : '🎉 已抵達研究大樓 7 樓多功能會議室！歡迎蒞臨鷺江國小';
+  document.getElementById('genVenue').value = curVenue;
+  rebuildChrome();
+  updateGenUrl();
+  go(Math.min(idx, STATIONS.length - 1), false);
+}
+
+function go(n, animate = true) {
+  idx = Math.max(0, Math.min(STATIONS.length - 1, n));
+  const s = STATIONS[idx];
+  if (animate) {
+    photo.classList.add('stepping');
+    setTimeout(() => {
+      photo.src = s.photo; photo.alt = s.title;
+      requestAnimationFrame(() => photo.classList.remove('stepping'));
+    }, 130);
+  } else {
+    photo.src = s.photo; photo.alt = s.title;
+  }
+  if (STATIONS[idx + 1]) { const pre = new Image(); pre.src = STATIONS[idx + 1].photo; }
+
+  document.getElementById('svStepNum').textContent = `第 ${idx + 1} 站 / 共 ${STATIONS.length} 站`;
+  document.getElementById('svTitle').textContent = s.title;
+  document.getElementById('sideTitle').textContent = `第 ${idx + 1} 站｜${s.title}`;
+  document.getElementById('sideDesc').textContent = s.desc;
+  document.getElementById('sideTip').textContent = s.tip;
+  document.getElementById('progBar').style.width = ((idx + 1) / STATIONS.length * 100) + '%';
+  document.getElementById('distWalked').textContent = `已步行約 ${s.meters} 公尺`;
+  document.getElementById('distLeft').textContent = idx === STATIONS.length - 1 ? '已抵達研習場地' : (s.meters >= 125 ? '已抵達 1F 電梯口' : `距電梯約 ${125 - s.meters} 公尺`);
+
+  pinsEl.replaceChildren(...s.pins.map(p => {
+    const d = document.createElement('div');
+    d.className = 'sv-pin' + (p.goal ? ' goal' : '');
+    d.style.left = p.x + '%'; d.style.top = p.y + '%';
+    d.textContent = p.txt;
+    return d;
+  }));
+
+  if (s.arrow) {
+    fwdBtn.hidden = false; arrEl.hidden = true;
+    fwdBtn.style.left = s.arrow.x + '%'; fwdBtn.style.top = s.arrow.y + '%';
+    fwdBtn.querySelector('.sv-chevrons').style.transform = `perspective(260px) rotateX(48deg) rotateZ(${s.arrow.rot}deg)`;
+    document.getElementById('svArrowLbl').textContent = s.arrow.lbl;
+  } else {
+    fwdBtn.hidden = true; arrEl.hidden = false;
+  }
+
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === STATIONS.length - 1;
+  Array.from(stripEl.children).forEach((el, k) => {
+    el.setAttribute('aria-current', k === idx ? 'step' : 'false');
+    if (k === idx) el.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+  });
+  document.getElementById('mmYou').setAttribute('cx', s.mm[0]);
+  document.getElementById('mmYou').setAttribute('cy', s.mm[1]);
+  document.getElementById('mmYouHalo').setAttribute('cx', s.mm[0]);
+  document.getElementById('mmYouHalo').setAttribute('cy', s.mm[1]);
+}
+
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  const b = document.getElementById('btnAuto');
+  b.setAttribute('aria-pressed', 'false');
+  b.textContent = '▶ 自動前進導覽';
+}
+
+document.querySelectorAll('#venueSwitch button').forEach(b => b.onclick = () => applyVenue(b.dataset.venue));
+function setMode(m) {
+  document.querySelectorAll('#modeTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  ['sv','map','travel'].forEach(k => document.getElementById('panel-' + k).hidden = k !== m);
+}
+document.querySelectorAll('#modeTabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.getElementById('goSvFromTravel').onclick = () => setMode('sv');
+
+fwdBtn.onclick = () => { stopAuto(); go(idx + 1); };
+document.getElementById('btnPrev').onclick = () => { stopAuto(); go(idx - 1); };
+document.getElementById('btnNext').onclick = () => { stopAuto(); go(idx + 1); };
+document.getElementById('btnRestart').onclick = () => { stopAuto(); go(0); };
+document.getElementById('btnAuto').onclick = (e) => {
+  if (autoTimer) { stopAuto(); return; }
+  if (idx >= STATIONS.length - 1) go(0);
+  e.currentTarget.setAttribute('aria-pressed', 'true');
+  e.currentTarget.textContent = '⏸ 暫停導覽';
+  autoTimer = setInterval(() => {
+    if (idx >= STATIONS.length - 1) { stopAuto(); return; }
+    go(idx + 1);
+  }, 2400);
+};
+
+addEventListener('keydown', (e) => {
+  if (document.getElementById('panel-sv').hidden || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stopAuto(); go(idx + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stopAuto(); go(idx - 1); }
+});
+const stage = document.getElementById('svStage');
+stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive:true });
+stage.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 45) { stopAuto(); go(idx + (dx < 0 ? 1 : -1)); }
+}, { passive:true });
+
+const modal = document.getElementById('bigModal');
+document.getElementById('svZoom').onclick = () => {
+  document.getElementById('bigImg').src = STATIONS[idx].photo;
+  document.getElementById('bigImg').alt = STATIONS[idx].title;
+  modal.showModal();
+};
+document.getElementById('mapBox').onclick = () => {
+  document.getElementById('bigImg').src = 'campus-map-115.jpg';
+  document.getElementById('bigImg').alt = '鷺江國小 115 學年度校園規劃配置圖';
+  modal.showModal();
+};
+document.getElementById('closeBig').onclick = () => modal.close();
+modal.onclick = (e) => { if (e.target === modal) modal.close(); };
+
+// Organizer URL & QR Code generator + Share
+function updateGenUrl() {
+  const base = location.href.split('?')[0].split('#')[0];
+  const v = document.getElementById('genVenue').value;
+  const ev = document.getElementById('genEvent').value.trim();
+  const q = new URLSearchParams({ venue: v });
+  if (ev) q.set('event', ev);
+  const full = base + '?' + q.toString();
+  document.getElementById('genOut').textContent = full;
+  const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(full);
+  document.getElementById('genQrImg').src = qr;
+  document.getElementById('genQrDownload').href = qr;
+}
+document.getElementById('shareRouteBtn')?.addEventListener('click', async (e) => {
+  const cfg = VENUES[curVenue];
+  const title = '鷺江國小研習導引｜' + cfg.name;
+  const base = location.href.split('?')[0].split('#')[0];
+  const q = new URLSearchParams({ venue: curVenue });
+  if (customEvent) q.set('event', customEvent);
+  const url = base + '?' + q.toString();
+  if (navigator.share) {
+    try { await navigator.share({ title, text: title, url }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(title + '\n' + url); } catch {
+    const ta = document.createElement('textarea'); ta.value = title + '\n' + url; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const btn = e.currentTarget; btn.textContent = '✓ 已複製路線連結';
+  setTimeout(() => btn.textContent = '📤 分享路線', 2000);
+});
+document.getElementById('genVenue').onchange = updateGenUrl;
+document.getElementById('genEvent').oninput = updateGenUrl;
+document.getElementById('genCopy').onclick = async (e) => {
+  const txt = document.getElementById('genOut').textContent;
+  try { await navigator.clipboard.writeText(txt); } catch {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const btn = e.currentTarget; btn.textContent = '✓ 已複製專屬連結';
+  setTimeout(() => btn.textContent = '📋 複製專屬連結', 2000);
+};
+
+applyVenue(curVenue);
+</script>
+</body>
+</html>
